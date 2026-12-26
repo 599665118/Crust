@@ -470,13 +470,15 @@
       "title": "Bitcoin policy prototype: independent expert review"
     },
     {
-      "contributor": null,
+      "contributor": "tribunshitpost",
       "issue_url": "https://github.com/Solizardking/Crust/issues/725",
-      "references": [],
+      "references": [
+        "https://github.com/Solizardking/Crust/issues/725#issuecomment-8103310868"
+      ],
       "reward_sol": 0.25,
       "slot_id": "BUILD-01",
-      "stage": "open_for_activation",
-      "status": "open",
+      "stage": "activated_pr_pending",
+      "status": "active",
       "title": "Native Builder: Bounded inventory counter"
     },
     {
@@ -532,13 +534,15 @@
       "title": "Native Builder: Ticket reservation allocation"
     },
     {
-      "contributor": null,
+      "contributor": "0xaasis",
       "issue_url": "https://github.com/Solizardking/Crust/issues/731",
-      "references": [],
+      "references": [
+        "https://github.com/Solizardking/Crust/issues/731#issuecomment-8103312080"
+      ],
       "reward_sol": 0.25,
       "slot_id": "BUILD-07",
-      "stage": "open_for_activation",
-      "status": "open",
+      "stage": "activated_pr_pending",
+      "status": "active",
       "title": "Native Builder: Bounded byte-record parser"
     },
     {
@@ -1196,13 +1200,15 @@
       "title": "Crust Perps: record schema and provenance"
     },
     {
-      "contributor": null,
+      "contributor": "gkoike-mainu",
       "issue_url": "https://github.com/Solizardking/Crust/issues/760",
-      "references": [],
+      "references": [
+        "https://github.com/Solizardking/Crust/issues/760#issuecomment-8103312396"
+      ],
       "reward_sol": 0.25,
       "slot_id": "PERPS-02",
-      "stage": "open_for_activation",
-      "status": "open",
+      "stage": "activated_pr_pending",
+      "status": "active",
       "title": "Crust Perps: fictional accounting parity"
     },
     {
@@ -2095,5 +2101,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-26T21:36:22Z"
+  "snapshot": "2026-12-26T22:35:00Z"
 }

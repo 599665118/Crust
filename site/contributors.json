@@ -1,6 +1,6 @@
 {
   "schema": "crust/contributor-directory/v1",
-  "snapshot": "2026-12-26T21:36:22Z",
+  "snapshot": "2026-12-26T22:35:00Z",
   "contributors": [
     {
       "github": "0sumTX",
@@ -23,6 +23,22 @@
           "status": "community_challenge_no_prize"
         }
       ]
+    },
+    {
+      "github": "0xaasis",
+      "bounties": [
+        {
+          "slot_id": "BUILD-07",
+          "title": "Native Builder: Bounded byte-record parser",
+          "issue": "https://github.com/Solizardking/Crust/issues/731",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/731#issuecomment-8103312080"
+          ]
+        }
+      ],
+      "community_entries": []
     },
     {
       "github": "0xlawal",
@@ -776,6 +792,22 @@
             "https://github.com/Solizardking/Crust/pull/778",
             "https://github.com/Solizardking/Crust/pull/778#issuecomment-8099491415",
             "https://github.com/Solizardking/Crust/issues/761#issuecomment-8098918474"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "gkoike-mainu",
+      "bounties": [
+        {
+          "slot_id": "PERPS-02",
+          "title": "Crust Perps: fictional accounting parity",
+          "issue": "https://github.com/Solizardking/Crust/issues/760",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/760#issuecomment-8103312396"
           ]
         }
       ],
@@ -1627,6 +1659,22 @@
           "reward_sol": 0.25,
           "references": [
             "https://github.com/Solizardking/Crust/issues/366#issuecomment-8044756472"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "tribunshitpost",
+      "bounties": [
+        {
+          "slot_id": "BUILD-01",
+          "title": "Native Builder: Bounded inventory counter",
+          "issue": "https://github.com/Solizardking/Crust/issues/725",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/725#issuecomment-8103310868"
           ]
         }
       ],
