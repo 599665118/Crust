@@ -1,6 +1,6 @@
 {
   "schema": "crust/contributor-directory/v1",
-  "snapshot": "2026-12-27T02:33:59Z",
+  "snapshot": "2026-12-27T05:48:57Z",
   "contributors": [
     {
       "github": "0sumTX",
@@ -492,9 +492,11 @@
           "slot_id": "BTC-R3",
           "title": "Inert Bitcoin data representation and round-trip evidence",
           "issue": "https://github.com/Solizardking/Crust/issues/553",
-          "status": "conditional",
+          "status": "accepted",
           "reward_sol": 0.25,
           "references": [
+            "https://github.com/Solizardking/Crust/pull/659",
+            "https://github.com/Solizardking/Crust/pull/659#issuecomment-8113197463",
             "https://github.com/Solizardking/Crust/issues/553#issuecomment-8078957843"
           ]
         },
