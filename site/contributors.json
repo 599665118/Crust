@@ -1,6 +1,6 @@
 {
   "schema": "crust/contributor-directory/v1",
-  "snapshot": "2026-12-27T15:13:17Z",
+  "snapshot": "2026-12-27T15:37:18Z",
   "contributors": [
     {
       "github": "0sumTX",
@@ -266,6 +266,22 @@
       "community_entries": []
     },
     {
+      "github": "bay37-ai",
+      "bounties": [
+        {
+          "slot_id": "DEFAI-03",
+          "title": "DeFAI: Raydium and Orca farm discovery and provenance",
+          "issue": "https://github.com/Solizardking/Crust/issues/813",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/813#issuecomment-8123982295"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
       "github": "bebek22-jpg",
       "bounties": [
         {
@@ -276,6 +292,22 @@
           "reward_sol": 0.25,
           "references": [
             "https://github.com/Solizardking/Crust/issues/764#issuecomment-8099863454"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "BIGNABS7",
+      "bounties": [
+        {
+          "slot_id": "BUILD-03",
+          "title": "Native Builder: Task status state machine",
+          "issue": "https://github.com/Solizardking/Crust/issues/727",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/727#issuecomment-8123981863"
           ]
         }
       ],
@@ -834,9 +866,11 @@
           "slot_id": "GOV-01",
           "title": "Percolator Governance: independent Lean advisory model replay",
           "issue": "https://github.com/Solizardking/Crust/issues/822",
-          "status": "active",
+          "status": "accepted",
           "reward_sol": 0.25,
           "references": [
+            "https://github.com/Solizardking/Crust/pull/852",
+            "https://github.com/Solizardking/Crust/pull/852#issuecomment-8123982554",
             "https://github.com/Solizardking/Crust/issues/822#issuecomment-8122311283"
           ]
         }
@@ -1029,6 +1063,22 @@
           "reward_sol": 0.25,
           "references": [
             "https://github.com/Solizardking/Crust/issues/726#issuecomment-8122289761"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "mahofmahof",
+      "bounties": [
+        {
+          "slot_id": "GOV-04",
+          "title": "Crust × Lean × AnTT reproducibility",
+          "issue": "https://github.com/Solizardking/Crust/issues/826",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/826#issuecomment-8123988396"
           ]
         }
       ],
@@ -1545,6 +1595,22 @@
             "https://github.com/Solizardking/Crust/pull/484",
             "https://github.com/Solizardking/Crust/pull/484#issuecomment-8071602475",
             "https://github.com/Solizardking/Crust/issues/419#issuecomment-8051695913"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "saripanter1",
+      "bounties": [
+        {
+          "slot_id": "DEFAI-02",
+          "title": "DeFAI: Crust stake accounting and proof receipts",
+          "issue": "https://github.com/Solizardking/Crust/issues/812",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/812#issuecomment-8123982074"
           ]
         }
       ],
