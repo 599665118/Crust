@@ -4,7 +4,7 @@ The harness writes one machine-readable receipt, `results.json`, next to
 `replay.py`, plus human logs under `logs/`. The receipt is the object a
 reviewer checks; the README is prose *about* it. Field names and structure
 follow the GOV-01 receipt (`research/gov-01-lean-replay/results.json`, PR
-#852) — keep them stable across instantiations so receipts stay comparable.
+#852) — keep them stable across instantiations so receipts stay comparable. Check names are standardized rather than literal copies of the GOV-01 names.
 `results.template.json` in this directory is the fill-in skeleton.
 
 ## Top-level fields
@@ -35,13 +35,13 @@ counts). Standard check names, in protocol order (see README):
 |---|---|---|
 | `pinned_commit` | `head`, `expected` | checkout HEAD equals the pin (or no `.git` present, recorded as `head: null`) |
 | `source_sha256` | `observed`, `expected` | per-file hashes equal `PINS.md` exactly |
-| `lean_version` | `version` | toolchain output contains the pinned version marker |
+| `lean_version` | `version` | toolchain output contains the pinned version and commit markers |
 | `no_forbidden_tokens` | `found` | `found` is empty (no `sorry` / `admit` / `native_decide` / `unsafe`) |
 | `lean_<step>_run1`, `lean_<step>_run2` | `exit` | build step exits 0 in that run |
 | `leanchecker_run1`, `leanchecker_run2` | `exit`, `output_bytes` | kernel check exits 0 |
 | `fixture_eval` | `eval` | `#eval` output lines equal the expected lines, in order |
 | `two_runs_byte_identical_logs` | — | run 1 and run 2 logs are byte-identical |
-| `negative_control_<name>` | `exit` | the tampered build is **rejected** (nonzero exit) — see `TAMPER.md` |
+| `negative_control_<name>` | `exit`, `class` | the tampered build is **rejected** (nonzero exit) — see `TAMPER.md` |
 | `theorem_axioms` | `observed`, `expected`, `outside_allowed_set` | observed profile equals the `AXIOMS.md` expectation and no axiom falls outside the allowed set (`propext`, `Quot.sound`, `Classical.choice`); `sorryAx` fails here |
 | `python_oracle` | the oracle's fact dict | the independent oracle agrees with the Lean results on every case |
 
@@ -62,4 +62,4 @@ completeness bar an instantiation should be reviewed against.
 
 ## Deterministic evidence versus metadata
 
-Compare all evidence fields exactly, including source hashes, toolchain pin, checked theorem/axiom profiles, fixture counts and check outcomes. Only top-level `run_utc` and optional `run_metadata` (wall/CPU seconds and host observations) are excluded from the deterministic projection. Never discard evidence fields based on their names elsewhere in the receipt. Keep the original logs and metadata for review. Suggested by @GalleylaCryptoCurrancy in PR #857.
+The `deterministic_evidence()` helper is a reviewer-side projection; the harness writes the full receipt and does not populate optional `run_metadata` by default. Compare all evidence fields exactly, including source hashes, toolchain pin, checked theorem/axiom profiles, fixture counts and check outcomes. Only top-level `run_utc` and optional `run_metadata` (wall/CPU seconds and host observations) are excluded from the deterministic projection. Never discard evidence fields based on their names elsewhere in the receipt. Keep the original logs and metadata for review. Suggested by @GalleylaCryptoCurrancy in PR #857.
