@@ -929,6 +929,36 @@
       "title": "Crust-to-GPU research bridge"
     },
     {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/859",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "CV-01",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Crust-native state and storage research"
+    },
+    {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/860",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "CV-02",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Crust-native portable host interface and reproducibility"
+    },
+    {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/861",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "CV-03",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Independent Crust client assurance and Devnet readiness"
+    },
+    {
       "contributor": "Arch1ve",
       "issue_url": "https://github.com/Solizardking/Crust/issues/811",
       "references": [
@@ -2249,5 +2279,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-27T15:37:18Z"
+  "snapshot": "2026-12-27T16:00:27Z"
 }
