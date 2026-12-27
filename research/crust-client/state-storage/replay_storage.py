@@ -497,7 +497,8 @@ def main() -> int:
         "limits": [
             "Model-level verification only (Crust interpreter + generated Python backend); NOT compiled to sBPF ELF or LLVM native object.",
             "No Lean 4 kernel proof or Z3 proof claimed here (lean and z3 were not on PATH on this machine).",
-            "snapshot_integrity_tag is a non-cryptographic rolling modulo-prime checksum inside .crust for corruption demos; external snapshot authenticity uses SHA-256.",
+            "snapshot_integrity_tag is a non-cryptographic rolling modulo-prime checksum inside .crust for accidental-corruption demos; the external SHA-256 envelope is a consistency/integrity digest only, NOT authentication (no signatures, MAC, or signer identity).",
+            "snapshot_seq_next tracks a monotonic sequence counter across state transitions (trapping on U64_MAX overflow when changed), but snapshot_compatible only checks slot >= prev_slot when restoring — it does NOT verify sequence monotonicity on restore. Neither models a real validator, slot clock, or consensus.",
             "Fictional local u64 record/tombstone bookkeeping only; no Solana account database, validator runtime, consensus, network, signing, wallets, transactions, or funds.",
         ],
     }

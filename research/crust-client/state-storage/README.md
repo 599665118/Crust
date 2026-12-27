@@ -39,7 +39,7 @@ To regenerate `receipt.json`:
 python3 -B research/crust-client/state-storage/replay_storage.py --write-receipt
 ```
 
-Two consecutive local runs produced byte-identical `receipt.json` (`SHA-256: afa5d6bcdb3e7bf2354ef837f327076b051630aecbf1eec1a3a82214ae277468`).
+Two consecutive local runs produced byte-identical `receipt.json` (`SHA-256: 9dddaee9decd84cdfa9c8e7a615dae83930c6c7de74a3193fa306c4efce6e4a4`).
 
 ## What is modeled in `state_storage.crust`
 
@@ -49,10 +49,10 @@ Two consecutive local runs produced byte-identical `receipt.json` (`SHA-256: afa
    - `write_live`: inserts only if space fits in `free_slots`, else no-op.
    - `delete_to_tombstone_live` / `delete_to_tombstone_tombstones`: soft-deletes live records into tombstones while conserving `used_slots` (no-op if `deleted > live`).
    - `compact_allowed` / `compact_live` / `compact_tombstones`: reclaims tombstones once `tombstones >= min_tombstones` (and `> 0`), keeping `live` strictly unchanged.
-3. **Snapshot metadata, monotonicity, and lightweight integrity tag:**
-   - `snapshot_seq_next`: monotonic counter trapping on `U64_MAX` overflow when changed.
-   - `snapshot_compatible`: rejects unknown `schema_version` (`!= 1`), inconsistent bounds, and `slot < prev_slot` rollbacks.
-   - `snapshot_integrity_tag` / `snapshot_tag_matches`: non-cryptographic rolling checksum mod prime `4294967291` (`< 2^32`, overflow-free for any `u64` input). External snapshot integrity uses **SHA-256**.
+3. **Snapshot metadata, sequence/slot boundaries, and lightweight integrity tag:**
+   - `snapshot_seq_next`: tracks a monotonic sequence counter across state transitions (trapping on `U64_MAX` overflow when changed). **Boundary:** sequence monotonicity is tracked on update only — it is **not** checked on restore.
+   - `snapshot_compatible`: rejects unknown `schema_version` (`!= 1`), inconsistent bounds, and `slot < prev_slot` rollbacks when restoring. **Boundary:** it checks **`slot` monotonicity only** (`slot >= prev_slot`) and does **not** accept or check `prev_seq`; neither field implies a real validator or slot clock.
+   - `snapshot_integrity_tag` / `snapshot_tag_matches`: non-cryptographic rolling checksum mod prime `4294967291` (`< 2^32`, overflow-free for any `u64` input). The external SHA-256 envelope is a **consistency/integrity digest only, not authentication** (no signatures, MAC, or signer identity).
 
 ## Results summary
 
@@ -66,7 +66,7 @@ Recorded in [`receipt.json`](receipt.json):
 | Mid-trajectory disk snapshot round trips (save → verify → resume) | 400 / 400 | Resumed final states identical to uninterrupted runs |
 | Corrupted / negative snapshot controls | 10 / 10 | All rejected with expected reason codes |
 | Source mutation checks | 4 / 4 | All caught (`storage_consistent`, `compact_live`, `snapshot_compatible`, `write_live`) |
-| `receipt.json` determinism across 2 runs | 2 / 2 | Byte-identical (`afa5d6bc…`) |
+| `receipt.json` determinism across 2 runs | 2 / 2 | Byte-identical (`9dddaee9…`) |
 
 ## Model assurance vs compiled execution (explicit separation)
 
@@ -82,7 +82,8 @@ Recorded in [`receipt.json`](receipt.json):
 
 ## Explicit limitations
 
-- `snapshot_integrity_tag` is **not** a cryptographic hash — it only detects accidental corruption inside `.crust`; envelope authenticity uses SHA-256.
+- `snapshot_integrity_tag` is **not** a cryptographic hash — it only detects accidental corruption inside `.crust`. The external SHA-256 envelope is a **consistency/integrity digest only, not authentication** (no signatures, MAC, or signer identity).
+- The model tracks `seq` monotonically during transitions (`snapshot_seq_next`), **but only checks `slot >= prev_slot` monotonicity when restoring** (`snapshot_compatible` does not take or verify `prev_seq`). Neither field models a real validator, slot clock, or consensus.
 - No persistent append-only WAL, crash recovery under arbitrary byte truncation mid-write, concurrency, or real Solana account serialization is modeled.
 - `U64_MAX` is the maximum scalar width; values above `U64_MAX` are outside `.crust`'s `u64` type.
 - Independent review by a maintainer or peer is required before acceptance.

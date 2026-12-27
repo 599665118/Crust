@@ -109,11 +109,13 @@ fn compact_tombstones(live: u64, tombstones: u64, capacity: u64, min_tombstones:
 }
 
 // ---------------------------------------------------------------------------
-// 3. Snapshot metadata, monotonicity, and non-cryptographic integrity tag
+// 3. Snapshot metadata, sequence/slot boundaries, and non-cryptographic tag
 // ---------------------------------------------------------------------------
 fn supported_schema_version() -> u64 { 1 }
 
-// Increments snapshot sequence counter on state changes; traps on U64_MAX overflow.
+// Tracks a monotonic sequence counter across state transitions (traps on U64_MAX overflow
+// when `changed` is true). Note: sequence monotonicity is tracked on update only; it is
+// NOT checked by snapshot_compatible during restore.
 fn snapshot_seq_next(prev_seq: u64, changed: bool) -> u64 {
     if changed {
         prev_seq + 1
@@ -122,7 +124,9 @@ fn snapshot_seq_next(prev_seq: u64, changed: bool) -> u64 {
     }
 }
 
-// Rejects unsupported schema versions, inconsistent storage bounds, and slot rollbacks.
+// Checks supported schema version (1), storage bounds, and slot monotonicity (slot >= prev_slot)
+// when restoring a snapshot. Does NOT accept or check `prev_seq`, so sequence monotonicity is
+// NOT enforced on restore. Fictional local counter only; not a real validator or slot clock.
 fn snapshot_compatible(
     schema_ver: u64,
     live: u64,
@@ -143,7 +147,8 @@ fn snapshot_compatible(
 // Non-cryptographic rolling integrity tag modulo prime P = 4294967291 (< 2^32)
 // so (acc * 131 + x) never overflows u64 for any valid u64 field values.
 // IMPORTANT: this is a lightweight corruption-detection tag inside .crust only,
-// NOT a cryptographic hash; external snapshot integrity uses SHA-256.
+// NOT a cryptographic hash; the external SHA-256 envelope is a consistency/integrity
+// digest only, NOT authentication (no signatures, MAC, or signer identity).
 fn mix_step(acc: u64, value: u64) -> u64 {
     let p = 4294967291;
     let a = acc % p;
