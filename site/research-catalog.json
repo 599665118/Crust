@@ -1021,13 +1021,15 @@
       "title": "Percolator Governance: independent Lean advisory model replay"
     },
     {
-      "contributor": null,
+      "contributor": "Rahulboss7788",
       "issue_url": "https://github.com/Solizardking/Crust/issues/824",
-      "references": [],
+      "references": [
+        "https://github.com/Solizardking/Crust/issues/824#issuecomment-8120292243"
+      ],
       "reward_sol": 0.25,
       "slot_id": "GOV-02",
-      "stage": "open_for_activation",
-      "status": "open",
+      "stage": "activated_pr_pending",
+      "status": "active",
       "title": "Governance evidence and multisig documentation"
     },
     {
@@ -1102,12 +1104,14 @@
       "contributor": "franklin52448-max",
       "issue_url": "https://github.com/Solizardking/Crust/issues/768",
       "references": [
+        "https://github.com/Solizardking/Crust/pull/796",
+        "https://github.com/Solizardking/Crust/pull/796#issuecomment-8120289427",
         "https://github.com/Solizardking/Crust/issues/768#issuecomment-8099864504"
       ],
       "reward_sol": 0.25,
       "slot_id": "IMP-05",
-      "stage": "activated_pr_pending",
-      "status": "active",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
       "title": "Imperial × Crust: static paper-only evidence view"
     },
     {
@@ -2215,5 +2219,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-27T05:48:57Z"
+  "snapshot": "2026-12-27T12:27:24Z"
 }
