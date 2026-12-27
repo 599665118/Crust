@@ -877,6 +877,36 @@
       "title": "CQ-01: independent Crust Query native add replay"
     },
     {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/882",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "CQ-02",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "CQ race: jq 1.8.2 independent 38-case reproduction"
+    },
+    {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/883",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "CQ-03",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "CQ race: kjq 0.2.0 / Kova 0.3.0 matched comparison"
+    },
+    {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/884",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "CQ-04",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "CQ race: native query pipeline optimization"
+    },
+    {
       "contributor": "flowval",
       "issue_url": "https://github.com/Solizardking/Crust/issues/363",
       "references": [
@@ -2295,5 +2325,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-27T16:51:35Z"
+  "snapshot": "2026-12-27T17:51:54Z"
 }

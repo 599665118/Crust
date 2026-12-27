@@ -17,13 +17,13 @@ Last GitHub sync: 2026-12-26T04:45:27Z
 
 | Metric | Slots | Amount |
 | --- | ---: | ---: |
-| **Total pool** | 152 | **38.00 SOL** |
-| Available to earn (open, unclaimed) | 11 | 2.75 SOL |
+| **Total pool** | 155 | **38.75 SOL** |
+| Available to earn (open, unclaimed) | 14 | 3.50 SOL |
 | Claimed / active (in progress or awaiting review) | 42 | 10.50 SOL |
 | Accepted, awaiting payout | 99 | 24.75 SOL |
 | Paid out | 0 | 0.00 SOL |
 
-Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 38.00 SOL is still committed and unpaid.
+Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 38.75 SOL is still committed and unpaid.
 
 ## Slots
 
@@ -181,6 +181,9 @@ Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 38.0
 | `DEFAI-07` | [#820](https://github.com/Solizardking/Crust/issues/820) | DeFAI: reBase public evidence and exit assurance | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
 | `GOV-03` | [#825](https://github.com/Solizardking/Crust/issues/825) | Fictional governance dashboard | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
 | `CV-03` | [#861](https://github.com/Solizardking/Crust/issues/861) | Independent Crust client assurance and Devnet readiness | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
+| `CQ-02` | [#882](https://github.com/Solizardking/Crust/issues/882) | CQ race: jq 1.8.2 independent 38-case reproduction | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
+| `CQ-03` | [#883](https://github.com/Solizardking/Crust/issues/883) | CQ race: kjq 0.2.0 / Kova 0.3.0 matched comparison | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
+| `CQ-04` | [#884](https://github.com/Solizardking/Crust/issues/884) | CQ race: native query pipeline optimization | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
 
 ## Live GitHub activity
 
@@ -288,6 +291,9 @@ Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 38.0
 | [#860 CV-02: Crust-native portable host interface and reproducibility (0.25 SOL)](https://github.com/Solizardking/Crust/issues/860) | open | 0 | — | — |
 | [#861 CV-03: Independent Crust client assurance and Devnet readiness (0.25 SOL)](https://github.com/Solizardking/Crust/issues/861) | open | 0 | — | — |
 | [#869 DGP-01: FlyingSpud's first Crust benchmark reproduction (0.25 SOL)](https://github.com/Solizardking/Crust/issues/869) | open | 0 | — | — |
+| [#882 [Bounty] CQ-02: CQ race: jq 1.8.2 independent 38-case reproduction (0.25 SOL)](https://github.com/Solizardking/Crust/issues/882) | open | 0 | — | — |
+| [#883 [Bounty] CQ-03: CQ race: kjq 0.2.0 / Kova 0.3.0 matched comparison (0.25 SOL)](https://github.com/Solizardking/Crust/issues/883) | open | 0 | — | — |
+| [#884 [Bounty] CQ-04: CQ race: native query pipeline optimization (0.25 SOL)](https://github.com/Solizardking/Crust/issues/884) | open | 0 | — | — |
 | [crust-svm#3 [Bounty][Round 2] Cross-platform reproduction & leanchecker audit (0.25 SOL)](https://github.com/Solizardking/crust-svm/issues/3) | open | 17 | [@BobAshfordWorks](https://github.com/Solizardking/crust-svm/issues/3#issuecomment-8074342221) · 2026-12-25T19:15:14Z | [#9](https://github.com/Solizardking/crust-svm/pull/9) (open, @kevkaseeker-source), [#11](https://github.com/Solizardking/crust-svm/pull/11) (open, @boopy253), [#15](https://github.com/Solizardking/crust-svm/pull/15) (open, @1032311094) |
 | [crust-svm#4 [Bounty][Round 2] TCB audit of CrustSVM/Core.lean & CrustSVM/Frontend/Elab.lean (0.25 SOL)](https://github.com/Solizardking/crust-svm/issues/4) | closed | 12 | [@Solizardking](https://github.com/Solizardking/crust-svm/issues/4#issuecomment-8039517311) · 2026-12-24T16:29:42Z | [#10](https://github.com/Solizardking/crust-svm/pull/10) (open, @kevkaseeker-source), [#14](https://github.com/Solizardking/crust-svm/pull/14) (closed, @devtino2605), [#16](https://github.com/Solizardking/crust-svm/pull/16) (merged, @devtino2605) |
 | [crust-svm#5 [Bounty][Round 2] New real-world .crust program with proved ensures & LiteSVM replay (0.25 SOL)](https://github.com/Solizardking/crust-svm/issues/5) | open | 14 | [@TANGJIE-0212](https://github.com/Solizardking/crust-svm/issues/5#issuecomment-8060317519) · 2026-12-25T07:56:08Z | [#12](https://github.com/Solizardking/crust-svm/pull/12) (open, @boopy253), [#17](https://github.com/Solizardking/crust-svm/pull/17) (merged, @TANGJIE-0212) |
@@ -445,6 +451,9 @@ Linked PRs are pull requests that GitHub shows as cross-referenced from the issu
 - `CV-02` (#860): Owner-approved 0.25 SOL commitment, not escrowed or paid. Local research only; no live operations. Star and fork before activation; one active slot per account. DCO and AI disclosure. Claims only after universal portal opening; no DMs. Owner approved one next slot following CV-01 acceptance. No payout.
 - `CV-03` (#861): Owner-approved 0.25 SOL commitment, not escrowed or paid. Local research only; no live operations. Star and fork before activation; one active slot per account. DCO and AI disclosure. Claims only after universal portal opening; no DMs.
 - `DGP-01` (#869): Owner approved a dedicated newcomer activation. Star/fork confirmation pending and required for claim eligibility. Reproduce from source, offline only; DCO and AI disclosure. No payment before universal portal opening. No DMs.
+- `CQ-02` (#882): Owner-approved 0.25 SOL commitment, not escrowed or paid. Offline research only; star and fork before activation; one active slot per account. DCO and AI disclosure. Claims only after universal portal opening; no DMs.
+- `CQ-03` (#883): Owner-approved 0.25 SOL commitment, not escrowed or paid. Offline research only; star and fork before activation; one active slot per account. DCO and AI disclosure. Claims only after universal portal opening; no DMs.
+- `CQ-04` (#884): Owner-approved 0.25 SOL commitment, not escrowed or paid. Offline research only; star and fork before activation; one active slot per account. DCO and AI disclosure. Claims only after universal portal opening; no DMs.
 - `crust-svm-1` (crust-svm#3): Round 2 (crust-svm) slot based on crust-svm PR #2 (merged at 227bdf9); activated for 1032311094 9:57 AM ET Dec 24. PR pending. Deadline 2027-01-06.
 - `crust-svm-2` (crust-svm#4): Accepted: Solizardking/crust-svm PR #16 (commit e8641a3) squash-merged into main (merge commit 84ed3a740a61221d23dbaee4940d7f109395cf58). Independently verified: all 5 elaborator bugs reproduced on 227bdf9 and fixed on e8641a3, lake test 126/126, 1,700/1,700 LiteSVM replay vectors, all four example .so SHA-256 hashes match 227bdf9, CrustSVM.Audit and leanchecker clean (no new axioms, no sorry). Submit address at bounty.crust.trade/claim.
 - `crust-svm-3` (crust-svm#5): Accepted: Solizardking/crust-svm PR #17 at 86c636a. Checked on 227bdf9 and on main 84ed3a7: 14/14 obligations proved with no extra axioms, ELF hash matches, 640 replay vectors with 0 mismatches. PR not merged yet. Submit address at bounty.crust.trade/claim.
