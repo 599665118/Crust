@@ -1,6 +1,6 @@
 {
   "schema": "crust/contributor-directory/v1",
-  "snapshot": "2026-12-27T16:33:02Z",
+  "snapshot": "2026-12-27T16:49:32Z",
   "contributors": [
     {
       "github": "0sumTX",
@@ -1944,9 +1944,11 @@
           "slot_id": "CV-01",
           "title": "Crust-native state and storage research",
           "issue": "https://github.com/Solizardking/Crust/issues/859",
-          "status": "active",
+          "status": "accepted",
           "reward_sol": 0.25,
           "references": [
+            "https://github.com/Solizardking/Crust/pull/868",
+            "https://github.com/Solizardking/Crust/pull/868#issuecomment-8125441306",
             "https://github.com/Solizardking/Crust/issues/859#issuecomment-8124815440"
           ]
         }
