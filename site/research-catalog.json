@@ -435,12 +435,14 @@
       "contributor": "FandeadAlter",
       "issue_url": "https://github.com/Solizardking/Crust/issues/552",
       "references": [
+        "https://github.com/Solizardking/Crust/pull/610",
+        "https://github.com/Solizardking/Crust/pull/610#issuecomment-8108666340",
         "https://github.com/Solizardking/Crust/issues/552#issuecomment-8076038010"
       ],
       "reward_sol": 0.25,
       "slot_id": "BTC-R2",
-      "stage": "activation_requested",
-      "status": "active",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
       "title": "Canonical encoding utilities for inert numeric fixtures"
     },
     {
@@ -971,6 +973,16 @@
       "title": "DeFAI: Read-only DeFAI MCP and independent conformance"
     },
     {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/820",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "DEFAI-07",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "DeFAI: reBase public evidence and exit assurance"
+    },
+    {
       "contributor": "FluxSurgeDreamer",
       "issue_url": "https://github.com/Solizardking/Crust/issues/488",
       "references": [
@@ -1005,6 +1017,36 @@
       "stage": "open_for_activation",
       "status": "open",
       "title": "Percolator Governance: independent Lean advisory model replay"
+    },
+    {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/824",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "GOV-02",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Governance evidence and multisig documentation"
+    },
+    {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/825",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "GOV-03",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Fictional governance dashboard"
+    },
+    {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/826",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "GOV-04",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Crust × Lean × AnTT reproducibility"
     },
     {
       "contributor": "bebek22-jpg",
@@ -2171,5 +2213,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-27T02:31:08Z"
+  "snapshot": "2026-12-27T02:33:59Z"
 }
