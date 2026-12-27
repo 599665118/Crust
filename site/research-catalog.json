@@ -383,13 +383,15 @@
       "title": "Crust Bot: counter/vault boundary refusal suite with Z3 rule proofs"
     },
     {
-      "contributor": null,
+      "contributor": "webski101",
       "issue_url": "https://github.com/Solizardking/Crust/issues/668",
-      "references": [],
+      "references": [
+        "https://github.com/Solizardking/Crust/issues/668#issuecomment-8123509258"
+      ],
       "reward_sol": 0.25,
       "slot_id": "BOT-05",
-      "stage": "open_for_activation",
-      "status": "open",
+      "stage": "activated_pr_pending",
+      "status": "active",
       "title": "Crust Bot: multilingual onboarding and parity audit"
     },
     {
@@ -2237,5 +2239,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-27T14:51:33Z"
+  "snapshot": "2026-12-27T15:13:17Z"
 }
