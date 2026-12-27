@@ -111,7 +111,7 @@ mismatch:
 |---|---|
 | `README.md` | This file: purpose, path convention, claim ceiling, protocol. |
 | `PINS.md` | Pin manifest template (repo, commit, per-file SHA-256, toolchain) with the GOV-01 worked example. |
-| `replay.py` | Stdlib-only harness skeleton: fill in the `CONFIG` block, adapt build steps / oracle / negative controls, run. Refuses to run (exit 2) while placeholders remain. |
+| `replay.py` | Stdlib-only harness skeleton: fill in the `CONFIG` block, adapt build steps / oracle / negative controls, run. Refuses to run (exit 2) while placeholders or the template marker remain. |
 | `AXIOMS.md` | Axiom-audit table template with the GOV-01 worked example. |
 | `TAMPER.md` | Negative-control protocol and table template with the GOV-01 worked example. |
 | `RECEIPT.md` | Field-by-field documentation of the `results.json` receipt, following the GOV-01 receipt. |
@@ -121,14 +121,13 @@ mismatch:
 
 1. Copy this directory to the canonical path:
    `research/<slot>-<topic>/` (e.g. `research/gov-07-lean-replay/`).
-2. Rename `results.template.json` to `results.json` only when you are ready
-   to record a real run — or let the harness write it.
+2. Leave `results.template.json` separate. Let the harness write `results.json` only after a real run; an existing template-marked or incomplete receipt is refused.
 3. Fill in `PINS.md` from the actual source you are replaying: repo URL, PR
    if any, the exact commit SHA, SHA-256 of each pinned file (computed by
    you, from the pinned checkout), and the toolchain version + commit.
 4. Fill in the `CONFIG` block at the top of `replay.py` with the same values,
    adapt the build steps to the pinned sources, adapt or disable the oracle,
-   and set the negative controls per `TAMPER.md`.
+   set `CONFIG.template` explicitly to `False`, and supply at least one meaningful semantic control per `TAMPER.md`.
 5. Fill in the expected axiom profile in `AXIOMS.md` from the source's own
    claims (the replay then *verifies* it; it does not take it on trust).
 6. Run the harness offline. Inspect every log yourself before committing
@@ -148,3 +147,7 @@ Crust repository's existing terms with a DCO `Signed-off-by` on the commit,
 and quotes only hashes and short statement summaries from its pinned
 (Apache-2.0) source. Instantiations should do the same: pin and hash source,
 do not copy it in.
+
+## Independent review improvements
+
+Thanks to [@GalleylaCryptoCurrancy](https://github.com/GalleylaCryptoCurrancy) for the GOV-01 foundation and the [template review](https://github.com/Solizardking/Crust/pull/857#issuecomment-8124141140): explicit template rejection, separate nondeterministic run metadata, and a required ordinary mathematical model control. The reviewer checklist now refuses absent checks.
