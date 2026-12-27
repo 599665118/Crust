@@ -35,6 +35,7 @@ from pathlib import Path
 # These must match PINS.md and AXIOMS.md in the instantiated directory.
 # --------------------------------------------------------------------------
 CONFIG = {
+    "template": True,  # set False only after the configuration is complete
     "slot": "<SLOT-ID>",                                   # e.g. "GOV-01"
     "issue": "<https://github.com/Solizardking/Crust/issues/NNN>",
     "source_repo": "<https://github.com/owner/repo>",
@@ -82,7 +83,7 @@ CONFIG = {
     # Each entry rewrites `old` -> `new` in `file` and expects a nonzero
     # exit from `argv`. See TAMPER.md.
     "negative_controls": [
-        {"name": "<control_name>", "file": "<File1.lean>",
+        {"name": "<control_name>", "class": "semantic", "file": "<File1.lean>",
          "old": "<exact source text>", "new": "<mutated source text>",
          "argv": ["lean", "<File1.lean>"], "env": {}},
     ],
@@ -165,6 +166,48 @@ def extract_axioms(output: str, cfg) -> dict:
     return axioms
 
 
+def validate_config(cfg):
+    errors = placeholders_left(cfg)
+    if cfg.get("template") is not False:
+        errors.append("CONFIG.template must be explicitly False")
+    controls = cfg.get("negative_controls", [])
+    if not any(c.get("class") == "semantic" for c in controls):
+        errors.append("at least one semantic model control is required")
+    if any(c.get("class") not in {"semantic", "expectation"} for c in controls):
+        errors.append("source controls must be semantic or expectation")
+    if any(not c.get("old") or c.get("old") == c.get("new") for c in controls):
+        errors.append("source controls must change a nonempty anchor")
+    return errors
+
+
+def receipt_is_complete(receipt, cfg):
+    """Only actual, nonempty all-pass receipts can be accepted."""
+    checks = receipt.get("checks")
+    required = {"pinned_commit", "source_sha256", "lean_version", "no_forbidden_tokens",
+                "leanchecker_run1", "leanchecker_run2", "two_runs_byte_identical_logs",
+                "theorem_axioms"}
+    required.update(f"lean_{s['name']}_run{n}" for s in cfg["build_steps"] for n in (1, 2))
+    required.update(f"negative_control_{c['name']}" for c in cfg["negative_controls"])
+    if cfg["expected_eval_lines"] is not None:
+        required.add("fixture_eval")
+    if cfg["use_oracle"]:
+        required.add("python_oracle")
+    return (
+        receipt.get("template") is False
+        and not placeholders_left(receipt)
+        and isinstance(checks, dict) and set(checks) == required
+        and all(isinstance(c, dict) and c.get("pass") is True for c in checks.values())
+        and any(name.startswith("negative_control_") and value.get("class") == "semantic"
+                for name, value in checks.items())
+        and receipt.get("verdict") == "pass"
+    )
+
+
+def deterministic_evidence(receipt):
+    """Separate explicitly allowlisted run metadata; never filter evidence."""
+    return {k: v for k, v in receipt.items() if k not in {"run_utc", "run_metadata"}}
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--source-dir", required=True,
@@ -172,7 +215,7 @@ def main() -> int:
     args = ap.parse_args()
 
     cfg = CONFIG
-    left = placeholders_left(cfg)
+    left = validate_config(cfg)
     if left:
         print("TEMPLATE NOT INSTANTIATED — placeholders remain in CONFIG:")
         for item in left:
@@ -180,12 +223,24 @@ def main() -> int:
         print("Fill in CONFIG (see PINS.md) before running. No checks performed.")
         return 2
 
+    prior_receipt = HERE / "results.json"
+    if prior_receipt.exists():
+        try:
+            prior = json.loads(prior_receipt.read_text())
+        except (OSError, ValueError):
+            print("Existing results.json is unreadable; preserve it separately before replay.")
+            return 2
+        if not isinstance(prior, dict) or prior.get("template") is not False or placeholders_left(prior):
+            print("Existing results.json is an incomplete or template receipt; preserve it separately.")
+            return 2
+
     src_root = Path(args.source_dir).resolve()
     src = src_root / cfg["source_subdir"] if cfg["source_subdir"] else src_root
     logs = HERE / "logs"
     logs.mkdir(exist_ok=True)
     prefix = lean_prefix()
     results = {
+        "template": False,
         "slot": cfg["slot"],
         "issue": cfg["issue"],
         "source_repo": cfg["source_repo"],
@@ -271,11 +326,13 @@ def main() -> int:
             for n in cfg["expected_sha256"]:
                 shutil.copy(src / n, work / n)
             text = (work / spec["file"]).read_text()
-            assert spec["old"] in text, spec["name"]
+            if spec["old"] not in text:
+                check(f"negative_control_{spec['name']}", False, {"class": spec["class"], "detail": "anchor absent"})
+                continue
             (work / spec["file"]).write_text(text.replace(spec["old"], spec["new"]))
             rc_n, out_n = run(prefix + spec["argv"], work, env=spec["env"])
             (logs / f"negative-{spec['name']}.log").write_text(out_n)
-            check(f"negative_control_{spec['name']}", rc_n != 0, {"exit": rc_n})
+            check(f"negative_control_{spec['name']}", rc_n != 0, {"exit": rc_n, "class": spec["class"]})
 
     unexpected = {t: sorted(set(a) - ALLOWED_AXIOMS)
                   for t, a in axioms.items() if set(a) - ALLOWED_AXIOMS}
@@ -292,6 +349,9 @@ def main() -> int:
         check("python_oracle", bool(oracle.get("all_agree")), oracle)
 
     results["verdict"] = "pass" if ok else "fail"
+    if results["verdict"] == "pass" and not receipt_is_complete(results, cfg):
+        results["verdict"] = "fail"
+        ok = False
     (HERE / "results.json").write_text(json.dumps(results, indent=2) + "\n")
     print("VERDICT:", results["verdict"])
     return 0 if ok else 1
