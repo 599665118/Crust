@@ -1,6 +1,6 @@
 {
   "schema": "crust/contributor-directory/v1",
-  "snapshot": "2026-12-27T20:27:45Z",
+  "snapshot": "2026-12-27T23:38:03Z",
   "contributors": [
     {
       "github": "0sumTX",
@@ -976,6 +976,22 @@
       "community_entries": []
     },
     {
+      "github": "iamMrbeef",
+      "bounties": [
+        {
+          "slot_id": "DEFAI-06",
+          "title": "DeFAI: Read-only DeFAI MCP and independent conformance",
+          "issue": "https://github.com/Solizardking/Crust/issues/816",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/816#issuecomment-8133364150"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
       "github": "imansetiadi27",
       "bounties": [
         {
@@ -1793,6 +1809,22 @@
           "reward_sol": 0.25,
           "references": [
             "https://github.com/Solizardking/Crust/issues/734#issuecomment-8129723539"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "tamagoxx",
+      "bounties": [
+        {
+          "slot_id": "BUILD-08",
+          "title": "Native Builder: Two-asset pool accounting teaching model",
+          "issue": "https://github.com/Solizardking/Crust/issues/732",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/732#issuecomment-8133363923"
           ]
         }
       ],
