@@ -1,8 +1,17 @@
-"""Replay the named cases against the independent integer reference.
+"""Replay the named cases against the integer reference in reference/.
 
 Usage:
     python3 replay.py --pin    write expected_results.json from this run
-    python3 replay.py --check  replay and byte-compare against the pinned file
+    python3 replay.py --check  replay and compare with the pinned file
+
+What --check actually compares: the Python structures the reference produces
+against the parsed contents of expected_results.json. It is a value comparison
+of parsed JSON, not a byte-for-byte comparison of serialized output, and no
+compiled artifact is involved: the ELF, the proof receipt and the IDL are never
+opened here. The pinned file was produced by this same reference in --pin mode,
+so the check detects drift and non-determinism; it does not establish that the
+numbers are correct. Independent confirmation comes from a separately written
+implementation and from the small cases being readable by hand.
 
 Every accepted step must keep the stated rules true, and every refused step
 must leave the recorded state exactly as it was.
