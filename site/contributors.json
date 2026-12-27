@@ -1,6 +1,6 @@
 {
   "schema": "crust/contributor-directory/v1",
-  "snapshot": "2026-12-27T23:38:03Z",
+  "snapshot": "2026-12-27T23:44:40Z",
   "contributors": [
     {
       "github": "0sumTX",
@@ -1016,9 +1016,10 @@
           "slot_id": "BUILD-06",
           "title": "Native Builder: Ticket reservation allocation",
           "issue": "https://github.com/Solizardking/Crust/issues/730",
-          "status": "active",
+          "status": "accepted",
           "reward_sol": 0.25,
           "references": [
+            "https://github.com/Solizardking/Crust/pull/890",
             "https://github.com/Solizardking/Crust/issues/730#issuecomment-8122310619"
           ]
         }
