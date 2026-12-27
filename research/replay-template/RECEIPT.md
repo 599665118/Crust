@@ -11,12 +11,13 @@ follow the GOV-01 receipt (`research/gov-01-lean-replay/results.json`, PR
 
 | Field | Meaning |
 |---|---|
+| `template` | Must be explicitly `false` in an actual receipt; `true`, absent, and unfinished placeholders are refused. |
 | `slot` | Slot id the replay is evidence for (e.g. `"GOV-01"`). |
 | `issue` | URL of the Crust issue for the slot. |
 | `source_repo` | URL of the pinned source repository. |
 | `source_pr` | PR number in the source repo, or `null`. |
 | `pinned_commit` | Full commit SHA the replay ran against (see `PINS.md`). |
-| `run_utc` | Run timestamp, ISO-8601 UTC (`YYYY-MM-DDTHH:MM:SSZ`). The one intentionally non-reproducible field — byte-identity is judged on the **logs**, never on the receipt. |
+| `run_utc` | Run timestamp, ISO-8601 UTC (`YYYY-MM-DDTHH:MM:SSZ`). Non-reproducible metadata; byte-identity is judged on the exact evidence logs and deterministic receipt fields. |
 | `checks` | Map of check name → check record (below). Every check the harness ran appears exactly once. |
 | `source_sha256` | Map of pinned file name → SHA-256 observed at run time. |
 | `lean_version` | Full `lean --version` output string observed at run time. |
@@ -46,15 +47,19 @@ counts). Standard check names, in protocol order (see README):
 
 ## Reading a receipt — reviewer checklist
 
-1. `verdict` is `"pass"` **and** no check is missing: an absent check is
+1. `template` is explicitly `false`, no placeholders remain, `verdict` is `"pass"` **and** no check is missing: an absent check is
    not a passed check.
 2. `pinned_commit`, `source_sha256`, and `lean_version` match `PINS.md`.
 3. `theorems` matches `checks.theorem_axioms.observed`, and both match the
    `AXIOMS.md` expectation.
-4. Every `negative_control_*` entry is present with a nonzero `exit`.
+4. Every configured `negative_control_*` entry is present, with a nonzero `exit`, and at least one has `class: semantic`.
 5. Spot-check at least one log under `logs/` against the numbers the
    receipt claims for it.
 
 In the GOV-01 receipt this shape carries 16 checks, all passing, including
 the two negative controls and the 162-case Python oracle — that is the
 completeness bar an instantiation should be reviewed against.
+
+## Deterministic evidence versus metadata
+
+Compare all evidence fields exactly, including source hashes, toolchain pin, checked theorem/axiom profiles, fixture counts and check outcomes. Only top-level `run_utc` and optional `run_metadata` (wall/CPU seconds and host observations) are excluded from the deterministic projection. Never discard evidence fields based on their names elsewhere in the receipt. Keep the original logs and metadata for review. Suggested by @GalleylaCryptoCurrancy in PR #857.
