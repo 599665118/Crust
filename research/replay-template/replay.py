@@ -23,6 +23,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -48,7 +49,9 @@ CONFIG = {
         "<File2.lean>": "<SHA256>",
     },
     # Substring that must appear in `lean --version` output.
-    "lean_version_marker": "<version X.Y.Z>",
+    "lean_version_marker": "<version X.Y.Z and exact toolchain commit>",
+    "lean_toolchain": "leanprover/lean4:<PINNED_TOOLCHAIN_TAG>",
+    "lean_commit_marker": "<FULL_TOOLCHAIN_COMMIT_SHA>",
     # Tokens that must not appear in any pinned source.
     "forbidden_tokens": ["sorry", "admit", "native_decide", "unsafe"],
     # Named theorems and the axioms each is expected to depend on.
@@ -100,12 +103,12 @@ def sha256(p: Path) -> str:
 def lean_prefix() -> list:
     """Prefer an explicit elan toolchain pin; fall back to lean on PATH.
 
-    Adapt the toolchain name to the pin in PINS.md. Modeled on GOV-01,
+    The toolchain name comes from CONFIG and PINS.md. Modeled on GOV-01,
     which preferred elan's leanprover/lean4:v4.36.0.
     """
     elan = shutil.which("elan") or str(Path.home() / ".elan" / "bin" / "elan")
     if Path(elan).exists():
-        return [elan, "run", "leanprover/lean4:<PINNED_TOOLCHAIN_TAG>"]
+        return [elan, "run", CONFIG["lean_toolchain"]]
     return []
 
 
@@ -133,7 +136,7 @@ def placeholders_left(cfg) -> list:
     found = []
 
     def walk(v, path):
-        if isinstance(v, str) and v.startswith("<") and v.endswith(">"):
+        if isinstance(v, str) and re.search(r"<[^<>]+>", v):
             found.append(f"{path} = {v}")
         elif isinstance(v, dict):
             for k, x in v.items():
@@ -199,6 +202,10 @@ def receipt_is_complete(receipt, cfg):
         and all(isinstance(c, dict) and c.get("pass") is True for c in checks.values())
         and any(name.startswith("negative_control_") and value.get("class") == "semantic"
                 for name, value in checks.items())
+        and all(checks[f"negative_control_{c['name']}"].get("class") == c["class"]
+                and type(checks[f"negative_control_{c['name']}"].get("exit")) is int
+                and checks[f"negative_control_{c['name']}"]["exit"] != 0
+                for c in cfg["negative_controls"])
         and receipt.get("verdict") == "pass"
     )
 
@@ -273,7 +280,7 @@ def main() -> int:
     rc, ver = run(prefix + ["lean", "--version"], HERE)
     (logs / "lean-version.log").write_text(ver)
     results["lean_version"] = ver.strip()
-    check("lean_version", rc == 0 and cfg["lean_version_marker"] in ver,
+    check("lean_version", rc == 0 and cfg["lean_version_marker"] in ver and cfg["lean_commit_marker"] in ver,
           {"version": ver.strip()})
 
     # Forbidden tokens in pinned sources
@@ -284,6 +291,12 @@ def main() -> int:
             if token in text:
                 bad.append(f"{n}:{token}")
     check("no_forbidden_tokens", not bad, {"found": bad})
+
+    if not ok:
+        results["verdict"] = "fail"
+        (HERE / "results.json").write_text(json.dumps(results, indent=2) + "\n")
+        print("VERDICT: fail (preflight)")
+        return 1
 
     axioms = {}
     with tempfile.TemporaryDirectory() as td:
