@@ -997,6 +997,16 @@
       "title": "Vietnamese README and getting started translation"
     },
     {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/822",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "GOV-01",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Percolator Governance: independent Lean advisory model replay"
+    },
+    {
       "contributor": "bebek22-jpg",
       "issue_url": "https://github.com/Solizardking/Crust/issues/764",
       "references": [
@@ -2161,5 +2171,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-27T01:03:00Z"
+  "snapshot": "2026-12-27T02:31:08Z"
 }
