@@ -1,0 +1,137 @@
+{
+  "schema": "bot04/evidence/v1",
+  "issue": 667,
+  "slot": "BOT-04",
+  "activation": "https://github.com/Solizardking/Crust/issues/667#issuecomment-8122289512",
+  "pinned_crust_revision": "fffa072db8e825560b08ee63aae525a73851815a",
+  "environment": {
+    "os": "Linux x86_64 kernel 7.0.0-58-generic",
+    "python": "3.12.3",
+    "z3_solver": "5.5.0.0 (z3 5.5.0)",
+    "solders": "0.29.0"
+  },
+  "source": {
+    "file": "lantern_vault.crust",
+    "sha256": "7ae7d0efe8972f5dc624571cae4ef2778af006a325faabbc9a0c898b49b9254c"
+  },
+  "proof": {
+    "status": "PROVED",
+    "rules": "13 of 13",
+    "receipt_file": "lantern_vault.proof.json",
+    "receipt_sha256": "510241d43efb77de281bd4c3c65c665f14c274e7c6d921336d7df0781eda8595",
+    "so_bytes": 1624,
+    "so_sha256": "bf9496a390aeb69e10896778dba873f0098865bd649ed9a41c7c72d557e5d06d",
+    "idl_sha256": "9a56c9ee3721e18cb708615a4f7391584cd673a2b8ce651b25a18eb852879fd6",
+    "receipt_recheck": "MATCHES: proved again, 13 rules, the same 1624 bytes (exit 0)"
+  },
+  "refusal_replay": {
+    "file": "refusal-replay.json",
+    "sha256": "feb480627441d2d51842644dbab4fa5423765d1e362a3a8e5dff08b9a09a9212",
+    "cases": [
+      {
+        "case": "open cap=100 (owner signer)",
+        "verdict": "accepted",
+        "error_code": null,
+        "message": null
+      },
+      {
+        "case": "tip 0",
+        "verdict": "rejected",
+        "error_code": 6001,
+        "message": "required: amount > 0"
+      },
+      {
+        "case": "tip 60",
+        "verdict": "accepted",
+        "error_code": null,
+        "message": null
+      },
+      {
+        "case": "tip 41 (past cap)",
+        "verdict": "rejected",
+        "error_code": 6002,
+        "message": "required: amount <= lantern.cap - lantern.balance"
+      },
+      {
+        "case": "tip u64-max (overflow trap case)",
+        "verdict": "rejected",
+        "error_code": 6002,
+        "message": "required: amount <= lantern.cap - lantern.balance"
+      },
+      {
+        "case": "tip 40 (exactly to cap)",
+        "verdict": "accepted",
+        "error_code": null,
+        "message": null
+      },
+      {
+        "case": "withdraw 0",
+        "verdict": "rejected",
+        "error_code": 6004,
+        "message": "required: amount > 0"
+      },
+      {
+        "case": "withdraw 101 (more than balance)",
+        "verdict": "rejected",
+        "error_code": 6005,
+        "message": "required: amount <= lantern.balance"
+      },
+      {
+        "case": "withdraw 10 wrong key",
+        "verdict": "rejected",
+        "error_code": 6003,
+        "message": "required: owner == lantern.owner"
+      },
+      {
+        "case": "withdraw 100 (exactly balance)",
+        "verdict": "accepted",
+        "error_code": null,
+        "message": null
+      },
+      {
+        "case": "withdraw 1 from empty",
+        "verdict": "rejected",
+        "error_code": 6005,
+        "message": "required: amount <= lantern.balance"
+      },
+      {
+        "case": "tip 1 with tips=u64-max (counter overflow)",
+        "verdict": "rejected",
+        "error_code": 2,
+        "message": "arithmetic failed, or trap or assert stopped it"
+      }
+    ]
+  },
+  "compiler_refusals": [
+    {
+      "file": "refuse_unknown_field.crust",
+      "verdict": "refused",
+      "exit": 2,
+      "message": "refuse_unknown_field.crust:4:5: error: unknown field box.missing"
+    },
+    {
+      "file": "refuse_fn_style.crust",
+      "verdict": "refused",
+      "exit": 2,
+      "message": "refuse_fn_style.crust:1:1: error: expected 'program', found 'fn'"
+    },
+    {
+      "file": "refuse_missing_else.crust",
+      "verdict": "not refused by parser at pinned revision; proof NOT PROVED exit 1",
+      "exit": 1,
+      "message": "BROKEN add: always total <= 100 \u2014 missing else is accepted syntax here; the Z3 rule check caught the broken invariant instead"
+    }
+  ],
+  "four_stage_status": {
+    "1_compile": "done",
+    "2_z3_proof_on_compiled_bytes": "done, 13/13 proved",
+    "3_runtime_replay": "done, local LiteSVM synthetic (labelled)",
+    "4_deployment": "not run"
+  },
+  "crust_bot_disclosure": "PENDING genuine Crust Bot run by the user on this final program \u2014 see PR body; earlier 2026-12-26 preflight disclosed on #667, retracted non-genuine claim not relied on",
+  "limitations": [
+    "Z3 verdict means these exact bytes match declared rules in Crust's model; not an audit",
+    "Local LiteSVM only; signature verification disabled in SDK test VM; wrong-key case is a require check, not signature verification",
+    "No deployment, no real funds/keys/signing/mainnet; fictional record-keeping program only"
+  ]
+}
