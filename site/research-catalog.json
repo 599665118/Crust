@@ -502,13 +502,15 @@
       "title": "Native Builder: Points and rewards calculator"
     },
     {
-      "contributor": null,
+      "contributor": "BIGNABS7",
       "issue_url": "https://github.com/Solizardking/Crust/issues/727",
-      "references": [],
+      "references": [
+        "https://github.com/Solizardking/Crust/issues/727#issuecomment-8123981863"
+      ],
       "reward_sol": 0.25,
       "slot_id": "BUILD-03",
-      "stage": "open_for_activation",
-      "status": "open",
+      "stage": "activated_pr_pending",
+      "status": "active",
       "title": "Native Builder: Task status state machine"
     },
     {
@@ -941,23 +943,27 @@
       "title": "DeFAI: Native stake lifecycle interoperability"
     },
     {
-      "contributor": null,
+      "contributor": "saripanter1",
       "issue_url": "https://github.com/Solizardking/Crust/issues/812",
-      "references": [],
+      "references": [
+        "https://github.com/Solizardking/Crust/issues/812#issuecomment-8123982074"
+      ],
       "reward_sol": 0.25,
       "slot_id": "DEFAI-02",
-      "stage": "open_for_activation",
-      "status": "open",
+      "stage": "activated_pr_pending",
+      "status": "active",
       "title": "DeFAI: Crust stake accounting and proof receipts"
     },
     {
-      "contributor": null,
+      "contributor": "bay37-ai",
       "issue_url": "https://github.com/Solizardking/Crust/issues/813",
-      "references": [],
+      "references": [
+        "https://github.com/Solizardking/Crust/issues/813#issuecomment-8123982295"
+      ],
       "reward_sol": 0.25,
       "slot_id": "DEFAI-03",
-      "stage": "open_for_activation",
-      "status": "open",
+      "stage": "activated_pr_pending",
+      "status": "active",
       "title": "DeFAI: Raydium and Orca farm discovery and provenance"
     },
     {
@@ -1030,12 +1036,14 @@
       "contributor": "GalleylaCryptoCurrancy",
       "issue_url": "https://github.com/Solizardking/Crust/issues/822",
       "references": [
+        "https://github.com/Solizardking/Crust/pull/852",
+        "https://github.com/Solizardking/Crust/pull/852#issuecomment-8123982554",
         "https://github.com/Solizardking/Crust/issues/822#issuecomment-8122311283"
       ],
       "reward_sol": 0.25,
       "slot_id": "GOV-01",
-      "stage": "activated_pr_pending",
-      "status": "active",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
       "title": "Percolator Governance: independent Lean advisory model replay"
     },
     {
@@ -1061,13 +1069,15 @@
       "title": "Fictional governance dashboard"
     },
     {
-      "contributor": null,
+      "contributor": "mahofmahof",
       "issue_url": "https://github.com/Solizardking/Crust/issues/826",
-      "references": [],
+      "references": [
+        "https://github.com/Solizardking/Crust/issues/826#issuecomment-8123988396"
+      ],
       "reward_sol": 0.25,
       "slot_id": "GOV-04",
-      "stage": "open_for_activation",
-      "status": "open",
+      "stage": "activated_pr_pending",
+      "status": "active",
       "title": "Crust × Lean × AnTT reproducibility"
     },
     {
@@ -2239,5 +2249,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-27T15:13:17Z"
+  "snapshot": "2026-12-27T15:37:18Z"
 }
