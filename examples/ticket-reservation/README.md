@@ -110,6 +110,26 @@ alphabet on a fresh capacity-5 event: 125 sequences, 375 steps, 172 accepted
 and 203 refused, with the invariant checked after every step. The totals are
 pinned in `expected_results.json`, so a change in behaviour fails the check.
 
+## What this comparison actually is, and is not
+
+- `replay.py` runs the Python reference in `reference/ticket_ref.py` and compares
+  the resulting Python data structures with the parsed contents of
+  `expected_results.json`. The comparison is between parsed JSON values, not
+  between serialized bytes, and the pinned file was itself produced by the same
+  reference in `--pin` mode.
+- So the check proves that the reference behaves the same way every run and has
+  not drifted from the snapshot. It is a determinism and regression check, not
+  an independent confirmation that the numbers are right. Independent
+  confirmation comes from a separately written implementation, and from the
+  small numbers being readable by hand in `cases.json`.
+- No compiled artifact is involved. The ELF is not executed, no proof receipt is
+  replayed here, and nothing in `replay.py` reads the `.so`, the `.proof.json` or
+  the `.idl.json`. The Z3 verdict and the ELF are checked separately by
+  `crust program` and by whoever rebuilds the bytes.
+- The reference is not a Crust interpreter: it restates the same reading of the
+  rules in Python integers. Agreement between the two shows the cases behave as
+  both expect; it is not a proof of the rules.
+
 ## Negative controls
 
 Each variant keeps the stated rules and breaks one mechanism:
@@ -127,7 +147,7 @@ Each variant keeps the stated rules and breaks one mechanism:
 | --- | --- |
 | compile and check | run, `ok` |
 | prove (Z3) | run, 24 of 24 rules proved |
-| runtime replay | not run |
+| runtime replay | not run: no ELF executed, no receipt replayed |
 | deployment | not run |
 
 ## Limits, stated plainly
@@ -146,6 +166,39 @@ Each variant keeps the stated rules and breaks one mechanism:
 - The reference model is a second implementation of the same reading of the
   rules. Agreement between the two shows the cases behave as both expect; it is
   not an independent proof of the rules.
+
+## Authorization and reachable paths, stated explicitly
+
+- Only `resize` takes a signer. `hold`, `release_hold`, `confirm` and `cancel`
+  take no signer at all and are not access controlled: whoever can send the
+  instruction can move the counts. If this ledger were used for anything real,
+  those four instructions would need an authority check that this program does
+  not have.
+- `always owner == old(owner)` proves the stored `owner` field never changes. It
+  does not prove that the caller is the owner. The `require owner == event.owner`
+  in `resize` is a refusal condition, and dropping it still proves, so
+  authorization here is asserted by the code, not established by the proof.
+- The reachable surface is exactly the six instructions and the single `Event`
+  account. There is no cross-program invocation, no second account, no token or
+  lamport movement, no upgrade path and no administrative instruction. Nothing
+  outside those six paths is covered by anything in this directory.
+- Refusal behaviour is a model-level statement from `crust program` and from the
+  reference. No runtime replay of the compiled program was run, so how the bytes
+  behave in a real VM is not observed here.
+
+## Aggregate counts, not individual seats
+
+- The ledger stores three integers: `capacity`, `held`, `confirmed`. It has no
+  seat identifier, no guest identifier and no assignment table, so it cannot say
+  which seat or which person a count refers to.
+- "A seat cannot be sold twice" is therefore an aggregate statement: the number
+  of allocated seats never exceeds capacity, and the same confirmed seat cannot
+  be cancelled twice at the level of the counter. Two guests being given the
+  same seat number is outside what this model can express or detect, because
+  seat identity does not exist in it.
+- Adding per-seat identity would need a different data model, for example a
+  bounded map from seat number to holder, with its own rules. That is not part
+  of this submission.
 
 ## Disclosure
 
