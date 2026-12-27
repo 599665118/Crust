@@ -1,6 +1,6 @@
 {
   "schema": "crust/contributor-directory/v1",
-  "snapshot": "2026-12-27T02:33:59Z",
+  "snapshot": "2026-12-27T12:27:24Z",
   "contributors": [
     {
       "github": "0sumTX",
@@ -492,9 +492,11 @@
           "slot_id": "BTC-R3",
           "title": "Inert Bitcoin data representation and round-trip evidence",
           "issue": "https://github.com/Solizardking/Crust/issues/553",
-          "status": "conditional",
+          "status": "accepted",
           "reward_sol": 0.25,
           "references": [
+            "https://github.com/Solizardking/Crust/pull/659",
+            "https://github.com/Solizardking/Crust/pull/659#issuecomment-8113197463",
             "https://github.com/Solizardking/Crust/issues/553#issuecomment-8078957843"
           ]
         },
@@ -738,9 +740,11 @@
           "slot_id": "IMP-05",
           "title": "Imperial × Crust: static paper-only evidence view",
           "issue": "https://github.com/Solizardking/Crust/issues/768",
-          "status": "active",
+          "status": "accepted",
           "reward_sol": 0.25,
           "references": [
+            "https://github.com/Solizardking/Crust/pull/796",
+            "https://github.com/Solizardking/Crust/pull/796#issuecomment-8120289427",
             "https://github.com/Solizardking/Crust/issues/768#issuecomment-8099864504"
           ]
         }
@@ -1251,6 +1255,16 @@
             "https://github.com/Solizardking/Crust/pull/670",
             "https://github.com/Solizardking/Crust/pull/670#issuecomment-8086474730",
             "https://github.com/Solizardking/Crust/issues/652#issuecomment-8084469724"
+          ]
+        },
+        {
+          "slot_id": "GOV-02",
+          "title": "Governance evidence and multisig documentation",
+          "issue": "https://github.com/Solizardking/Crust/issues/824",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/824#issuecomment-8120292243"
           ]
         }
       ],
