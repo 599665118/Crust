@@ -1,18 +1,37 @@
 """Studio playground asks the Crust faucet, and shows its own answer."""
 import io
 import json
+import time
 import unittest
 from unittest.mock import patch
 from urllib.error import HTTPError
 
-from crustcli.solana_ops import _validate_pubkey
-from studio import hub, playground
+from crustcli.solana_ops import (
+    _b58encode,
+    _validate_pubkey,
+    _validate_spendable_pubkey,
+    decode_pubkey,
+    request_airdrop,
+)
+from compiler.pda import on_curve
+from studio import __main__ as server, hub, playground
 from tests.test_studio_safety import Server
 
-WALLET = "1" * 32
+# On-curve fixture wallets. The all-zero System Program address is not spendable.
+WALLET = "FAe4sisG95oZ42w7buUn5qEE4TAnfTTFPiguZUHmhiF"
+WALLET_B = "9hSR6S7WPtxmTojgo6GG3k4yDPecgJY292j7xrsUGWBu"
+ZERO_WALLET = "1" * 32
+PDA = "jreJHtErV8wzyVGk5hvpQDDdhhzdSuXjcvtEBRAn6WU"
 SECRET_B58 = "1" * 64
+# A 64-byte value with no leading zeros, the same length class as a transaction signature.
+SIGNATURE_B58 = "67rpwLCuS5DGA8KGZXKsVQ7dnPb9goRLoKfgGbLfQg9WoLUgNY77E2jT11fem3coV9nAkguBACzrU1iyZM4B8roQ"
 KEY31 = "2mbH5rt9zKT1mTivFAie88onmfQtBU9RQhjNPLwFQs"
 KEY33 = "bTdjzaWCb6UY9AZqTMMbPSc3VzHeVR9By6ueiqrY2uVZ"
+IDENTITY = _b58encode(bytes([1]) + bytes(31))
+ORDER2 = _b58encode((2**255 - 20).to_bytes(32, "little"))
+NONCANONICAL = _b58encode((2**255 - 19).to_bytes(32, "little"))
+SHA256_HEX = "3dcd429c04de41885be6747ee3b79aa0c55a5a2dd14e0aae2d3753dea1f20793"
+HEX_SECRET = "11" * 64
 
 
 class FakeResponse:
@@ -122,7 +141,7 @@ class CrustFaucet(unittest.TestCase):
         self.assertEqual(opener.calls, [])
         self.assertEqual(answer["code"], "bad_wallet")
         self.assertFalse(answer["claimed"])
-        for pubkey in (KEY31, KEY33):
+        for pubkey in (KEY31, KEY33, ZERO_WALLET, PDA, IDENTITY, ORDER2, NONCANONICAL):
             answer, opener = self.call({"cluster": "devnet", "pubkey": pubkey}, FakeResponse(200, {"ok": True}))
             self.assertEqual(opener.calls, [])
             self.assertEqual(answer["code"], "bad_wallet")
@@ -151,18 +170,140 @@ class FaucetLimits(unittest.TestCase):
     def test_wallet_limit_is_shared_across_clients(self):
         with patch.object(playground, "FAUCET_CLIENT_LIMITER", hub.SlidingWindowLimiter(5, 60.0)), \
                 patch.object(playground, "FAUCET_WALLET_LIMITER", hub.SlidingWindowLimiter(1, 60.0)):
-            playground.check_faucet_limits("client-a", WALLET)
+            playground.check_faucet_limits("client-a", WALLET, "devnet")
             with self.assertRaises(hub.HubRateLimitError):
-                playground.check_faucet_limits("client-b", WALLET)
-            playground.check_faucet_limits("client-b", "1" * 31 + "2")
+                playground.check_faucet_limits("client-b", WALLET, "devnet")
+            playground.check_faucet_limits("client-b", WALLET, "edgenet")
+            playground.check_faucet_limits("client-b", WALLET_B, "devnet")
+
+    def test_invalid_claims_do_not_charge_the_wallet_bucket(self):
+        with patch.object(playground, "FAUCET_CLIENT_LIMITER", hub.SlidingWindowLimiter(10, 60.0)), \
+                patch.object(playground, "FAUCET_WALLET_LIMITER", hub.SlidingWindowLimiter(1, 60.0)):
+            playground.check_faucet_limits("client-a", WALLET, "mainnet-beta")
+            playground.check_faucet_limits("client-a", "not-a-wallet", "devnet")
+            playground.check_faucet_limits("client-a", ZERO_WALLET, "devnet")
+            playground.check_faucet_limits("client-a", PDA, "devnet")
+            playground.check_faucet_limits("client-b", WALLET, "devnet")
+            with self.assertRaises(hub.HubRateLimitError):
+                playground.check_faucet_limits("client-c", WALLET, "devnet")
+
+    def test_bot_handle_limit_survives_rotated_clients_and_wallets(self):
+        with patch.object(playground, "FAUCET_CLIENT_LIMITER", hub.SlidingWindowLimiter(10, 60.0)), \
+                patch.object(playground, "FAUCET_WALLET_LIMITER", hub.SlidingWindowLimiter(10, 60.0)), \
+                patch.object(playground, "FAUCET_HANDLE_LIMITER", hub.SlidingWindowLimiter(1, 60.0)):
+            playground.check_faucet_limits("client-a", WALLET, "devnet", "crust-bot")
+            with self.assertRaises(hub.HubRateLimitError):
+                playground.check_faucet_limits("client-b", WALLET_B, "edgenet", "crust-bot")
+            playground.check_faucet_limits("client-b", WALLET_B, "edgenet", "other-bot")
+
+    def test_wallet_rejection_does_not_spend_caller_or_handle_quotas(self):
+        with patch.object(playground, "FAUCET_CLIENT_LIMITER", hub.SlidingWindowLimiter(1, 60.0)), \
+                patch.object(playground, "FAUCET_WALLET_LIMITER", hub.SlidingWindowLimiter(1, 60.0)), \
+                patch.object(playground, "FAUCET_HANDLE_LIMITER", hub.SlidingWindowLimiter(1, 60.0)):
+            playground.check_faucet_limits("client-a", WALLET, "devnet", "crust-bot")
+            with self.assertRaises(hub.HubRateLimitError):
+                playground.check_faucet_limits("client-b", WALLET, "devnet", "other-bot")
+            playground.check_faucet_limits("client-b", WALLET_B, "devnet", "other-bot")
 
 
 class PubkeyCheck(unittest.TestCase):
     def test_exact_32_byte_decode_is_required(self):
         self.assertEqual(_validate_pubkey(WALLET), WALLET)
+        self.assertEqual(_validate_pubkey(ZERO_WALLET), ZERO_WALLET)
+        self.assertEqual(_validate_pubkey(PDA), PDA)
         for bad in (KEY31, KEY33, "not-a-wallet", SECRET_B58, "1" * 31, "1" * 33):
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 _validate_pubkey(bad)
+
+    def test_spendable_wallets_reject_zero_and_off_curve_addresses(self):
+        self.assertEqual(_validate_spendable_pubkey(WALLET), WALLET)
+        self.assertEqual(decode_pubkey(PDA), decode_pubkey(PDA))
+        for bad in (ZERO_WALLET, PDA):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                _validate_spendable_pubkey(bad)
+
+    def test_spendable_wallets_reject_torsion_and_noncanonical_encodings(self):
+        identity = bytes([1]) + bytes(31)
+        self.assertTrue(on_curve(identity))
+        self.assertTrue(on_curve((2**255 - 19).to_bytes(32, "little")))
+        self.assertEqual(_validate_pubkey(IDENTITY), IDENTITY)
+        self.assertEqual(_validate_pubkey(PDA), PDA)
+        for bad in (IDENTITY, ORDER2, NONCANONICAL):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                _validate_spendable_pubkey(bad)
+
+    def test_airdrop_destination_must_be_spendable(self):
+        for bad in (ZERO_WALLET, PDA, KEY31, IDENTITY, ORDER2, NONCANONICAL):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                request_airdrop("devnet", bad)
+
+
+class KeyScan(unittest.TestCase):
+    def test_long_base58_strings_skip_the_expensive_decode(self):
+        long_text = "2" * 10_000
+        started = time.monotonic()
+        server.refuse_keys({"note": long_text, "blob": "3" * 524288})
+        self.assertLess(time.monotonic() - started, 1.0)
+        with patch.object(server, "b58_decoded_length") as decode:
+            server.refuse_keys({"note": long_text})
+            decode.assert_not_called()
+        with self.assertRaises(ValueError):
+            server.refuse_keys({"note": SECRET_B58})
+
+    def test_depth_limit_fails_closed(self):
+        nested = "ok"
+        for i in range(6):
+            nested = {f"k{i}": nested}
+        server.refuse_keys(nested)
+        nested = {"k": nested}
+        with self.assertRaises(ValueError) as cm:
+            server.refuse_keys(nested)
+        self.assertRegex(str(cm.exception), "nested too deeply")
+        buried = SECRET_B58
+        for i in range(7):
+            buried = {f"k{i}": buried}
+        with self.assertRaises(ValueError):
+            server.refuse_keys(buried)
+
+    def test_sixty_four_byte_public_values_are_still_refused_as_keys(self):
+        # Studio and MCP routes do not take a transaction signature as input.
+        with self.assertRaises(ValueError) as cm:
+            server.refuse_keys({"note": SIGNATURE_B58})
+        self.assertRegex(str(cm.exception), "private key")
+
+    def test_secret_names_hex_keys_and_markers_are_refused(self):
+        for body in ({"pq_secret_key": "abc"}, {"bunker_secret": "abc"}, {"note": HEX_SECRET},
+                     {"note": "ghp_abcdefghijklmnop"}, {"note": "-----BEGIN PRIVATE KEY-----"}):
+            with self.subTest(body=body), self.assertRaises(ValueError):
+                server.refuse_keys(body)
+        server.refuse_keys({"pubkey": WALLET, "elf_sha256": SHA256_HEX, "git_sha": "41ac10eaec24449a03c206cd5fa4c7205aeb2c7b"})
+        server.refuse_keys({"github_token": "ghp_visitor_token_value"})
+
+    def test_marker_substrings_in_ordinary_text_are_accepted(self):
+        server.refuse_keys({"name": "task-runner"})
+        server.refuse_keys({"source": "// risk-free example"})
+        server.refuse_keys({"branch": "task-runner", "command": "echo risk-free"})
+
+    def test_token_shaped_secrets_are_still_refused(self):
+        secrets = (
+            "sk-" + "A" * 24,
+            "sk-proj-" + "B" * 24,
+            "ghp_" + "C" * 36,
+            "github_pat_" + "D" * 22,
+            "gho_" + "E" * 36,
+            "xoxb-" + "1" * 24,
+            "Authorization: Bearer " + "F" * 24,
+            "-----BEGIN PRIVATE KEY-----",
+        )
+        for note in secrets:
+            with self.subTest(note=note[:12]), self.assertRaises(ValueError):
+                server.refuse_keys({"note": note})
+
+    def test_walk_cap_fails_closed(self):
+        server.refuse_keys({"items": list(range(100))})
+        with self.assertRaises(ValueError) as cm:
+            server.refuse_keys({"items": list(range(server.MAX_KEY_SCAN_VALUES + 1))})
+        self.assertRegex(str(cm.exception), "too many values")
 
 
 class CrustFaucetRoute(Server):
@@ -242,9 +383,22 @@ class HostedFaucetRoute(Server):
             code, answer = self.post("/api/solana/crust-faucet", {"cluster": "devnet", "pubkey": WALLET})
             self.assertEqual(code, 429)
             # A second wallet from the same caller is also limited by the client window.
-            other = "1" * 31 + "2"
+            other = WALLET_B
             code, answer = self.post("/api/solana/crust-faucet", {"cluster": "devnet", "pubkey": other})
             self.assertEqual(code, 429)
+        self.assertEqual(len(opener.calls), 1)
+
+    def test_hosted_mainnet_does_not_consume_the_wallet_slot(self):
+        opener = FakeOpener(FakeResponse(200, {"ok": True, "network": "devnet", "wallet": WALLET,
+                                               "amountSol": 0.25, "signature": "sig", "confirmed": True}))
+        with patch.object(playground, "FAUCET_CLIENT_LIMITER", hub.SlidingWindowLimiter(10, 60.0)), \
+                patch.object(playground, "build_opener", return_value=opener):
+            code, answer = self.post("/api/solana/crust-faucet", {"cluster": "mainnet-beta", "pubkey": WALLET})
+            self.assertEqual(code, 200)
+            self.assertEqual(answer["code"], "bad_network")
+            code, answer = self.post("/api/solana/crust-faucet", {"cluster": "devnet", "pubkey": WALLET})
+            self.assertEqual(code, 200)
+            self.assertTrue(answer["claimed"])
         self.assertEqual(len(opener.calls), 1)
 
 
@@ -252,7 +406,7 @@ class AgentFaucetClaim(unittest.TestCase):
     def setUp(self):
         hub.reset_store()
         self.addCleanup(hub.reset_store)
-        for name in ("FAUCET_CLIENT_LIMITER", "FAUCET_WALLET_LIMITER"):
+        for name in ("FAUCET_CLIENT_LIMITER", "FAUCET_WALLET_LIMITER", "FAUCET_HANDLE_LIMITER"):
             p = patch.object(playground, name, hub.SlidingWindowLimiter(2, 60.0))
             p.start()
             self.addCleanup(p.stop)
@@ -316,6 +470,28 @@ class AgentFaucetClaim(unittest.TestCase):
         self.assertEqual(status, 429)
         self.assertEqual(out["error"]["code"], -32029)
         self.assertEqual(len(opener.calls), 2)
+
+    def test_one_bot_handle_cannot_rotate_clients_to_bypass_the_limit(self):
+        token = self.register()
+        opener = FakeOpener(FakeResponse(200, {"ok": True, "network": "devnet", "wallet": WALLET,
+                                               "amountSol": 0.25}))
+        with patch.object(playground, "FAUCET_CLIENT_LIMITER", hub.SlidingWindowLimiter(10, 60.0)), \
+                patch.object(playground, "FAUCET_WALLET_LIMITER", hub.SlidingWindowLimiter(10, 60.0)), \
+                patch.object(playground, "FAUCET_HANDLE_LIMITER", hub.SlidingWindowLimiter(1, 60.0)), \
+                patch.object(playground, "build_opener", return_value=opener):
+            status, out = hub.mcp_handle({"jsonrpc": "2.0", "id": 1, "method": "tools/call",
+                                          "params": {"name": "crust_faucet_claim",
+                                                     "arguments": {"pubkey": WALLET, "cluster": "devnet"}}},
+                                         token=token, client="agent-a")
+            self.assertEqual(status, 200)
+            self.assertFalse(out["result"]["isError"])
+            status, out = hub.mcp_handle({"jsonrpc": "2.0", "id": 2, "method": "tools/call",
+                                          "params": {"name": "crust_faucet_claim",
+                                                     "arguments": {"pubkey": WALLET_B, "cluster": "edgenet"}}},
+                                         token=token, client="agent-b")
+        self.assertEqual(status, 429)
+        self.assertEqual(out["error"]["code"], -32029)
+        self.assertEqual(len(opener.calls), 1)
 
 
 if __name__ == "__main__":
