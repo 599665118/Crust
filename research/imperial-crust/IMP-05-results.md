@@ -2,7 +2,7 @@
 
 For [issue #768](https://github.com/Solizardking/Crust/issues/768), activated
 for franklin52448-max on 2026-12-26. Based on upstream `main`
-`880df33384e25b23af40e5b6dc9d0a031343828c`. Independent fictional fixtures
+`f9087a724fdcc89e3e0cd7ee014b336be28b769a`. Independent fictional fixtures
 only. No affiliation or partnership with Imperial. No live quotes, orders,
 wallets, signing, or personalized recommendations. Linux x86_64,
 Python 3.12.3, Git 2.43.0.
@@ -26,7 +26,12 @@ replay code that produced it. It verifies:
   static view;
 - cost records match `fixtures/costs.json` order, zero mismatches, hash
   prefixes shown;
-- every `SHA256SUMS` manifest entry matches exact bytes.
+- every `SHA256SUMS` manifest entry matches exact bytes, and all 41 required
+  entries must be present (an emptied manifest fails);
+- `normalized_sha256` and `display_sha256` are recomputed independently
+  from the fixtures and compared in full, not only by showcase prefix;
+- missing showcase, fixture, receipt or manifest files are FAIL lines
+  with exit 1, never tracebacks.
 
 It prints a deterministic digest with measured `latency_ns` excluded, so
 repeat runs are byte-identical. `--root <pack-dir>` audits a copy, which is
@@ -54,31 +59,32 @@ stable digest ignore latency. Check `SHA256SUMS` before regenerating.
 ```text
 evidence check ok
 costs 5
-evidence_sha256 d5a1fcb560918184b29d1d05eb96ff628331f0772790da086f94c93fd3d3bf73
+evidence_sha256 9db9e311eabbff9e8645319435ac5d3139f12f98a89d13dbbb112a2b9192a8ce
 manifest_entries 41
 markets 3
 source_pins 12
-stable_digest 23e9b0185493e997381d7d3f3c4e1aa6fa79c89d975baa963f1071b5e3bd5ca6
+stable_digest 3db650cfded8617b638a84bb8a780ebcec9bbd286bf82d2cf437659dd560a87f
 ```
 
 SHA-256 pins: `showcase/evidence.json`
-`d5a1fcb560918184b29d1d05eb96ff628331f0772790da086f94c93fd3d3bf73`,
+`9db9e311eabbff9e8645319435ac5d3139f12f98a89d13dbbb112a2b9192a8ce`,
 `showcase/index.html`
-`6041cad03122deb6d367a70d351f1a6e87be30df37ee2f342ef6af9b0a7bbe79`,
+`2a8f9087406058580cc5d0e3a33671543c52567d25e29fd85c8074a5f8c9da86`,
 `receipts/wide_fee.so` (1544 bytes, recompiled locally, hash reproduced)
 `4086b66a5e3f7d7335d4ecb3ed6e3b15f8f4deda54304d55c05c9de05bd77b56`.
 
 ## Limitations
 
-- The checker audits committed evidence against committed fixtures; it does
-  not re-derive normalized values (that is `replay.py --check`'s job) and
-  does not authenticate the bundle.
+- The checker recomputes normalized/display values from committed fixtures
+  with its own integer arithmetic; it does not authenticate the bundle.
+- Current `main` compiler output differs from the pack's pinned receipts, so
+  this update also regenerates `receipts/costs.compiled.py`,
+  `receipts/normalize.compiled.py`, `showcase/evidence.json` and
+  `showcase/index.html` via `replay.py`; disclosed here and in the PR.
 - Latency figures are local fixture processing time, not exchange latency.
 - Official Imperial OpenAPI field scales were not fetched from the live API;
   historical adapter integer encodings remain unverified.
-- Results were produced in a partial checkout assembled from upstream files
-  (full clone unavailable locally); every pack file was verified against
-  `SHA256SUMS` before use.
+- Results were produced in a sparse checkout of current upstream `main`.
 
 ## Disclosure
 
@@ -86,4 +92,4 @@ Muse AI assistance was used to write the checker, run the commands above,
 and draft this report. Results are agent-run; no independent human
 verification is claimed. No third-party material was added.
 
-Signed-off-by: franklin52448-max
+Signed-off-by: franklin52448-max <franklin52448@gmail.com>
