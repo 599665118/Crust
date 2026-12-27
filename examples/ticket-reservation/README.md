@@ -19,8 +19,10 @@ The program makes the accounting checkable. Seats are either `held` (waiting
 for payment) or `confirmed`, and the rule `always held + confirmed <= capacity`
 holds for every event after every instruction. That is the same statement as
 `allocated + available = capacity` with `available` never negative. A cancelled
-seat becomes available again and can be reallocated; a confirmed seat cannot be
-sold twice because nothing can push `held + confirmed` past `capacity`.
+seat becomes available again and can be reallocated, and a confirmed seat cannot
+be counted twice because nothing can push `held + confirmed` past `capacity`.
+These are counts, not seat identities; see "Aggregate counts, not individual
+seats" below.
 
 ## Files
 
@@ -31,7 +33,7 @@ sold twice because nothing can push `held + confirmed` past `capacity`.
 | `examples/ticket-reservation/reference/ticket_ref.py` | independent integer reference; imports nothing from Crust |
 | `examples/ticket-reservation/cases.json` | 12 named synthetic cases |
 | `examples/ticket-reservation/expected_results.json` | pinned expected results for those cases and the sweep |
-| `examples/ticket-reservation/replay.py` | replays the cases against the reference and byte-compares with the pinned file |
+| `examples/ticket-reservation/replay.py` | replays the cases through the reference and compares the parsed values with the pinned file |
 
 The variants are declared in `tools/negative-tests.json` under the case name
 `ticket-reservation`, so the repository's own harness runs them.
@@ -70,9 +72,11 @@ Observed, at the pins above:
 
 ## What is proved
 
-Twenty-four rules, listed by `crust program`:
+Twenty-four counted rules, plus the tool's own line that the compiled bytes do
+what the source says:
 
-- `the compiled bytes do what the source says`
+- `the compiled bytes do what the source says` (the tool's summary line, not one
+  of the 24 counted rules)
 - `open`: `held == 0`, `confirmed == 0`, and the capacity rule
 - `hold`, `release_hold`, `confirm`, `cancel`: the per-instruction `ensure`
   rules, `always held + confirmed <= capacity`, and `always owner == old(owner)`
@@ -84,10 +88,10 @@ Twenty-four rules, listed by `crust program`:
 
 ## Refusals
 
-Each case in `cases.json` names a step and the refusal the reference expects.
-`replay.py` also checks, for every step of every case and of the sweep, that a
-refusal left the recorded state byte-identical and that the invariant still
-held. The named refusals:
+`cases.json` lists the steps of each case; `expected_results.json` records the
+refusal the reference expects for each step. `replay.py` also checks, for every
+step of every case and of the sweep, that a refusal left `capacity`, `held` and
+`confirmed` unchanged and that the invariant still held. The named refusals:
 
 | Case | Expected |
 | --- | --- |
@@ -169,11 +173,12 @@ Each variant keeps the stated rules and breaks one mechanism:
 
 ## Authorization and reachable paths, stated explicitly
 
-- Only `resize` takes a signer. `hold`, `release_hold`, `confirm` and `cancel`
-  take no signer at all and are not access controlled: whoever can send the
-  instruction can move the counts. If this ledger were used for anything real,
-  those four instructions would need an authority check that this program does
-  not have.
+- Only `open` and `resize` take a signer, and only `resize` compares it. `hold`,
+  `release_hold`, `confirm` and `cancel` take no signer at all and are not access
+  controlled: whoever can send the instruction can move the counts. `open` takes
+  a signer but uses it only to record `owner`, so it does not check anything
+  either. If this ledger were used for anything real, those four instructions
+  would need an authority check that this program does not have.
 - `always owner == old(owner)` proves the stored `owner` field never changes. It
   does not prove that the caller is the owner. The `require owner == event.owner`
   in `resize` is a refusal condition, and dropping it still proves, so
@@ -188,9 +193,9 @@ Each variant keeps the stated rules and breaks one mechanism:
 
 ## Aggregate counts, not individual seats
 
-- The ledger stores three integers: `capacity`, `held`, `confirmed`. It has no
-  seat identifier, no guest identifier and no assignment table, so it cannot say
-  which seat or which person a count refers to.
+- The ledger stores an owner key and three integers: `capacity`, `held`,
+  `confirmed`. It has no seat identifier, no guest identifier and no assignment
+  table, so it cannot say which seat or which person a count refers to.
 - "A seat cannot be sold twice" is therefore an aggregate statement: the number
   of allocated seats never exceeds capacity, and the same confirmed seat cannot
   be cancelled twice at the level of the counter. Two guests being given the
