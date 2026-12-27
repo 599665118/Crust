@@ -1,6 +1,6 @@
 {
   "schema": "crust/contributor-directory/v1",
-  "snapshot": "2026-12-27T16:00:27Z",
+  "snapshot": "2026-12-27T16:18:00Z",
   "contributors": [
     {
       "github": "0sumTX",
@@ -1914,16 +1914,6 @@
           ]
         },
         {
-          "slot_id": "BOT-05",
-          "title": "Crust Bot: multilingual onboarding and parity audit",
-          "issue": "https://github.com/Solizardking/Crust/issues/668",
-          "status": "active",
-          "reward_sol": 0.25,
-          "references": [
-            "https://github.com/Solizardking/Crust/issues/668#issuecomment-8123509258"
-          ]
-        },
-        {
           "slot_id": "PERPS-05",
           "title": "Crust Perps: independent review",
           "issue": "https://github.com/Solizardking/Crust/issues/763",
@@ -1932,6 +1922,16 @@
           "references": [
             "https://github.com/Solizardking/Crust/issues/763#issuecomment-8099851558",
             "https://github.com/Solizardking/Crust/issues/763#issuecomment-8098918708"
+          ]
+        },
+        {
+          "slot_id": "CV-01",
+          "title": "Crust-native state and storage research",
+          "issue": "https://github.com/Solizardking/Crust/issues/859",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/859#issuecomment-8124815440"
           ]
         }
       ],
