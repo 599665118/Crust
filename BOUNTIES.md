@@ -18,8 +18,8 @@ Last GitHub sync: 2026-12-26T04:45:27Z
 | Metric | Slots | Amount |
 | --- | ---: | ---: |
 | **Total pool** | 152 | **38.00 SOL** |
-| Available to earn (open, unclaimed) | 12 | 3.00 SOL |
-| Claimed / active (in progress or awaiting review) | 41 | 10.25 SOL |
+| Available to earn (open, unclaimed) | 11 | 2.75 SOL |
+| Claimed / active (in progress or awaiting review) | 42 | 10.50 SOL |
 | Accepted, awaiting payout | 99 | 24.75 SOL |
 | Paid out | 0 | 0.00 SOL |
 
@@ -168,6 +168,7 @@ Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 38.0
 | `DEFAI-03` | [#813](https://github.com/Solizardking/Crust/issues/813) | DeFAI: Raydium and Orca farm discovery and provenance | [@bay37-ai](https://github.com/bay37-ai) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activated · PR pending</sub> | — |
 | `GOV-02` | [#824](https://github.com/Solizardking/Crust/issues/824) | Governance evidence and multisig documentation | [@Rahulboss7788](https://github.com/Rahulboss7788) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activated · PR pending</sub> | — |
 | `GOV-04` | [#826](https://github.com/Solizardking/Crust/issues/826) | Crust × Lean × AnTT reproducibility | [@mahofmahof](https://github.com/mahofmahof) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activated · PR pending</sub> | — |
+| `CV-02` | [#860](https://github.com/Solizardking/Crust/issues/860) | Crust-native portable host interface and reproducibility | [@webski101](https://github.com/webski101) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activated · PR pending</sub> | — |
 | `DGP-01` | [#869](https://github.com/Solizardking/Crust/issues/869) | Crust DeFi Grand Prix: newcomer benchmark reproduction | [@flyingspud90-ux](https://github.com/flyingspud90-ux) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activated · PR pending</sub> | — |
 | `BOT-05` | [#668](https://github.com/Solizardking/Crust/issues/668) | Crust Bot: multilingual onboarding and parity audit | — (unclaimed) | 0.25 SOL | 🟢 Open<br><sub>open for activation</sub> | — |
 | `BUILD-08` | [#732](https://github.com/Solizardking/Crust/issues/732) | Native Builder: Two-asset pool accounting teaching model | — (unclaimed) | 0.25 SOL | 🟢 Open<br><sub>open for activation</sub> | — |
@@ -179,7 +180,6 @@ Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 38.0
 | `DEFAI-06` | [#816](https://github.com/Solizardking/Crust/issues/816) | DeFAI: Read-only DeFAI MCP and independent conformance | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
 | `DEFAI-07` | [#820](https://github.com/Solizardking/Crust/issues/820) | DeFAI: reBase public evidence and exit assurance | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
 | `GOV-03` | [#825](https://github.com/Solizardking/Crust/issues/825) | Fictional governance dashboard | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
-| `CV-02` | [#860](https://github.com/Solizardking/Crust/issues/860) | Crust-native portable host interface and reproducibility | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
 | `CV-03` | [#861](https://github.com/Solizardking/Crust/issues/861) | Independent Crust client assurance and Devnet readiness | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
 
 ## Live GitHub activity
@@ -442,7 +442,7 @@ Linked PRs are pull requests that GitHub shows as cross-referenced from the issu
 - `GOV-03` (#825): Owner-approved commitment, not escrowed or paid. Research only: reproducible local or fictional evidence, DCO and AI disclosure. Star and fork before activation; one active slot per account. Claims via crust.trade/claim under published terms; no DMs. No signing, broadcast, live deployment or autonomous fund movement.
 - `GOV-04` (#826): Owner-approved commitment, not escrowed or paid. Research only: reproducible local or fictional evidence, DCO and AI disclosure. Star and fork before activation; one active slot per account. Claims via crust.trade/claim under published terms; no DMs. No signing, broadcast, live deployment or autonomous fund movement. Owner-approved one-slot activation; participation confirmed in request, newcomer-first queue checked. Existing terms preserved; no payout.
 - `CV-01` (#859): Owner-approved 0.25 SOL commitment, not escrowed or paid. Local research only; no live operations. Star and fork before activation; one active slot per account. DCO and AI disclosure. Claims only after universal portal opening; no DMs. Owner approved switch from voluntarily withdrawn BOT-05; one active slot, star/fork confirmed by contributor, no payout. Scoped ordinary fictional model acceptance at exact reviewed head, 74,338 independent comparisons and matched fixture digests. CI action-required; no native validator or formal proof claim, no payout.
-- `CV-02` (#860): Owner-approved 0.25 SOL commitment, not escrowed or paid. Local research only; no live operations. Star and fork before activation; one active slot per account. DCO and AI disclosure. Claims only after universal portal opening; no DMs.
+- `CV-02` (#860): Owner-approved 0.25 SOL commitment, not escrowed or paid. Local research only; no live operations. Star and fork before activation; one active slot per account. DCO and AI disclosure. Claims only after universal portal opening; no DMs. Owner approved one next slot following CV-01 acceptance. No payout.
 - `CV-03` (#861): Owner-approved 0.25 SOL commitment, not escrowed or paid. Local research only; no live operations. Star and fork before activation; one active slot per account. DCO and AI disclosure. Claims only after universal portal opening; no DMs.
 - `DGP-01` (#869): Owner approved a dedicated newcomer activation. Star/fork confirmation pending and required for claim eligibility. Reproduce from source, offline only; DCO and AI disclosure. No payment before universal portal opening. No DMs.
 - `crust-svm-1` (crust-svm#3): Round 2 (crust-svm) slot based on crust-svm PR #2 (merged at 227bdf9); activated for 1032311094 9:57 AM ET Dec 24. PR pending. Deadline 2027-01-06.
