@@ -126,7 +126,7 @@ mismatch:
    if any, the exact commit SHA, SHA-256 of each pinned file (computed by
    you, from the pinned checkout), and the toolchain version + commit.
 4. Fill in the `CONFIG` block at the top of `replay.py` with the same values,
-   adapt the build steps to the pinned sources, adapt or disable the oracle,
+   include the exact Lean toolchain tag and separate version and exact toolchain commit markers, adapt the build steps to the pinned sources, adapt or disable the oracle,
    set `CONFIG.template` explicitly to `False`, and supply at least one meaningful semantic control per `TAMPER.md`.
 5. Fill in the expected axiom profile in `AXIOMS.md` from the source's own
    claims (the replay then *verifies* it; it does not take it on trust).
@@ -151,3 +151,5 @@ do not copy it in.
 ## Independent review improvements
 
 Thanks to [@GalleylaCryptoCurrancy](https://github.com/GalleylaCryptoCurrancy) for the GOV-01 foundation and the [template review](https://github.com/Solizardking/Crust/pull/857#issuecomment-8124141140): explicit template rejection, separate nondeterministic run metadata, and a required ordinary mathematical model control. The reviewer checklist now refuses absent checks.
+
+Thanks again to @GalleylaCryptoCurrancy for the [exact-head independent review](https://github.com/Solizardking/Crust/pull/857#issuecomment-8124382672), including the embedded placeholder and receipt skeleton corrections.
