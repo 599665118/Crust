@@ -1037,6 +1037,18 @@
       "title": "DeFAI: reBase public evidence and exit assurance"
     },
     {
+      "contributor": "flyingspud90-ux",
+      "issue_url": "https://github.com/Solizardking/Crust/issues/869",
+      "references": [
+        "https://github.com/Solizardking/Crust/pull/808#issuecomment-8125111766"
+      ],
+      "reward_sol": 0.25,
+      "slot_id": "DGP-01",
+      "stage": "activated_pr_pending",
+      "status": "active",
+      "title": "Crust DeFi Grand Prix: newcomer benchmark reproduction"
+    },
+    {
       "contributor": "FluxSurgeDreamer",
       "issue_url": "https://github.com/Solizardking/Crust/issues/488",
       "references": [
@@ -2279,5 +2291,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-27T16:18:00Z"
+  "snapshot": "2026-12-27T16:33:02Z"
 }
