@@ -930,12 +930,14 @@
       "contributor": "webski101",
       "issue_url": "https://github.com/Solizardking/Crust/issues/859",
       "references": [
+        "https://github.com/Solizardking/Crust/pull/868",
+        "https://github.com/Solizardking/Crust/pull/868#issuecomment-8125441306",
         "https://github.com/Solizardking/Crust/issues/859#issuecomment-8124815440"
       ],
       "reward_sol": 0.25,
       "slot_id": "CV-01",
-      "stage": "activated_pr_pending",
-      "status": "active",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
       "title": "Crust-native state and storage research"
     },
     {
@@ -2291,5 +2293,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-27T16:33:02Z"
+  "snapshot": "2026-12-27T16:49:32Z"
 }
