@@ -941,13 +941,15 @@
       "title": "Crust-native state and storage research"
     },
     {
-      "contributor": null,
+      "contributor": "webski101",
       "issue_url": "https://github.com/Solizardking/Crust/issues/860",
-      "references": [],
+      "references": [
+        "https://github.com/Solizardking/Crust/issues/860#issuecomment-8125483544"
+      ],
       "reward_sol": 0.25,
       "slot_id": "CV-02",
-      "stage": "open_for_activation",
-      "status": "open",
+      "stage": "activated_pr_pending",
+      "status": "active",
       "title": "Crust-native portable host interface and reproducibility"
     },
     {
@@ -2293,5 +2295,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-27T16:49:32Z"
+  "snapshot": "2026-12-27T16:51:35Z"
 }
