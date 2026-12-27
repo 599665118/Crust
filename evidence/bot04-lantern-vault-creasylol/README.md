@@ -91,8 +91,20 @@ rejection. Cap 100.
 Genuine Crust Bot preflight run 2026-12-26 09:09 WAT is disclosed on
 #667 (token.crust, ELF 880 bytes, LiteSVM 147 cases). An earlier
 non-genuine claim was retracted on-thread and is not relied on.
-A genuine Crust Bot run on this final program is disclosed in the PR
-body. <!-- filled before submission -->
+A genuine Crust Bot run on this final program was completed
+2026-12-27 15:31–15:33 WAT; full disclosure in the PR body.
+
+### Crust Bot Verification Disclosure (BOT-04 / #667)
+
+- **Bot & run time:** [Crust Bot](https://x.ai/bot/ndRfSS3Jj4l3F8qHm-5KO) for `creasylol` — Sun 27 Dec 2026, 15:31–15:33 WAT (UTC+1) / 14:31–14:33 UTC. Offline and synthetic only (no deployment, no keys, no signing, no real funds).
+- **Repo & toolchain:** `Solizardking/Crust` `main` @ `bb8edace84e05dfaac88270073c3599cc44c765a` (clean checkout); Python 3.13.5, Z3 5.5.0, solders 0.29.0, `crust 0.1.0`.
+- **Source:** `lantern_vault.crust` (1,335 bytes), SHA-256 `7ae7d0efe8972f5dc624571cae4ef2778af006a325faabbc9a0c898b49b9254c` (matches).
+- **Build & scoped Z3 proof (`./crust program lantern_vault.crust`, proof on):** `PROVED`, 13 of 13 rules, compiled-bytes check `proved` (78 paths, 1,160 queries). Output `.so`: **1,624 bytes**, SHA-256 `bf9496a390aeb69e10896778dba873f0098865bd649ed9a41c7c72d557e5d06d`.
+  - Per-rule verdicts (all 13 `proved`): open ensure balance==0; open ensure tips==0; open always balance<=cap; tip ensure balance==old+amount; tip ensure tips==old+1; tip always balance<=cap; tip always owner==old(owner); tip always cap==old(cap); withdraw ensure balance==old-amount; withdraw ensure tips==old(tips); withdraw always balance<=cap; withdraw always owner==old(owner); withdraw always cap==old(cap).
+- **Receipt re-check (exit 0):** `MATCHES: proved again, 13 rules, the same 1624 bytes`.
+- **Offline runtime replay (LiteSVM, cap 100):** open accepted; tip 0 rejected 6001; tip 41 at balance 60 rejected 6002; tip u64::MAX rejected 6002; withdraw 0 rejected 6004; withdraw 101 rejected 6005; withdraw wrong key rejected 6003; withdraw exactly 100 accepted; tip with tips=u64::MAX trapped code 2.
+- **Compiler refusals:** unknown field refused exit 2; fn-style refused exit 2.
+- **Not run:** Agave localnet not run; Lean exact-ELF proof not run; deployment not run. Z3 proof is a scoped automated check, not a security audit.
 
 ## Limitations
 
