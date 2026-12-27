@@ -37,5 +37,3 @@ d5a1fcb560918184b29d1d05eb96ff628331f0772790da086f94c93fd3d3bf73  ./showcase/evi
 b3382a5b442eda0349a5332cbd01cca35c382446a3504ccdd3bc91d418abca1b  ./SOURCES.md  # pragma: allowlist secret
 40280d10b234f922e1d3c7e23271654328790243d9d8bf6808912057c66bc79a  ./tests/test_imp.py  # pragma: allowlist secret
 fd68ea3729069fc61d45387eaa244ee27ce06e9b5c7a2db0bcc02f54a8d8ef0e  ./IMP-04-results.md  # pragma: allowlist secret
-b92b7ff6ac4b78944e34fe0a910fd638388a7432eb13ee66140415cfee90c50a  ./python/check_evidence.py  # pragma: allowlist secret
-314b231737d9a7c55ac9d27a58223dfc3015592f353c7b3fe6da6eaab9b6d305  ./IMP-05-results.md  # pragma: allowlist secret
