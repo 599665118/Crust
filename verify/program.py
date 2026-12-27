@@ -26,9 +26,10 @@ from compiler.program import (ERR_ACCOUNT, ERR_ARITHMETIC, ERR_FUNDS, ERR_NO_MAT
                               SYSTEM_SIZES, TOKEN_FIELDS, TOKENS, WRITES, Assign, Field, IfStmt, Instruction, Mark,
                               Require, Send, authority_name, data_size, layouts, network_sizes)
 from compiler.program_sbpf import compile_program
+from compiler.program_order import Short
 from compiler.version import toolchain
 
-from .exact import MAX, TOKEN_PROGRAM, W, Input, Machine, Path, Unproved, _poly, explore
+from .exact import MAX, TOKEN_PROGRAM, W, Input, Machine, Sym, Unproved, _poly, compared_words, explore, named
 from .programs import (LIMITS, Accept, Account, Divider, Reject, _is_floor, _lemma, _need, amm_lemmas, compare, same32)
 
 
@@ -222,6 +223,8 @@ class Meaning:
         if isinstance(n, Field):
             return self.field(n.account, n.name, old)
         if isinstance(n, A.Unary):
+            if n.op == "~":
+                return (~self.value(n.expr, env, old)) & MAX
             return not self.value(n.expr, env, old)
         if isinstance(n, A.BinOp):
             return self.binary(n, env, old)
@@ -265,6 +268,8 @@ class Meaning:
         a, b = self.value(n.left, env, old), self.value(n.right, env, old)
         if n.op in "/%":
             return self.divide(a, b)[n.op == "%"]
+        if n.op in ("&", "|", "^"):
+            return {"&": lambda: a & b, "|": lambda: a | b, "^": lambda: a ^ b}[n.op]()
         return self.number(a + b if n.op == "+" else a - b if n.op == "-" else a * b)
 
     def divide(self, a, b):
@@ -322,8 +327,61 @@ class Meaning:
         return self.rule(rule.expr, env)
 
 
+def standalone_meaning(program, src):
+    """Raw standalone ABI: one account, 8 data bytes, arguments without discriminators.
+
+    Layout failures, a missing signer or writable flag, a duplicate marker other
+    than 0xff, an executable account, and an owner other than the program id
+    return error 1. The result word is the first 8 bytes of account data.
+    """
+    ins = program.instructions[0]
+    if src.word(0) != 1:
+        return Reject(ERR_ACCOUNT)
+    flags = src.word(8) % (1 << 32)
+    if flags != 0x000101FF:
+        return Reject(ERR_ACCOUNT)
+    if src.word(88) != 8:
+        return Reject(ERR_ACCOUNT)
+    ix_len_at = 8 + 88 + 8 + 10240 + 8
+    ix = ix_len_at + 8
+    ix_size = 8 * len(ins.args)
+    if src.word(ix_len_at) != ix_size:
+        return Reject(ERR_ACCOUNT)
+    program_id = ix + ix_size
+    if not all(src.word(48 + k) == src.word(program_id + k) for k in range(0, 32, 8)):
+        return Reject(ERR_ACCOUNT)
+    m = Meaning(program, ins, src)
+    env = {"U64_MAX": MAX}
+    for i, (name, typ) in enumerate(ins.args):
+        env[name] = src.word(ix + 8 * i)
+    try:
+        for st in ins.body:
+            standalone_statement(m, st, env)
+    except Stop as stop:
+        return Reject(stop.code)
+    return Accept(m.writes)
+
+
+def standalone_statement(m, s, env):
+    if isinstance(s, Require):
+        if not m.value(s.expr, env):
+            raise Stop(s.code)
+    elif isinstance(s, Assign):
+        m.writes[96] = m.value(s.expr, env)
+    elif isinstance(s, A.Let):
+        env[s.name] = m.value(s.expr, env)
+    elif isinstance(s, IfStmt):
+        body = s.then if m.value(s.cond, env) else s.otherwise
+        for t in body or ():
+            standalone_statement(m, t, env)
+    else:
+        raise Unproved("standalone specification does not cover this statement")
+
+
 def meaning(program, src, sizes=SYSTEM_SIZES):
     """The whole program as a specification, over the given account layouts."""
+    if getattr(program, "standalone", False):
+        return standalone_meaning(program, src)
     for ins in (layout for i in program.instructions for layout in layouts(i, sizes)):
         m = Meaning(program, ins, src)
         if m.matches():
@@ -379,6 +437,7 @@ def _check_divide_shell(build):
 
 
 SMALL, WIDE, CUT = 1 << 37, 1 << 50, 23  # as in compiler/program_fast.py
+SHARE = 24  # the bits that a ``Short`` division leaves out of its guess
 
 
 def _in_range(path, core, a, b, c):
@@ -449,6 +508,89 @@ def _core_step(core):
     return step
 
 
+def _short_ranges(core, a, b, c, x, z):
+    """What has to hold before a ``Short`` division (compiler/program_order.py): each of these is at least zero."""
+    top = 1 << SHARE
+    out = [c - 1, b - x * top, x * top + top - 1 - b, *(most - v for most, v in zip(core.most, (a, b, c)))]
+    return out + ([c - b, z * top - c - 1, c + 2 * top - z * top] if core.wide else [c - a])
+
+
+def _short_lemma(build, core):
+    """``core`` leaves floor(a * b / c) in the register of a, if x = floor(b / 2^24), and changes only x and z.
+
+    With b = 2^24 * x + b0 the guess q is floor(a * x / c) * 2^24, or floor(a * x / z) if it is wide. It is never too
+    large, and a * b - q * c fits 64 bits, so one more division settles the rest.
+    """
+    ra, rb, rc, rx, rz = core.regs
+    code, top, most_a = Machine(build.elf, None).code, 1 << SHARE, core.most[0]
+    if [code[core.wrap + i] for i in range(4)] != [(0x2f, ra | rb << 4, 0, 0), (0xbf, rz | rx << 4, 0, 0),
+                                                   (0x2f, rz | rc << 4, 0, 0), (0x1f, ra | rz << 4, 0, 0)]:
+        raise Unproved("a short division does not have the expected shape")
+    if len({*core.regs, 1, 10}) != 7:
+        raise Unproved("a short division uses a register twice")
+
+    def both(path, u, v):
+        """Two numbers shown not to be negative: neither is their product."""
+        _need(path.refuted(_poly(-1 - u)) and path.refuted(_poly(-1 - v)), "a step of the argument fails")
+        path.assume(_poly(u * v))
+
+    def setup(path, R):
+        a, x, b0, c = path.fresh("a"), path.fresh("x"), path.fresh("b0", top), path.fresh("c")
+        b = x * top + b0
+        z = path.fresh("z") if core.wide else None
+        for p in _short_ranges(core, a, b, c, x, z):
+            path.assume(_poly(p))
+        both(path, most_a - a, x)
+        both(path, a, top - 1 - b0)
+        both(path, a, b0)
+        R[ra], R[rb], R[rc], R[rx], R[rz] = a, b, c, x, z
+        return a, b, c, x, b0, z
+
+    def goal(path, R, pc, ghost):
+        a, b, c, *_ = ghost
+        _need(_is_floor(path, R[ra], a * b, c), "wrong quotient")
+        _need(path.equal(R[rb], b) and path.equal(R[rc], c), "an operand changed")
+
+    def cuts(path):
+        def wrap(m):
+            R = m.reg
+            a, b, c, q, z = R[ra], R[rb], R[rc], R[rx], R[rz]
+            if core.wide:
+                x = b // top  # the same x as before
+                both(path, a, z - x)
+                _need(path.refuted(_poly(q - a - 1)), "the guess is too large")
+                path.assume(_poly(a - q))
+                both(path, q, z * top - c)
+                both(path, q, c + 2 * top - z * top)
+            rest = a * b - q * c
+            _need(path.refuted(_poly(-1 - rest)) and path.refuted(_poly(rest - W)), "the remainder does not fit")
+            R[ra], R[rz] = rest, None
+            return core.wrap + 4
+        return {core.wrap: wrap}
+    return _lemma(build.elf, core.start, (core.end,), setup, goal, cuts)
+
+
+def _short_step(core):
+    """Use the lemma about a ``Short`` division instead of running it again."""
+    ra, rb, rc, rx, rz = core.regs
+
+    def step(m):
+        R, path = m.reg, m.input.path
+        a, b, c = R[ra], R[rb], R[rc]
+        nonzero, *ranges = _short_ranges(core, a, b, c, R[rx], R[rz])
+        for divisor in (nonzero, R[rz] - 1) if core.wide else (nonzero,):
+            _need(path.refuted(_poly(-1 - divisor)), "a short division by zero")
+        # The program may check a range afterwards. Until then a result outside the ranges could be any number.
+        if all(p >= 0 for p in ranges):
+            R[ra] = a * b // c
+        else:
+            name = named("any", core.start, *(frozenset(_poly(R[r]).items()) for r in core.regs))
+            R[ra] = Sym(path, {(name,): 1}) if name in path.names else path.fresh(name)
+        R[rx] = R[rz] = None
+        return core.end
+    return step
+
+
 def prove_bytes(build, sizes=SYSTEM_SIZES):
     cuts, lemmas = {}, {}
     if build.divider:
@@ -457,14 +599,17 @@ def prove_bytes(build, sizes=SYSTEM_SIZES):
         lemmas = amm_lemmas(build.elf, Divider(None, d.start, d.split, d.normal, d.done, d.overflow))
         cuts = {d.entry: _divide_step(d)}
     for i, core in enumerate(build.cores):
-        lemmas[f"short division {i + 1}"] = _core_lemma(build, core)
-        cuts[core.start] = _core_step(core)
+        lemma, step = (_short_lemma, _short_step) if isinstance(core, Short) else (_core_lemma, _core_step)
+        lemmas[f"short division {i + 1}"] = lemma(build, core)
+        cuts[core.start] = step(core)
+
+    cases = compared_words(build.elf)  # account flags: byte by byte in the source, all at once in fast instructions
 
     def check(path):
-        machine = Machine(build.elf, Input(path))
+        machine = Machine(build.elf, Input(path, cases))
         want = meaning(build.program, machine.input, sizes)
         compare(path, machine, machine.run(cuts=cuts), want)
-    return {**explore(check), **({"lemmas": lemmas} if lemmas else {})}
+    return {**explore(check, light=True), **({"lemmas": lemmas} if lemmas else {})}
 
 
 # --- step 2: the rules ---------------------------------------------------
@@ -513,6 +658,7 @@ def _prove_rule(build, ins, check):
     broken, succeeded = [], []
 
     def visit(path):
+        broken.clear()
         m = Meaning(build.program, ins, Input(path))
         if _run_with_assumptions(m):
             succeeded.append(1)
@@ -520,7 +666,7 @@ def _prove_rule(build, ins, check):
                 broken.append(path)
                 raise Unproved("broken")
     try:
-        explore(visit)
+        explore(visit, light=True)
         # A rule about an instruction that always fails would hold for the wrong reason.
         return None if succeeded else ("this instruction can never succeed", None)
     except Unproved as error:
@@ -783,7 +929,7 @@ def find_example(build, ins, check, path):
     rng = random.Random(1)
     offsets = [int(n[2:]) for n in path.names if n.startswith("in")]
     for _ in range(3000):
-        words = {o: rng.choice((0, 1, 2, 3, 999, 1000, MAX, rng.randrange(1 << rng.randrange(1, 65)))) for o in offsets}
+        words = {o: rng.choice((0, 1, 2, 3, 999, (10 ** 3), MAX, rng.randrange(1 << rng.randrange(1, 65)))) for o in offsets}
         found = breaks(build, ins, check, words)
         if found:
             return describe(found)
@@ -839,8 +985,14 @@ def _tasks(build, sizes):
 _worker = []
 
 
-def _start_worker(source, network, optimize):
-    build = compile_program(source, network, optimize)
+def _start_worker(build, network, elf_sha256):
+    """Install the parent's compiled ``Build``. Workers do not compile again.
+
+    The ELF pin is checked here and again before every task, so a worker proves
+    the same bytes the parent compiled.
+    """
+    if hashlib.sha256(build.elf).hexdigest() != elf_sha256:
+        raise Unproved("the worker received compiled bytes that do not match the pin")
     _worker[:] = [build.elf, *_tasks(build, network_sizes(network))]
 
 
@@ -859,13 +1011,15 @@ def prove_program(source, build=None, network="both", jobs=1, optimize=False):
     A ``build`` passed in must have been compiled for the same target.
 
     ``jobs`` processes share the work. The receipt is the same apart from the time it took.
+    Compilation happens once in the parent; workers receive that ``Build`` and
+    check ``elf_sha256`` before proving.
     """
     start = time.time()
     build = build or compile_program(source, network, optimize)
     tasks, elf_sha256 = _tasks(build, network_sizes(network)), hashlib.sha256(build.elf).hexdigest()
     if jobs > 1:
         import multiprocessing
-        with multiprocessing.get_context("spawn").Pool(jobs, _start_worker, (source, network, optimize)) as pool:
+        with multiprocessing.get_context("spawn").Pool(jobs, _start_worker, (build, network, elf_sha256)) as pool:
             done = pool.map(_run_task, [(i, elf_sha256) for i in range(len(tasks))], chunksize=1)
     else:
         done = [task() for task in tasks]

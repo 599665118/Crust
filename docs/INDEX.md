@@ -8,7 +8,7 @@ one command that can deploy; see the [README](../README.md#deployment).
 
 Start with the [README](../README.md) and the
 [quickstart](../README.md#quickstart).
-The same README links a [German translation](../README.de.md), a
+The same README links a [German translation](i18n/README.de.md), a
 [simple-English quickstart](../GETTING_STARTED.md), and localized pages for
 [Español](i18n/README.es.md), [Français](i18n/README.fr.md),
 [简体中文](i18n/README.zh-CN.md), [日本語](i18n/README.ja.md), and
@@ -21,6 +21,7 @@ Agents onboarding to this preview should fetch [CRUST.md](../CRUST.md)
 - [Beginner's guide to Crust](beginners-guide.md): plain English, for people who have never written a Solana program. One click in Studio.
 - [Your first checked program, in five minutes](FIVE-MINUTES.md): compile it, prove its rules, break one and keep the receipt.
 - [SDK](../sdk/README.md): Python and TypeScript, with examples for payments, token accounting and agent policy.
+- [Evidence catalog](../evidence/catalog/README.md): every recorded result, who checked it, and how to add one.
 - [Evidence sets](evidence-set.md): a draft format that keeps a model proof and a program proof in one file, and apart.
 - [Release checklist](../RELEASE-CHECKLIST.md): what must pass before v0.1, and how it is published.
 
@@ -40,6 +41,7 @@ Agents onboarding to this preview should fetch [CRUST.md](../CRUST.md)
 - [Machine-readable catalog](../conformance/catalog.json): versioned reference paths and Git blob identities.
 - [SVM notes](../svm-notes/README.md): Crust's own research notes, and how to write one.
 - [Contribute an SVM crypto note](CONTRIBUTING-SVM.md): pinned research collection and submission checklist.
+- [Imperial × Crust research showcase](../research/imperial-crust/README.md): independent paper-only interface notes and funded IMP-01..IMP-05 lanes (0.25 SOL each). No affiliation claim.
 
 ## Language, compiler, and CLI
 
@@ -50,12 +52,16 @@ Agents onboarding to this preview should fetch [CRUST.md](../CRUST.md)
 | [../install.sh](../install.sh) | One-line installer, served at `https://crust.trade/install.sh` |
 | [sites.md](sites.md) | How crust.trade, Studio, live benchmarks, the installer and MCP are served and deployed |
 | [../BOUNTIES.md](../BOUNTIES.md) | Living Crust bounty board ([bounty.crust.trade](https://bounty.crust.trade)) and payout ledger |
+| [magicblock-bounties.md](magicblock-bounties.md) | Bounty round on a program that runs on a MagicBlock rollup: scope, rules and slots |
 | [../CRUST.md](../CRUST.md) | Agent onboarding runbook: pinned CTC1 pipeline, language/CLI quick reference, operating rules, required report |
 | [../GETTING_STARTED.md](../GETTING_STARTED.md) | Simple-English quickstart: install, prove, verify, build and check, clients, bench |
-| [../README.de.md](../README.de.md) | German translation of the README |
+| [i18n/README.de.md](i18n/README.de.md) | German translation of the README |
+| [i18n/README.ja.md](i18n/README.ja.md) | Japanese translation of the README, with the [quickstart](i18n/GETTING_STARTED.ja.md) and [five-minute guide](i18n/FIVE-MINUTES.ja.md) |
 | [../research/lab/README.md](../research/lab/README.md) | Research Lab: `crust lab` replays every Lean proof and compares reports; how to record an independent reproduction |
+| [../research/crust-perps/README.md](../research/crust-perps/README.md) | Offline fictional Crust Perps accounting, shared fixed-point ABI, replay, local bench, and funded PERPS-01..05 tracks |
 | [language.md](language.md) | Crust grammar, checked `u64` arithmetic, IR/Python backends, and the 14 native sBPF v3 targets |
 | [write-a-program.md](write-a-program.md) | `crust program`: write your own Solana program and prove its rules. No Lean needed |
+| [negative-tests.md](negative-tests.md) | `tools/negative_tests.py`: the good program must prove and every broken variant must be refused -- negative tests declared as data in `tools/negative-tests.json` |
 | [program-proofs.md](program-proofs.md) | How the program prover works, and proofs of six programs on Solana devnet |
 | [crust-toolchain.md](crust-toolchain.md) | Chain specs, fidelity labels, `crust prove` / `verify` / `gate` |
 | [anchor-idl.md](anchor-idl.md) | `crust idl-import` / `idl-export`: Anchor IDL ↔ `abi.json`, Codama, and `rootbit-abi-1` |
@@ -70,6 +76,7 @@ Agents onboarding to this preview should fetch [CRUST.md](../CRUST.md)
 | [crust-c.md](crust-c.md) | Crust-C support matrix, differential runner, and what each result means |
 | [../fixtures/crust-c/swap_quote/README.md](../fixtures/crust-c/swap_quote/README.md) | `crust check-c` / `prove-c` / `verify-c`: C11 subset analyzer and Lean prover |
 | [../fixtures/crust-c/capped_debit/README.md](../fixtures/crust-c/capped_debit/README.md) | Capped debit proof: exact post-balance, unchanged on refusal, and two refuted mistakes |
+| [../fixtures/crust-c/fee_split/README.md](../fixtures/crust-c/fee_split/README.md) | Saturating fee split proof: two outputs that sum exactly to the input, and one refuted rounding mistake |
 | [COMING-FROM.md](COMING-FROM.md) | Ten-minute paths from Solana, Bitcoin, Ethereum, and Zcash |
 | [PUBLIC-QUICKSTART.md](PUBLIC-QUICKSTART.md) | Local Studio policy lab |
 | [crust-workbench.md](crust-workbench.md) | Compact source and model coverage while editing |
@@ -77,9 +84,10 @@ Agents onboarding to this preview should fetch [CRUST.md](../CRUST.md)
 | [receipt-conformance.md](receipt-conformance.md) | Receipt reconstruction and proof-request boundaries |
 | [pq-conformance.md](pq-conformance.md) | ML-DSA / SLH-DSA / Falcon signature conformance against pinned NIST vectors |
 | [release-preview.md](release-preview.md) | Preview CLI packages and the VS Code extension |
-| [github-action.md](github-action.md) | Local GitHub Action for check / compile / gate / verify-artifact |
+| [github-action.md](github-action.md) | Local GitHub Action for check / compile / gate / verify-artifact / receipt |
+| [build-receipt.md](build-receipt.md) | Record and compare a program build in any Solana repository, with no wallet |
 | [../CONTRIBUTING.md](../CONTRIBUTING.md) | How to contribute, under Apache 2.0 with a sign-off |
-| [../notebook.md](../notebook.md) | Guided tour of the language, proofs, and Pinocchio comparison |
+| [notebook.md](notebook.md) | Guided tour of the language, proofs, and Pinocchio comparison |
 
 CLI entry points from the repository root:
 
@@ -150,8 +158,8 @@ matching document before quoting a CU or size figure.
 
 | Document | Scope |
 | --- | --- |
-| [../P0.md](../P0.md) | Original policy receipt and protection models |
-| [../P1.md](../P1.md) | Portable policy core |
+| [P0.md](P0.md) | Original policy receipt and protection models |
+| [P1.md](P1.md) | Portable policy core |
 | [../DESIGN.md](../DESIGN.md) | Language and product design notes |
 | [../INTEROP.md](../INTEROP.md) | Adapter and protection boundaries |
 | [crust-token.md](crust-token.md) | Compact token balance-cell preview |
@@ -159,7 +167,7 @@ matching document before quoting a CU or size figure.
 | [solana-zcash-research.md](solana-zcash-research.md) | Solana–Zcash interoperability evidence gates |
 | [solana-zcash-bridge-model.md](solana-zcash-bridge-model.md) | Solana–Zcash bridge via CLAWD Chain: model proof only |
 | [solana-zcash-bridge-model-v2.md](solana-zcash-bridge-model-v2.md) | The bridge model under failure: reorgs, stalled relayers and refunds; model proof only |
-| [pq-crust.md](pq-crust.md) | Detached ML-DSA-44 / hybrid verification |
+| [pq-crust.md](pq-crust.md) | Detached ML-DSA-44 / hybrid verification, and a research-only signer-state model |
 | [pq-artifact.md](pq-artifact.md) | Offline publisher attestations |
 | [svm-crypto-research.md](svm-crypto-research.md) | Offline SVM cryptography research profile and evidence manifest |
 | [crypto-notes.md](crypto-notes.md) | `crust note`: crypto-notes-style SVM research notes in the `crust-svm-research/v1` evidence profile |
@@ -209,6 +217,7 @@ statements.
 | --- | --- |
 | [`crustcli/`](../crustcli/) | User-facing CLI: check, compile, build, prove, verify-artifact, cu-report, rootbit-compile/audit/compare/peep/pack, ctc1-preview, idl-import, idl-export, client-gen, bench, templates, new |
 | [`compiler/`](../compiler/) | Parser, type checker, IR/Python backends, sBPF emitters, Anchor IDL import |
+| [`bitcoin/`](../bitcoin/README.md) | Prototype: spending policies compiled to proved Bitcoin scripts, test network only |
 | [`studio/`](../studio/) | Local Studio preview |
 | [`sdk/ctc1/`](../sdk/ctc1/README.md) | Generated TypeScript client for the CTC1 transfer |
 | [`sdk/ctc1-rs/`](../sdk/ctc1-rs/README.md) | Typed Rust CTC1 client and LiteSVM fixture runner |
@@ -218,6 +227,27 @@ statements.
 | [`editors/vscode/`](../editors/vscode/README.md) | VS Code language support |
 | [`e2b_runtime/`](../e2b_runtime/README.md) | Optional E2B sandbox runtime |
 | [`../DEVELOPER-PREVIEW.md`](../DEVELOPER-PREVIEW.md) | Preview setup, Studio, and Shield |
+
+## Repository and research notes
+
+| Document | Scope |
+| --- | --- |
+| [repository-map.md](repository-map.md) | What each top-level folder holds |
+| [sync-provenance.md](sync-provenance.md) | Pinned commits and licenses of the imported folders |
+| [audit-guide.md](audit-guide.md) | Scope and build steps for an independent reviewer |
+| [bitcoin-script-target.md](bitcoin-script-target.md) | Bitcoin Script target |
+| [devnet-program-catalog.md](devnet-program-catalog.md) | Devnet program catalog |
+| [mcp-portal-design.md](mcp-portal-design.md) | MCP portal design |
+| [pqai-privacy-comparison.md](pqai-privacy-comparison.md) | PqAI privacy comparison |
+| [vm-evaluation.md](vm-evaluation.md) | VM evaluation |
+| [web3-performance-acceptance.md](web3-performance-acceptance.md) | web3 performance acceptance |
+| [../alpha/BOROS-BENCH.md](../alpha/BOROS-BENCH.md) | Boros bench |
+| [../native/LAUNCHPAD.md](../native/LAUNCHPAD.md) | Native launchpad notes |
+| [../chains/starter/COMPRESSED-TOKENS.md](../chains/starter/COMPRESSED-TOKENS.md) | Compressed token starter |
+| [../examples/launchpad/DEVNET.md](../examples/launchpad/DEVNET.md) | The launchpad on Devnet: what is ready and the owner's steps |
+| [../examples/launchpad/RAYDIUM-GRADUATION-DESIGN.md](../examples/launchpad/RAYDIUM-GRADUATION-DESIGN.md) | Raydium graduation design |
+| [../research/crust-perps/tracks/README.md](../research/crust-perps/tracks/README.md) | Funded PERPS-01..05 tracks; 0.25 SOL each in `bounties/ledger.json`; open for activation |
+| [archive/](archive/) | Inactive drafts: two unfunded bounties and the first protocol challenge |
 
 ## Workflows
 

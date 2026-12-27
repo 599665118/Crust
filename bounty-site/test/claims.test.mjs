@@ -145,8 +145,12 @@ test("only the owner reviews, and an approved address is locked", async (t) => {
   assert.equal(seen.address, WALLET);
   assert.equal((await list()).waiting[0].can_claim, false);
   assert.equal((await s.post("/api/review/claims/a", winner, { action: "approve", digest: seen.digest })).status, 403);
-  // The winner swaps the address after the owner opened the page.
-  await s.post("/api/claims/a", winner, { ...good, address: OTHER, address_again: OTHER });
+  // A second submission while the claim waits for review is a duplicate: refused, nothing overwritten.
+  assert.equal((await s.post("/api/claims/a", winner, { ...good, address: OTHER, address_again: OTHER })).status, 409);
+  assert.equal((await list()).claims[0].address, WALLET);
+  // The winner can change the address only after the maintainer reopens the claim.
+  assert.equal((await s.post("/api/review/claims/a", owner, { action: "reopen", digest: seen.digest })).status, 200);
+  assert.equal((await s.post("/api/claims/a", winner, { ...good, address: OTHER, address_again: OTHER })).status, 200);
   assert.equal((await s.post("/api/review/claims/a", owner, { action: "approve", digest: seen.digest })).status, 409);
   const now = (await list()).claims[0];
   assert.equal((await s.post("/api/review/claims/a", owner, { action: "approve", digest: now.digest })).status, 200);
@@ -296,4 +300,21 @@ test("the claim page scripts have no inline handlers and link to X safely", asyn
   assert.ok(!/\son[a-z]+=/i.test(html));
   assert.ok(!/<script(?![^>]*src=)/i.test(html));
   new vm.Script(js);
+});
+
+test("original exempt slot retains claim eligibility and new slot keeps published star and fork terms", async (t) => {
+  const s = await start(t, { slots: [
+    { ...slot("legacy", "accepted", WINNER), claim_require_star_and_fork: false },
+    slot("new", "accepted", WINNER),
+    { ...slot("other", "accepted", STRANGER), claim_require_star_and_fork: false },
+    { ...slot("active", "active", WINNER), claim_require_star_and_fork: false }
+  ], gh: { starred: false, forked: false } });
+  const { cookie } = await s.signIn(WINNER);
+  const me = await (await s.go("/api/claims/me", { headers: { cookie } })).json();
+  assert.equal(me.slots.find(x => x.slot_id === "legacy").requires_repo_support, false);
+  assert.equal(me.slots.find(x => x.slot_id === "new").requires_repo_support, true);
+  assert.equal((await s.post("/api/claims/legacy", cookie, good)).status, 200);
+  assert.equal((await s.post("/api/claims/new", cookie, good)).status, 403);
+  assert.equal((await s.post("/api/claims/other", cookie, good)).status, 403);
+  assert.equal((await s.post("/api/claims/active", cookie, good)).status, 409);
 });

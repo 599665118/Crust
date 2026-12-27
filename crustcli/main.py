@@ -1,6 +1,8 @@
 """Crust client CLI (see crustcli/__init__.py for the contract)."""
 import argparse
+import difflib
 import json
+import shlex
 import sys
 import time
 from pathlib import Path
@@ -10,6 +12,39 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from compiler.errors import CompileError
 
 ROOT = Path(__file__).resolve().parent.parent
+
+START = """Crust: write a Solana program and prove its rules.
+
+Start here:
+  crust new solana-program --out my_program.crust   create a starter program
+  crust program my_program.crust --out-dir build    compile it and prove its rules
+  crust studio my_program.crust                     do the same in a browser
+
+Next steps:
+  crust check FILE.crust    parse and type-check a file
+  crust templates           list the other starters
+  crust --help              list every command
+
+Guide: https://github.com/Solizardking/Crust/blob/main/docs/FIVE-MINUTES.md"""
+
+
+def _hint_other_command(path, used) -> None:
+    """After a parse error, name the command that takes this kind of file, if another one does."""
+    from compiler.program import is_program
+    from compiler.spec import is_spec_source
+    try:
+        source = path.read_text(encoding="utf-8")
+    except (OSError, UnicodeError):
+        return
+    if is_program(source):
+        kind, command = "a program", "program"
+    elif is_spec_source(source):
+        kind, command = "a chain spec", "prove"
+    else:
+        return
+    if command == used or (used == "explain" and command == "prove"):
+        return                                  # the right command; the error is in the file itself
+    print(f"hint: this file is {kind}. Try: crust {command} {shlex.quote(str(path))}", file=sys.stderr)
 
 
 def _cmd_check(args) -> int:
@@ -42,6 +77,7 @@ def _cmd_explain(args) -> int:
         spec, _ = _load_spec(args.source)
     except CompileError as exc:
         print(exc.format(str(args.source)), file=sys.stderr)
+        _hint_other_command(args.source, "explain")
         return 2
     report = {
         "chain": spec.chain,
@@ -141,6 +177,7 @@ def _sbpf_emitters():
     from compiler.sbpf_payment import compile_payment
     from compiler.sbpf_wide_expr import compile_wide_expr
     from compiler.sbpf_draft_amm import compile_draft_amm
+    from compiler.sbpf_arena_amm import compile_arena_amm
     from compiler.sbpf_schedule_b import compile_schedule_b
     from compiler.sbpf_x402_release import compile_x402_release
     from compiler.sbpf_pq_gate import compile_pq_gate
@@ -166,6 +203,7 @@ def _sbpf_emitters():
         "sbpf-payment": compile_payment,
         "sbpf-ctc1-vault": compile_vault,
         "sbpf-draft-amm": compile_draft_amm,
+        "sbpf-arena-amm": compile_arena_amm,
         "sbpf-schedule-b": compile_schedule_b,
         "sbpf-x402-release": compile_x402_release,
         "sbpf-pq-gate": compile_pq_gate,
@@ -190,8 +228,8 @@ def _emit_sbpf(target, source, out, network="both") -> int:
     except (OSError, UnicodeError) as exc:
         print(f"crust: {exc}", file=sys.stderr)
         return 3
-    if target in ("sbpf-payment", "sbpf-ctc1-vault", "sbpf-draft-amm", "sbpf-schedule-b",
-                  "sbpf-x402-release", "sbpf-pq-gate", "sbpf-pq-registry-gate"):
+    if target in ("sbpf-payment", "sbpf-ctc1-vault", "sbpf-draft-amm", "sbpf-arena-amm",
+                  "sbpf-schedule-b", "sbpf-x402-release", "sbpf-pq-gate", "sbpf-pq-registry-gate"):
         print("Local fixture only. Do not deploy or fund.", file=sys.stderr)
     print(f"{out}: {len(artifact)} bytes (experimental sBPF v3: {target})")
     return 0
@@ -249,10 +287,9 @@ def _cmd_studio(args) -> int:
             return 2
         packed = base64.urlsafe_b64encode(zlib.compress(source.encode())).decode().rstrip("=")
         url += f"#name={quote(Path(args.file).name)}&code={packed}"
-    from http.server import ThreadingHTTPServer
-    from studio.__main__ import LocalHandler
+    from studio.__main__ import LocalHandler, StudioServer
     try:
-        server = ThreadingHTTPServer(("127.0.0.1", args.port), LocalHandler)
+        server = StudioServer(("127.0.0.1", args.port), LocalHandler)
     except OSError as exc:
         print(f"crust: cannot use port {args.port}: {exc}. Try --port {args.port % 65535 + 1}", file=sys.stderr)
         return 3
@@ -305,6 +342,7 @@ def _cmd_program(args) -> int:
         build = compile_program(source, args.network, args.optimize)
     except CompileError as exc:
         print(exc.format(str(args.source)), file=sys.stderr)
+        _hint_other_command(args.source, "program")
         return 2
     except (OSError, UnicodeError) as exc:
         print(f"crust: cannot read {args.source}: {exc}", file=sys.stderr)
@@ -339,6 +377,55 @@ def _cmd_program(args) -> int:
             print(f"Wrote {', '.join(sorted(files))} to {args.out_dir}")
     if row is None:
         print(f"{name}: {len(build.elf)} bytes, NOT PROVED (--no-proof)", file=sys.stderr)
+    return 0 if proved else 1
+
+
+def _cmd_bitcoin(args) -> int:
+    """Compile a spending policy to a Bitcoin script, prove it, and write the results only if the proof holds."""
+    from bitcoin.prove import prove
+    from prover.engine import find_lean
+    keys = {}
+    for item in args.key:
+        name, _, value = item.partition("=")
+        if not value or name in keys:
+            print("crust: give each key once, as --key NAME=PUBLIC_KEY", file=sys.stderr)
+            return 2
+        keys[name] = value
+    lean = find_lean()
+    if not lean:
+        print("crust: this needs Lean. Set CRUST_LEAN or install elan (https://elan.lean-lang.org)", file=sys.stderr)
+        return 3
+    try:
+        artifact, receipt = prove(args.source.read_text(encoding="utf-8"), keys, args.network, lean)
+    except CompileError as exc:
+        print(exc.format(str(args.source)), file=sys.stderr)
+        return 2
+    except (OSError, UnicodeError) as exc:
+        print(f"crust: cannot read {args.source}: {exc}", file=sys.stderr)
+        return 3
+    name, proved = artifact["policy"], receipt["status"] == "proved"
+    if args.out_dir:
+        files = {f"{name}.bitcoin.json": artifact, f"{name}.proof.json": receipt}
+        try:
+            args.out_dir.mkdir(parents=True, exist_ok=True)
+            for file, data in files.items():
+                (args.out_dir / file).unlink(missing_ok=True)
+                if proved or data is receipt:
+                    (args.out_dir / file).write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+        except OSError as exc:
+            print(f"crust: {exc}", file=sys.stderr)
+            return 3
+    if args.json:
+        print(json.dumps({"artifact": artifact if proved else None, "proof": receipt}, indent=2))
+    elif proved:
+        print(f"{name}: PROVED. {artifact['witness_script_bytes']}-byte Bitcoin script, for {args.network} only")
+        for s in artifact["spends"]:
+            who = f"{s['signatures']} of {', '.join(s['keys'])}" if len(s["keys"]) > 1 else s["keys"][0]
+            wait = f", once the coin is {s['after_blocks']} blocks old" if s["after_blocks"] else ""
+            print(f"  {s['name']}: signed by {who}{wait}")
+        print(f"  nobody else can spend it\n  address {artifact['address']}")
+    else:
+        print(f"{name}: NOT PROVED: {receipt['reason']}", file=sys.stderr)
     return 0 if proved else 1
 
 
@@ -576,6 +663,7 @@ def _cmd_prove(args) -> int:
         receipt = prove_spec(args.source)
     except ProverError as exc:
         print(f"crust: {exc}", file=sys.stderr)
+        _hint_other_command(args.source, "prove")
         return 2
     except OSError as exc:
         print(f"crust: {exc}", file=sys.stderr)
@@ -1041,7 +1129,8 @@ def main(argv=None) -> int:
                     "run the CTC1 Rust preview, "
                     "run E2B sandboxes, and deploy to Solana/GitHub.")
     parser.add_argument("--version", action="version", version=_version())
-    sub = parser.add_subparsers(dest="command", required=True)
+    # Without a metavar, argparse repeats every command name in each usage line.
+    sub = parser.add_subparsers(dest="command", required=True, metavar="COMMAND")
     p = sub.add_parser("python", help="run a Python script that uses crust_sdk")
     p.add_argument("arguments", nargs="*", help="the script and its arguments, passed on as they are")
     p = sub.add_parser("studio", help="open the browser editor on this machine")
@@ -1094,6 +1183,13 @@ def main(argv=None) -> int:
     p.add_argument("--optimize", action="store_true",
                    help="keep values in registers for fewer compute units; the proof covers the optimized bytes")
     p.set_defaults(func=_cmd_program)
+    p = sub.add_parser("bitcoin", help="compile a spending policy to a Bitcoin script and prove it (prototype, test network only)")
+    p.add_argument("source", type=Path)
+    p.add_argument("--key", action="append", default=[], metavar="NAME=PUBLIC_KEY", help="the public key for each key in the policy")
+    p.add_argument("--network", choices=["regtest"], required=True, help="only Bitcoin's local test network for now")
+    p.add_argument("--out-dir", type=Path, help="write the script, address and proof receipt here")
+    p.add_argument("--json", action="store_true", help="print the artifact and the proof receipt")
+    p.set_defaults(func=_cmd_bitcoin)
     p = sub.add_parser(
         "build",
         help="build a native sBPF v3 ELF; list targets with --list-targets",
@@ -1502,6 +1598,15 @@ def main(argv=None) -> int:
     from crustcli import lab
     lab.add_parser(sub)
 
+    if not argv:
+        print(START)
+        return 2                                # no command was run, as before
+    if not argv[0].startswith("-") and argv[0] not in sub.choices:
+        close = difflib.get_close_matches(argv[0], sub.choices, n=1)
+        print(f"crust: unknown command {argv[0]!r}."
+              + (f" Did you mean: crust {close[0]}?" if close else "")
+              + " Run crust --help to list every command.", file=sys.stderr)
+        return 2
     args = parser.parse_args(argv)
     if args.command == "compile" and not args.chain and not args.target:
         parser.error("compile requires --target or --chain")

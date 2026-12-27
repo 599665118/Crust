@@ -30,15 +30,35 @@ Crust-C reports both as undefined instead of choosing GCC's answer.
 
 ## What `prove-c` can prove
 
-`prove-c` accepts much less than this table. Everything outside these two shapes
+`prove-c` accepts much less than this table. Everything outside these three shapes
 is refused, and no receipt is written.
 
 | Profile | Shape | Proved | Recognized and refuted |
 | --- | --- | --- | --- |
 | Constant-product quote | [`swap_quote`](../fixtures/crust-c/swap_quote/README.md) | Division defined, matches the spec, agrees with the narrow form where that is safe | The all-`uint64_t` version, which wraps |
 | Capped debit | [`capped_debit`](../fixtures/crust-c/capped_debit/README.md) | A successful debit leaves the exact balance, a refusal leaves it unchanged, matches the spec | No overdraft check, and `>=` in place of `>` |
+| Saturating fee split | [`fee_split`](../fixtures/crust-c/fee_split/README.md) | The product fits, the share is capped at the amount, the share and remainder sum exactly to the amount, matches the spec | Both halves rounded down, which loses a unit |
+
+Every receipt is evidence about the C model. It is not a proof about compiled
+machine code, and it is not an audit.
 
 `check-c --spec` prints which profile applies.
+
+## Native Crust ports
+
+The first two fixtures are also written as native Crust specs and proved with
+the toolchain prover: [`capped_debit`](../fixtures/crust-c/native/capped_debit.crust)
+carries the same three claims as the C receipt, and
+[`swap_quote`](../fixtures/crust-c/native/swap_quote.crust) is the
+widened (fixed) quote, pinned to the same spec on the same domain.
+Their receipts sit beside the C receipts in
+[`fixtures/crust-c/receipts/v1`](../fixtures/crust-c/receipts) and
+re-check with `crust verify`. The broken variants are kept as
+negative controls the prover refuses to verify. See the
+[ports README](../fixtures/crust-c/native/README.md) for the
+obligations, the differential run, and the claim ceiling: the ports
+are model-level Crust programs, and their proofs are not evidence
+about the C code.
 
 ## Checking a receipt
 
@@ -114,6 +134,20 @@ interpreter with GCC.
 
 It is testing on generated inputs, not a proof.
 
+When a comparison fails, the receipt keeps the original case. For up to three
+failing functions it also adds `smallest`: a simpler function and arguments that
+fail in the same build in the same way. For example, with a bug planted in the
+interpreter's xor for values above 777,777:
+
+```text
+found     ((b << 63u) ^ ((c && b) <= (c & b)))   b = 18446744073709551615
+smallest  0 ^ a                                  a = 777778
+```
+
+`smallest` is easy to read, but not always the smallest possible. It is `null`
+when the function does not fail on its own. A run that passes gives the same
+receipt as before.
+
 ## Baseline
 
 ```bash
@@ -122,10 +156,10 @@ fixtures/crust-c/baseline.sh /tmp/crust-c-baseline
 
 This needs GCC and Lean 4.36.0. It checks the Lean model, runs the tests and
 fails if any are skipped, runs the differential twice and requires identical
-output, then replays both examples. Results go to three folders:
+output, then replays the three examples. Results go to three folders:
 
 | Folder | Contents |
 | --- | --- |
-| `reference/` | The two proved receipts, test log, axiom list and differential receipt |
-| `refuted/` | The wrapping quote and the two wrong debits, each refuted with a counterexample |
+| `reference/` | The three proved receipts, test log, axiom list and differential receipt |
+| `refuted/` | The wrapping quote, the two wrong debits and the fee split that loses a unit, each refuted with a counterexample |
 | `unproved/` | The error from `prove-c` without Lean. No receipt is written |

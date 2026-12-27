@@ -141,6 +141,97 @@ class ModelLayoutTests(unittest.TestCase):
         self.assertFalse(ok)
 
 
+class SpecFileTests(unittest.TestCase):
+    """A specification file means what it says, whatever it is named."""
+
+    def load(self, document):
+        from verify.profiles import load_spec
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "spec.json"
+            path.write_text(json.dumps(document), encoding="utf-8")
+            return load_spec(str(path))
+
+    def test_bare_name_selects_the_builtin(self):
+        from verify.profiles import counter_spec
+        self.assertIs(self.load({"schema": "crust/artifact-spec/v1", "name": "counter"}), counter_spec)
+
+    def test_predicates_under_a_builtin_name_are_kept(self):
+        from verify.profiles import BUILTIN_SPECS
+        for name in (*BUILTIN_SPECS, "finance"):
+            with self.subTest(name=name):
+                spec = self.load({"schema": "crust/artifact-spec/v1", "name": name, "accept": False})
+                self.assertEqual(spec.__qualname__, "spec_from_dict.<locals>.spec")
+
+    def test_a_misspelled_predicate_is_refused(self):
+        from verify.abi import AbiError
+        with self.assertRaises(AbiError):
+            self.load({"schema": "crust/artifact-spec/v1", "name": "counter", "acept": False})
+
+    @unittest.skipUnless(z3, "needs z3-solver")
+    def test_reject_all_named_counter_is_not_proved(self):
+        from verify.abi import counter_layout
+        from verify.sbpf import prove_layout
+        spec = self.load({"schema": "crust/artifact-spec/v1", "name": "counter", "accept": False})
+        result = prove_layout(compile_counter(), counter_layout(), spec, timeout_ms=30_000)
+        self.assertEqual(result["status"], "counterexample", result)
+
+
+class ReceiptSpecificationNameTests(unittest.TestCase):
+    """A receipt says whether its specification was built in or filed in.
+
+    A predicate document may call itself ``counter``; without provenance
+    its receipt field is indistinguishable from the built-in rule's.
+    """
+
+    def write_spec(self, tmp, document):
+        path = Path(tmp) / "spec.json"
+        path.write_text(json.dumps(document), encoding="utf-8")
+        return str(path)
+
+    def test_builtin_name_is_prefixed(self):
+        from verify.profiles import resolve_profile
+        _layout, _fn, name = resolve_profile("counter")
+        self.assertEqual(name, "builtin:counter")
+
+    def test_finance_name_is_prefixed(self):
+        from verify.profiles import resolve_profile
+        _layout, _fn, name = resolve_profile("finance")
+        self.assertTrue(name.startswith("builtin:finance-opcode-"), name)
+
+    def test_bare_name_document_still_selects_the_builtin(self):
+        from verify.profiles import resolve_profile
+        with tempfile.TemporaryDirectory() as tmp:
+            path = self.write_spec(tmp, {"schema": "crust/artifact-spec/v1", "name": "counter"})
+            _layout, _fn, name = resolve_profile("counter", spec=path)
+        self.assertEqual(name, "builtin:counter")
+
+    def test_file_predicates_under_a_builtin_name_are_marked_file(self):
+        from verify.profiles import resolve_profile
+        with tempfile.TemporaryDirectory() as tmp:
+            path = self.write_spec(tmp, {"schema": "crust/artifact-spec/v1",
+                                         "name": "counter", "accept": False})
+            _layout, _fn, name = resolve_profile("counter", spec=path)
+        self.assertEqual(name, "file:counter")
+
+    def test_the_collision_pair_produces_distinct_receipts(self):
+        from verify.artifact import verify_artifact
+        with tempfile.TemporaryDirectory() as tmp:
+            elf = Path(tmp) / "counter.so"
+            elf.write_bytes(compile_counter())
+            filed = self.write_spec(tmp, {"schema": "crust/artifact-spec/v1",
+                                          "name": "counter", "accept": False})
+            builtin_receipt = verify_artifact(elf, "counter", replay=False, timeout_ms=30_000)
+            filed_receipt = verify_artifact(elf, "counter", spec=filed,
+                                            replay=False, timeout_ms=30_000)
+        self.assertEqual(builtin_receipt["specification"], "builtin:counter")
+        self.assertEqual(filed_receipt["specification"], "file:counter")
+        if z3:
+            # The names differ because the rules differ: the built-in
+            # proves the counter, the filed-in reject-all does not.
+            self.assertEqual(builtin_receipt["symbolic"]["status"], "proved")
+            self.assertEqual(filed_receipt["symbolic"]["status"], "counterexample")
+
+
 @unittest.skipUnless(z3, "needs z3-solver")
 class SymbolicArtifactTests(unittest.TestCase):
     def test_counter_is_proved_for_every_u64(self):

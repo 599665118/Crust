@@ -71,6 +71,7 @@ def example(target: str) -> dict:
 def check(source) -> dict:
     from compiler.errors import CompileError
     from compiler.parser import parse_source
+    from compiler.program import is_program, parse_program
     from compiler.spec import check_spec, is_spec_source, parse_spec_source
     from compiler.typecheck import check_module
     source = _source(source)
@@ -80,6 +81,9 @@ def check(source) -> dict:
         if is_spec_source(source):
             kind = "chain-spec"
             check_spec(parse_spec_source(source))
+        elif is_program(source):
+            kind = "program"
+            parse_program(source)
         else:
             check_module(parse_source(source))
     except CompileError as exc:
@@ -104,6 +108,26 @@ def compile_source(source, target) -> dict:
             "size_bytes": built["size_bytes"], "sha256": built["sha256"],
             "elf_base64": built["binary_b64"],
             "note": "Built, not proved, replayed or deployed."}
+
+
+def compute_profile(target: str) -> dict:
+    """Static profile of a fixed repository example in the compiler worker."""
+    from verify.cu_report import analyze_elf, CuReportError
+    if target not in _emitters():
+        raise ValueError("Unknown hosted target.")
+    source = example(target)["source"]
+    built = compile_source(source, target)
+    if not built["ok"]:
+        return built
+    try:
+        profile = analyze_elf(base64.b64decode(built["elf_base64"], validate=True))
+    except CuReportError:
+        return {"ok": False, "target": target, "note": "No usable static CU profile for this artifact."}
+    cu = profile["cu"]
+    return {"ok": True, "target": target, "sha256": built["sha256"], "size_bytes": built["size_bytes"],
+            "source_sha256": hashlib.sha256(source.encode()).hexdigest(), "instruction_count": profile["instruction_count"],
+            "static_cu": {k: cu[k] for k in ("min", "max", "min_kind", "max_kind", "instruction_floor", "path_kind", "syscall_extra_cu")},
+            "note": "Static instruction bounds for a shipped example only; not measured execution, network cost or a proof."}
 
 
 def benchmarks() -> dict:
@@ -142,7 +166,8 @@ _CACHE_LOCK = threading.Lock()
 
 def _rpc(method: str, params: list):
     body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": params}).encode()
-    req = urllib.request.Request(DEVNET_RPC, data=body, headers={
+    from studio.site_app import helius_url
+    req = urllib.request.Request(helius_url("devnet") or DEVNET_RPC, data=body, headers={
         "Content-Type": "application/json", "User-Agent": "crust-devnet-compare"})
     with urllib.request.urlopen(req, timeout=RPC_TIMEOUT) as resp:
         raw = resp.read(RPC_MAX_BYTES + 1)
@@ -218,9 +243,35 @@ def _tool(name, description, properties=None, required=(), open_world=False):
             "annotations": {"readOnlyHint": True, "openWorldHint": open_world}}
 
 
+_NOTE_ID = {"type": "string", "pattern": "^SVMN-[0-9]{4,}$"}
 TOOLS = [
+    _tool("crust_evidence", "List Crust's tested and proved results by who checked them: reproduced, reviewed, recorded (the author's run only) "
+          "or prototype. Never present a recorded or prototype result as independently checked. Give record_id for the full record.",
+          {"level": {"type": "string", "enum": ["reproduced", "reviewed", "recorded", "prototype"]},
+           "track": {"type": "string", "minLength": 1, "maxLength": 64, "description": "A track name from the result, such as Crust-C."},
+           "record_id": {"type": "string", "pattern": "^EV-[0-9]{4}$"}}),
+    _tool("crust_research_list", "List curated research notes with scoped verification metadata."),
+    _tool("crust_research_search", "Search research note titles or IDs.", {"query": {"type": "string", "minLength": 1, "maxLength": 128}}, ("query",)),
+    _tool("crust_research_get", "Return a pinned research paper reference.", {"note_id": _NOTE_ID}, ("note_id",)),
+    _tool("crust_research_evidence", "Return committed receipt metadata and artifact hashes; no proof replay.", {"note_id": _NOTE_ID}, ("note_id",)),
+    _tool("crust_research_status", "Return recorded verification and independent review status.", {"note_id": _NOTE_ID}, ("note_id",)),
+    _tool("crust_bounty_list", "List open slots from the public board, with explicit freshness; no activation. "
+          "Optional filters (track, status, keyword, limit, cursor or offset) return a filtered public list; with no arguments the open-only catalog is unchanged.",
+          {"track": {"type": "string", "minLength": 1, "maxLength": 40, "pattern": "^[A-Za-z0-9<>._-]{1,40}$",
+                     "description": "Track family derived from the slot ID prefix, e.g. BOT, STK, crust-svm. See crust_bounty_tracks."},
+           "status": {"type": "string", "enum": ["open", "active", "accepted", "paid", "all"],
+                      "description": "Defaults to open, which keeps the existing open-only catalog rules."},
+           "keyword": {"type": "string", "minLength": 1, "maxLength": 80, "description": "Case-insensitive match in slot ID, title or scope."},
+           "limit": {"type": "integer", "minimum": 1, "maximum": 50},
+           "cursor": {"type": "string", "pattern": "^[0-9]{1,6}$", "description": "next_cursor from a previous page."},
+           "offset": {"type": "integer", "minimum": 0, "maximum": 100000}}, open_world=True),
+    _tool("crust_bounty_status", "Return the public board status of a slot by ID, or the original SVM Notes snapshot if no ID is supplied; no payout.", {"slot_id": {"type": "string", "pattern": "^[A-Za-z0-9._-]{1,80}$"}}, open_world=True),
+    _tool("crust_bounty_overview", "Return public board totals, accepted-plus-paid progress toward the 100 milestone, claim-form vs milestone vs payout distinctions, freshness, and board/claim URLs. No private claim data.", open_world=True),
+    _tool("crust_bounty_detail", "Explain one public slot: published status and lifecycle stage, why it is or is not listed as available, scope, reward terms, deadline and canonical GitHub links. Non-binding; eligibility is never inferred from names.",
+          {"slot_id": {"type": "string", "pattern": "^[A-Za-z0-9._-]{1,80}$"}}, ("slot_id",), open_world=True),
+    _tool("crust_bounty_tracks", "Aggregate public slot counts by track family derived from slot ID prefixes, with status counts and unfunded-proposal labels. Read-only.", open_world=True),
     _tool("crust_svm_research_wave", "List the five conditional SVM Notes assignments and public evidence links. Snapshot only; no proof verdict or payment."),
-    _tool("crust_bounties", "List open bounty slots in the bundled public ledger snapshot; verify live availability and maintainer activation separately."),
+    _tool("crust_bounties", "List open bounty slots from the public board or explicitly labeled fallback; confirm availability and activation.", open_world=True),
     _tool("crust_contributor_guide", "Return contributor onboarding, public links and optional human-controlled local wallet guidance. No account or wallet operations."),
     _tool("crust_install_guide", "Return the pinned installer source and documentation for a human-controlled local install. Does not run an installer."),
 
@@ -237,17 +288,40 @@ TOOLS = [
     _tool("crust_devnet_compare", "Build one listed program now, read it from Solana devnet, and compare every byte.",
           {"program": {"type": "string", "enum": list(DEVNET_PROGRAMS)}}, ("program",), open_world=True),
     _tool("crust_benchmarks", "Read the recorded compute-unit and size comparisons, including the ones Crust loses."),
+    _tool("crust_compiler_info", "Describe Crust compiler targets by kind (fixed lowering, source literal on a fixed ABI, bounded source-driven), hosted compile availability, and proof tiers (Z3 compiled-byte checks vs Lean exact-ELF). Not a general-purpose SVM compiler; includes Crustium research-prototype status."),
+    _tool("crust_launch_discovery", "Read-only discovery for launch.crust.trade and the TEST ONLY fair-launch example. Devnet / TEST ONLY / no real funds; mainnet NO-GO. Live public listing when reachable, otherwise a labeled snapshot. No signing, broadcasting, wallet or deployment.", open_world=True),
+    _tool("crust_compute_profile", "Compile a fixed hosted example and return its static instruction count, CU bounds and artifact hash. No code execution or live-network claim.", {"target": {"type": "string"}}, ("target",)),
 ]
 from studio import farm_preview
+from studio import imp_preview
 TOOLS += farm_preview.tools()
+TOOLS += imp_preview.tools()
+from studio import discovery_preview
 TOOL_NAMES = frozenset(t["name"] for t in TOOLS)
-METERED = frozenset({"crust_check", "crust_compile", "crust_devnet_compare"})
+METERED = frozenset({"crust_check", "crust_compile", "crust_devnet_compare", "crust_compute_profile"})
 
 
 def call_tool(name: str, args: dict) -> dict:
     spec = next(t for t in TOOLS if t["name"] == name)["inputSchema"]
     if set(args) - set(spec["properties"]) or set(spec["required"]) - set(args):
         raise ValueError("Unexpected or missing arguments for " + name + ".")
+    if name == "crust_evidence":
+        from studio import research_registry
+        return research_registry.evidence(args)
+    if name.startswith("crust_research_"):
+        from studio import research_registry
+        return research_registry.call(name, args)
+    if name in ("crust_bounty_overview", "crust_bounty_detail", "crust_bounty_tracks"):
+        from studio import contributor_preview
+        if name == "crust_bounty_overview":
+            return contributor_preview.overview()
+        if name == "crust_bounty_tracks":
+            return contributor_preview.tracks()
+        return contributor_preview.detail(args["slot_id"])
+    if name in ("crust_bounty_list", "crust_bounty_status"):
+        from studio import contributor_preview
+        return ((contributor_preview.list_slots(args) if args else contributor_preview.catalog()) if name == "crust_bounty_list" else
+                contributor_preview.slot_status(args["slot_id"]) if "slot_id" in args else contributor_preview.research_wave())
     if name == "crust_svm_research_wave":
         from studio import contributor_preview
         return contributor_preview.research_wave()
@@ -256,7 +330,13 @@ def call_tool(name: str, args: dict) -> dict:
         return contributor_preview.catalog() if name == "crust_bounties" else contributor_preview.onboarding()
     if name.startswith("crust_farm_"):
         return farm_preview.call(name, args)
-    if name in ("crust_check", "crust_compile"):
+    if name.startswith("crust_imp_"):
+        return imp_preview.call(name, args)
+    if name == "crust_compiler_info":
+        return discovery_preview.compiler_info()
+    if name == "crust_launch_discovery":
+        return discovery_preview.launch_discovery()
+    if name in ("crust_check", "crust_compile", "crust_compute_profile"):
         from studio import sandbox
         return sandbox.run("tool", name, args)
     if name == "crust_install_guide":

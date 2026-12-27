@@ -1,0 +1,1844 @@
+{
+  "schema": "crust/contributor-directory/v1",
+  "snapshot": "2026-12-27T01:03:00Z",
+  "contributors": [
+    {
+      "github": "0sumTX",
+      "bounties": [
+        {
+          "slot_id": "SB-TRACK-C-01",
+          "title": "SolanaBench Track C: independent 48-workload replay",
+          "issue": "https://github.com/Solizardking/Crust/issues/793",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/793#issuecomment-8103823068"
+          ]
+        }
+      ],
+      "community_entries": [
+        {
+          "title": "Round 1 and Round 2 bonding-curve challenge leader",
+          "receipt": "https://github.com/Solizardking/Crust/pull/346#issuecomment-8044068115",
+          "status": "community_challenge_no_prize"
+        }
+      ]
+    },
+    {
+      "github": "0xaasis",
+      "bounties": [
+        {
+          "slot_id": "BUILD-07",
+          "title": "Native Builder: Bounded byte-record parser",
+          "issue": "https://github.com/Solizardking/Crust/issues/731",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/731#issuecomment-8103312080"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "0xlawal",
+      "bounties": [
+        {
+          "slot_id": "CUDA-03",
+          "title": "Reproducible PTX artifact provenance",
+          "issue": "https://github.com/Solizardking/Crust/issues/365",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/365#issuecomment-8050935408"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "1032311094",
+      "bounties": [
+        {
+          "slot_id": "crust-svm-1",
+          "title": "Round 2: cross-platform reproduction & leanchecker audit",
+          "issue": "https://github.com/Solizardking/crust-svm/issues/3",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/crust-svm/issues/3#issuecomment-8037015233"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "13914047962lyq-ops",
+      "bounties": [
+        {
+          "slot_id": "CL-03",
+          "title": "Deterministic synthetic replay transcripts",
+          "issue": "https://github.com/Solizardking/Crust/issues/559",
+          "status": "conditional",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/559#issuecomment-8074289846"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "5200zlwz-droid",
+      "bounties": [
+        {
+          "slot_id": "crust-235-3",
+          "title": "Raydium quote benchmark: 300-case refusal-reason breakdown",
+          "issue": "https://github.com/Solizardking/Crust/issues/235",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/235#issuecomment-8013939371",
+            "https://github.com/Solizardking/Crust/issues/235#issuecomment-8015262238"
+          ]
+        },
+        {
+          "slot_id": "CUDA-02",
+          "title": "Bounded numerical equivalence",
+          "issue": "https://github.com/Solizardking/Crust/issues/364",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/364#issuecomment-8044755924"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "599665118",
+      "bounties": [
+        {
+          "slot_id": "CA-02",
+          "title": "Crust Anything: image-rs/imageproc automatic translation",
+          "issue": "https://github.com/Solizardking/Crust/issues/513",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/532",
+            "https://github.com/Solizardking/Crust/pull/532#issuecomment-8074613474",
+            "https://github.com/Solizardking/Crust/issues/513#issuecomment-8071796985"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "8408819-netizen",
+      "bounties": [
+        {
+          "slot_id": "R17-05",
+          "title": "Round 17: cross-document consistency note",
+          "issue": "https://github.com/Solizardking/Crust/issues/716",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/740",
+            "https://github.com/Solizardking/Crust/pull/740#issuecomment-8099851926",
+            "https://github.com/Solizardking/Crust/issues/716#issuecomment-8097515489"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "aaa264",
+      "bounties": [
+        {
+          "slot_id": "crust-305-3",
+          "title": "Rootbit × Crust: vault runtime parity in LiteSVM via Crust-generated clients",
+          "issue": "https://github.com/Solizardking/Crust/issues/305",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/305#issuecomment-8034517376"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "afolabiii-apt",
+      "bounties": [
+        {
+          "slot_id": "STK-04",
+          "title": "Comparable local compute measurement methodology",
+          "issue": "https://github.com/Solizardking/Crust/issues/550",
+          "status": "conditional",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/550#issuecomment-8076032921"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "armigv",
+      "bounties": [
+        {
+          "slot_id": "crust-svm-5",
+          "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)",
+          "issue": "https://github.com/Solizardking/crust-svm/issues/7",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/crust-svm/issues/7#issuecomment-8020099641"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "Ashlad77",
+      "bounties": [
+        {
+          "slot_id": "JUP-01",
+          "title": "Jupiter: deterministic fictional quote normalization",
+          "issue": "https://github.com/Solizardking/Crust/issues/650",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/711",
+            "https://github.com/Solizardking/Crust/pull/711#issuecomment-8096677119",
+            "https://github.com/Solizardking/Crust/issues/650#issuecomment-8084469036"
+          ]
+        },
+        {
+          "slot_id": "R17-03",
+          "title": "Round 17: TCB evidence taxonomy glossary",
+          "issue": "https://github.com/Solizardking/Crust/issues/714",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/739",
+            "https://github.com/Solizardking/Crust/pull/739#issuecomment-8099279193",
+            "https://github.com/Solizardking/Crust/issues/714#issuecomment-8097515049"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "azadmancha",
+      "bounties": [
+        {
+          "slot_id": "CA-10",
+          "title": "Crust Anything: rust-lang/libm automatic translation",
+          "issue": "https://github.com/Solizardking/Crust/issues/521",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/612",
+            "https://github.com/Solizardking/Crust/pull/612#issuecomment-8095000806",
+            "https://github.com/Solizardking/Crust/issues/521#issuecomment-8071797582"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "bebek22-jpg",
+      "bounties": [
+        {
+          "slot_id": "IMP-01",
+          "title": "Imperial × Crust: documentation and version matrix",
+          "issue": "https://github.com/Solizardking/Crust/issues/764",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/764#issuecomment-8099863454"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "BobAshfordWorks",
+      "bounties": [
+        {
+          "slot_id": "crust-298-1",
+          "title": "Independent replay of the PQ registry conformance and rebuild claims",
+          "issue": "https://github.com/Solizardking/Crust/issues/298",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/298#issuecomment-8018837944"
+          ]
+        },
+        {
+          "slot_id": "MB-05",
+          "title": "MagicBlock: adversarial search for a model mismatch",
+          "issue": "https://github.com/Solizardking/Crust/issues/422",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/422#issuecomment-8053729394"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "caballian",
+      "bounties": [
+        {
+          "slot_id": "PL-01",
+          "title": "Percolator-Lean × Crust: Crust Oracle freshness reference model",
+          "issue": "https://github.com/Solizardking/Crust/issues/471",
+          "status": "conditional",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/471#issuecomment-8067973784"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "CedarloopDataAI",
+      "bounties": [
+        {
+          "slot_id": "JUP-02",
+          "title": "Jupiter: synthetic quote precision and rounding",
+          "issue": "https://github.com/Solizardking/Crust/issues/651",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/651#issuecomment-8086473857",
+            "https://github.com/Solizardking/Crust/issues/651#issuecomment-8084469436"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "chen1220502052",
+      "bounties": [
+        {
+          "slot_id": "SVMN-B02",
+          "title": "SVM Notes: Exact fee rounding",
+          "issue": "https://github.com/Solizardking/Crust/issues/333",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/333#issuecomment-8043397678",
+            "https://github.com/Solizardking/Crust/issues/333#issuecomment-8042575992"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "chenyiheng162-byte",
+      "bounties": [
+        {
+          "slot_id": "crust-250-t2",
+          "title": "Tier 2: checked-u64 Lean codegen in compiler/codegen_lean.py",
+          "issue": "https://github.com/Solizardking/Crust/issues/250",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/302",
+            "https://github.com/Solizardking/Crust/issues/250#issuecomment-8019665044"
+          ]
+        },
+        {
+          "slot_id": "R3-05",
+          "title": "Round 3: SIMD 0772 post-quantum finality evidence",
+          "issue": "https://github.com/Solizardking/Crust/issues/321",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/crypto-notes/pull/11",
+            "https://github.com/Solizardking/Crust/issues/321#issuecomment-8048512021",
+            "https://github.com/Solizardking/Crust/issues/321#issuecomment-8039061506"
+          ]
+        },
+        {
+          "slot_id": "CC-01",
+          "title": "Crust-C: add a third prove-c profile — saturating fee-split",
+          "issue": "https://github.com/Solizardking/Crust/issues/404",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/480",
+            "https://github.com/Solizardking/Crust/pull/480#issuecomment-8073138034",
+            "https://github.com/Solizardking/Crust/issues/404#issuecomment-8050935635"
+          ]
+        },
+        {
+          "slot_id": "CA-01",
+          "title": "Crust Anything: TheAlgorithms/Rust automatic translation",
+          "issue": "https://github.com/Solizardking/Crust/issues/512",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/660",
+            "https://github.com/Solizardking/Crust/pull/660#issuecomment-8085141248",
+            "https://github.com/Solizardking/Crust/issues/512#issuecomment-8073226720"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "cjc-0",
+      "bounties": [
+        {
+          "slot_id": "PL-02",
+          "title": "Percolator-Lean × Crust: Abstract cumulative funding accounting",
+          "issue": "https://github.com/Solizardking/Crust/issues/471",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/493",
+            "https://github.com/Solizardking/Crust/pull/493#issuecomment-8070032195",
+            "https://github.com/Solizardking/Crust/issues/471#issuecomment-8070345613"
+          ]
+        },
+        {
+          "slot_id": "ACT-REVIEW-01",
+          "title": "Deploy action: independent security review",
+          "issue": "https://github.com/Solizardking/Crust/issues/504",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/504#issuecomment-8074039317"
+          ]
+        },
+        {
+          "slot_id": "CA-07",
+          "title": "Crust Anything: rust-lang/log automatic translation",
+          "issue": "https://github.com/Solizardking/Crust/issues/518",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/530",
+            "https://github.com/Solizardking/Crust/pull/530#issuecomment-8074173888",
+            "https://github.com/Solizardking/Crust/issues/518#issuecomment-8071798324"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "Consultant97-droid",
+      "bounties": [
+        {
+          "slot_id": "BTC-R1",
+          "title": "Crust-Bitcoin amount and unit parity",
+          "issue": "https://github.com/Solizardking/Crust/issues/551",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/575",
+            "https://github.com/Solizardking/Crust/pull/575#issuecomment-8074588410",
+            "https://github.com/Solizardking/Crust/issues/551#issuecomment-8074050242"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "creasylol",
+      "bounties": [
+        {
+          "slot_id": "crust-108-t1",
+          "title": "Tier 1: admission.crust refines OrderAdmission.lean (checked u64)",
+          "issue": "https://github.com/Solizardking/Crust/issues/108",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/279",
+            "https://github.com/Solizardking/Crust/issues/108#issuecomment-8017397338"
+          ]
+        },
+        {
+          "slot_id": "SVMN-B03",
+          "title": "SVM Notes: Portable checked arithmetic",
+          "issue": "https://github.com/Solizardking/Crust/issues/334",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/411",
+            "https://github.com/Solizardking/Crust/issues/334#issuecomment-8068720440",
+            "https://github.com/Solizardking/Crust/issues/334#issuecomment-8042576580"
+          ]
+        },
+        {
+          "slot_id": "CQ-01",
+          "title": "CQ-01: independent Crust Query native add replay",
+          "issue": "https://github.com/Solizardking/Crust/issues/524",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/539",
+            "https://github.com/Solizardking/Crust/pull/539#issuecomment-8073047554",
+            "https://github.com/Solizardking/Crust/issues/524#issuecomment-8071799902"
+          ]
+        },
+        {
+          "slot_id": "BTC-R3",
+          "title": "Inert Bitcoin data representation and round-trip evidence",
+          "issue": "https://github.com/Solizardking/Crust/issues/553",
+          "status": "conditional",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/553#issuecomment-8078957843"
+          ]
+        },
+        {
+          "slot_id": "CL-01",
+          "title": "Independent P0 client replay",
+          "issue": "https://github.com/Solizardking/Crust/issues/557",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/579",
+            "https://github.com/Solizardking/Crust/pull/579#issuecomment-8076536936",
+            "https://github.com/Solizardking/Crust/issues/557#issuecomment-8074049301"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "deveshreddyp",
+      "bounties": [
+        {
+          "slot_id": "IMP-04",
+          "title": "Imperial × Crust: read-only schema and evidence lookup",
+          "issue": "https://github.com/Solizardking/Crust/issues/767",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/784",
+            "https://github.com/Solizardking/Crust/pull/784#issuecomment-8100426275",
+            "https://github.com/Solizardking/Crust/issues/767#issuecomment-8099864157"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "devtino2605",
+      "bounties": [
+        {
+          "slot_id": "crust-svm-2",
+          "title": "Round 2: TCB audit of CrustSVM/Core.lean & CrustSVM/Frontend/Elab.lean",
+          "issue": "https://github.com/Solizardking/crust-svm/issues/4",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/crust-svm/pull/16",
+            "https://github.com/Solizardking/crust-svm/issues/4#issuecomment-8039517311",
+            "https://github.com/Solizardking/crust-svm/issues/4#issuecomment-8037015565"
+          ]
+        },
+        {
+          "slot_id": "R3-01",
+          "title": "Round 3: joint invariant reference model (Crust × Percolator)",
+          "issue": "https://github.com/Solizardking/Crust/issues/321",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/percolator-crust/pull/34",
+            "https://github.com/Solizardking/percolator-crust/pull/34#issuecomment-8096486042",
+            "https://github.com/Solizardking/Crust/issues/321#issuecomment-8040750537"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "dmulizhihui",
+      "bounties": [
+        {
+          "slot_id": "RERUN-01",
+          "title": "Rerun three Crust results: C programs",
+          "issue": "https://github.com/Solizardking/Crust/issues/444",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/506",
+            "https://github.com/Solizardking/Crust/pull/506#issuecomment-8069921203",
+            "https://github.com/Solizardking/Crust/issues/444#issuecomment-8070345387"
+          ]
+        },
+        {
+          "slot_id": "RAY-02",
+          "title": "Raydium: synthetic liquidity share arithmetic",
+          "issue": "https://github.com/Solizardking/Crust/issues/655",
+          "status": "conditional",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/655#issuecomment-8084470943"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "dog-bean",
+      "bounties": [
+        {
+          "slot_id": "RERUN-03",
+          "title": "Rerun three Crust results: models",
+          "issue": "https://github.com/Solizardking/Crust/issues/444",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/486",
+            "https://github.com/Solizardking/Crust/pull/486#issuecomment-8071621825",
+            "https://github.com/Solizardking/Crust/issues/444#issuecomment-8058480930"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "EL2244",
+      "bounties": [
+        {
+          "slot_id": "DOCS-VI-01",
+          "title": "Vietnamese README and getting started translation",
+          "issue": "https://github.com/Solizardking/Crust/issues/494",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/533",
+            "https://github.com/Solizardking/Crust/pull/533#issuecomment-8074506016",
+            "https://github.com/Solizardking/Crust/issues/494#issuecomment-8072374693"
+          ]
+        },
+        {
+          "slot_id": "MPL-01",
+          "title": "Crust × Metaplex: Registration metadata schema",
+          "issue": "https://github.com/Solizardking/Crust/issues/586",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/622",
+            "https://github.com/Solizardking/Crust/pull/622#issuecomment-8095000586",
+            "https://github.com/Solizardking/Crust/issues/586#issuecomment-8075939299"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "eliviafiaa-ai",
+      "bounties": [
+        {
+          "slot_id": "IMP-03",
+          "title": "Imperial × Crust: fictional fee and funding display",
+          "issue": "https://github.com/Solizardking/Crust/issues/766",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/766#issuecomment-8099863803"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "FandeadAlter",
+      "bounties": [
+        {
+          "slot_id": "BTC-R2",
+          "title": "Canonical encoding utilities for inert numeric fixtures",
+          "issue": "https://github.com/Solizardking/Crust/issues/552",
+          "status": "conditional",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/552#issuecomment-8076038010"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "fir09",
+      "bounties": [
+        {
+          "slot_id": "CC-02",
+          "title": "Crust-C: two new C-model fixtures — clamp and round-up mul-div",
+          "issue": "https://github.com/Solizardking/Crust/issues/405",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/405#issuecomment-8050936026"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "flowval",
+      "bounties": [
+        {
+          "slot_id": "CUDA-01",
+          "title": "GPU integer kernel parity",
+          "issue": "https://github.com/Solizardking/Crust/issues/363",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/cuda-Crust/pull/2",
+            "https://github.com/Solizardking/cuda-Crust/pull/2#issuecomment-8072252323",
+            "https://github.com/Solizardking/Crust/issues/363#issuecomment-8044755384"
+          ]
+        },
+        {
+          "slot_id": "CC-04",
+          "title": "Crust-C adversarial: find a wrong verdict in the supported matrix",
+          "issue": "https://github.com/Solizardking/Crust/issues/407",
+          "status": "conditional",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/407#issuecomment-8077698156"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "FluxSurgeDreamer",
+      "bounties": [
+        {
+          "slot_id": "DOCS-ID-01",
+          "title": "Indonesian README and getting started translation",
+          "issue": "https://github.com/Solizardking/Crust/issues/488",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/488#issuecomment-8067967094"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "franklin52448-max",
+      "bounties": [
+        {
+          "slot_id": "IMP-05",
+          "title": "Imperial × Crust: static paper-only evidence view",
+          "issue": "https://github.com/Solizardking/Crust/issues/768",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/768#issuecomment-8099864504"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "GalleylaCryptoCurrancy",
+      "bounties": [
+        {
+          "slot_id": "crust-235-2",
+          "title": "Raydium quote benchmark: 4-way order-invariance replay",
+          "issue": "https://github.com/Solizardking/Crust/issues/235",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/235#issuecomment-8011545821"
+          ]
+        },
+        {
+          "slot_id": "MET-02",
+          "title": "Meteora: synthetic fee allocation conformance",
+          "issue": "https://github.com/Solizardking/Crust/issues/653",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/669",
+            "https://github.com/Solizardking/Crust/pull/669#issuecomment-8084819638",
+            "https://github.com/Solizardking/Crust/issues/653#issuecomment-8084470118"
+          ]
+        },
+        {
+          "slot_id": "R17-04",
+          "title": "Round 17: neutral offline Crust receipt reproducibility",
+          "issue": "https://github.com/Solizardking/Crust/issues/715",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/720",
+            "https://github.com/Solizardking/Crust/pull/720#issuecomment-8097491545",
+            "https://github.com/Solizardking/Crust/issues/715#issuecomment-8096687888"
+          ]
+        },
+        {
+          "slot_id": "PERPS-03",
+          "title": "Crust Perps: replay receipts",
+          "issue": "https://github.com/Solizardking/Crust/issues/761",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/778",
+            "https://github.com/Solizardking/Crust/pull/778#issuecomment-8099491415",
+            "https://github.com/Solizardking/Crust/issues/761#issuecomment-8098918474"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "gkoike-mainu",
+      "bounties": [
+        {
+          "slot_id": "PERPS-02",
+          "title": "Crust Perps: fictional accounting parity",
+          "issue": "https://github.com/Solizardking/Crust/issues/760",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/760#issuecomment-8103312396"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "honru09",
+      "bounties": [
+        {
+          "slot_id": "PL-04",
+          "title": "Percolator-Lean × Crust: Reproducible toy kernel CU measurement",
+          "issue": "https://github.com/Solizardking/Crust/issues/471",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/663",
+            "https://github.com/Solizardking/Crust/pull/663#issuecomment-8095001035",
+            "https://github.com/Solizardking/Crust/issues/471#issuecomment-8067973784"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "imansetiadi27",
+      "bounties": [
+        {
+          "slot_id": "CL-02",
+          "title": "Portable synthetic account fixtures",
+          "issue": "https://github.com/Solizardking/Crust/issues/558",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/576",
+            "https://github.com/Solizardking/Crust/pull/576#issuecomment-8078302844",
+            "https://github.com/Solizardking/Crust/issues/558#issuecomment-8074289642"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "kevkaseeker-source",
+      "bounties": [
+        {
+          "slot_id": "crust-235-1",
+          "title": "Raydium quote benchmark: independent replay (PR #239)",
+          "issue": "https://github.com/Solizardking/Crust/issues/235",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/239"
+          ]
+        },
+        {
+          "slot_id": "crust-108-t3",
+          "title": "Tier 3: adapter abstraction proof (OrderAdmission.lean)",
+          "issue": "https://github.com/Solizardking/Crust/issues/108",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/289",
+            "https://github.com/Solizardking/Crust/issues/108#issuecomment-8018133900",
+            "https://github.com/Solizardking/Crust/issues/108#issuecomment-8016847005"
+          ]
+        },
+        {
+          "slot_id": "PQ-02",
+          "title": "PqAI: SHRINCS independent evidence review",
+          "issue": "https://github.com/Solizardking/Crust/issues/339",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/pqai/pull/41",
+            "https://github.com/Solizardking/Crust/issues/339#issuecomment-8044628040"
+          ]
+        },
+        {
+          "slot_id": "CC-05",
+          "title": "Crust-C: independent shrinker reproducibility review",
+          "issue": "https://github.com/Solizardking/Crust/issues/430",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/492",
+            "https://github.com/Solizardking/Crust/issues/430#issuecomment-8068473440",
+            "https://github.com/Solizardking/Crust/issues/430#issuecomment-8052873503"
+          ]
+        },
+        {
+          "slot_id": "BTC-EVIDENCE-01",
+          "title": "Bitcoin prototype: evidence and reproducibility package",
+          "issue": "https://github.com/Solizardking/Crust/pull/436",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/436",
+            "https://github.com/Solizardking/Crust/pull/436#issuecomment-8069392321",
+            "https://github.com/Solizardking/Crust/pull/436#issuecomment-8068475586"
+          ]
+        },
+        {
+          "slot_id": "CA-05",
+          "title": "Crust Anything: dtolnay/ryu automatic translation",
+          "issue": "https://github.com/Solizardking/Crust/issues/516",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/620",
+            "https://github.com/Solizardking/Crust/pull/620#issuecomment-8078798749",
+            "https://github.com/Solizardking/Crust/issues/516#issuecomment-8071798106"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "Mamco1ntrg",
+      "bounties": [
+        {
+          "slot_id": "CA-04",
+          "title": "Crust Anything: dtolnay/itoa automatic translation",
+          "issue": "https://github.com/Solizardking/Crust/issues/515",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/529",
+            "https://github.com/Solizardking/Crust/pull/529#issuecomment-8076363718",
+            "https://github.com/Solizardking/Crust/issues/515#issuecomment-8071796759"
+          ]
+        },
+        {
+          "slot_id": "PERPS-01",
+          "title": "Crust Perps: record schema and provenance",
+          "issue": "https://github.com/Solizardking/Crust/issues/759",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/759#issuecomment-8098918233"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "miretti67",
+      "bounties": [
+        {
+          "slot_id": "STK-03",
+          "title": "Local stake bookkeeping accounting parity",
+          "issue": "https://github.com/Solizardking/Crust/issues/549",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/631",
+            "https://github.com/Solizardking/Crust/pull/631#issuecomment-8095923325",
+            "https://github.com/Solizardking/Crust/issues/549#issuecomment-8076030245"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "mmajjd926-netizen",
+      "bounties": [
+        {
+          "slot_id": "CL-04",
+          "title": "Native host arithmetic research",
+          "issue": "https://github.com/Solizardking/Crust/issues/560",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/583",
+            "https://github.com/Solizardking/Crust/pull/583#issuecomment-8077889316",
+            "https://github.com/Solizardking/Crust/issues/560#issuecomment-8074049529"
+          ]
+        },
+        {
+          "slot_id": "RAY-01",
+          "title": "Raydium: CPMM quote arithmetic reproducibility",
+          "issue": "https://github.com/Solizardking/Crust/issues/654",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/672",
+            "https://github.com/Solizardking/Crust/pull/672#issuecomment-8102058765",
+            "https://github.com/Solizardking/Crust/issues/654#issuecomment-8084470554"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "mrbuho-O",
+      "bounties": [
+        {
+          "slot_id": "crust-254-1",
+          "title": "Launchpad: independent replay & negative-control audit of examples/launchpad/check.sh",
+          "issue": "https://github.com/Solizardking/Crust/issues/254",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/254#issuecomment-8014353307",
+            "https://github.com/Solizardking/Crust/issues/254#issuecomment-8014456992"
+          ]
+        },
+        {
+          "slot_id": "crust-254-2",
+          "title": "Launchpad: target upper bound & follow-up security fix PR",
+          "issue": "https://github.com/Solizardking/Crust/issues/254",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/284",
+            "https://github.com/Solizardking/Crust/issues/254#issuecomment-8016960196"
+          ]
+        },
+        {
+          "slot_id": "crust-259-2",
+          "title": "Percolator Evidence Check: native Windows 11 replay (for Toly, unendorsed)",
+          "issue": "https://github.com/Solizardking/Crust/issues/259",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/259#issuecomment-8013985760"
+          ]
+        },
+        {
+          "slot_id": "WINDOWS-01",
+          "title": "Windows checkout and test portability",
+          "issue": "https://github.com/Solizardking/Crust/issues/485",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/485#issuecomment-8067733959"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "Mrgon134",
+      "bounties": [
+        {
+          "slot_id": "BOT-02",
+          "title": "Crust Bot: offline CTC1 replay and exact-ELF verification reproduction",
+          "issue": "https://github.com/Solizardking/Crust/issues/665",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/665#issuecomment-8099864809"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "naanoohaanaa",
+      "bounties": [
+        {
+          "slot_id": "PUMP-02",
+          "title": "Pump: synthetic launch accounting lifecycle",
+          "issue": "https://github.com/Solizardking/Crust/issues/649",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/695",
+            "https://github.com/Solizardking/Crust/pull/695#issuecomment-8094910912",
+            "https://github.com/Solizardking/Crust/issues/649#issuecomment-8084468648"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "oppo2357",
+      "bounties": [
+        {
+          "slot_id": "MB-04",
+          "title": "MagicBlock: what happens when scheduler runs are missed",
+          "issue": "https://github.com/Solizardking/Crust/issues/421",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/437",
+            "https://github.com/Solizardking/Crust/pull/437#issuecomment-8072461856",
+            "https://github.com/Solizardking/Crust/issues/421#issuecomment-8051695452"
+          ]
+        },
+        {
+          "slot_id": "STK-02",
+          "title": "Synthetic stake lifecycle reference model",
+          "issue": "https://github.com/Solizardking/Crust/issues/548",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/573",
+            "https://github.com/Solizardking/Crust/pull/573#issuecomment-8074453634",
+            "https://github.com/Solizardking/Crust/issues/548#issuecomment-8074290300"
+          ]
+        },
+        {
+          "slot_id": "MPL-04",
+          "title": "Crust × Metaplex: Cross-language evidence",
+          "issue": "https://github.com/Solizardking/Crust/issues/589",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/615",
+            "https://github.com/Solizardking/Crust/pull/615#issuecomment-8096117712",
+            "https://github.com/Solizardking/Crust/issues/589#issuecomment-8076232081"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "qhuynguyen0812-cyber",
+      "bounties": [
+        {
+          "slot_id": "crust-252-1",
+          "title": "Launchpad: Lean 4 checked-u64 proof of launchpad.crust curve & fee claims",
+          "issue": "https://github.com/Solizardking/Crust/issues/252",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/280",
+            "https://github.com/Solizardking/Crust/issues/252#issuecomment-8016629486",
+            "https://github.com/Solizardking/Crust/issues/252#issuecomment-8014262312"
+          ]
+        },
+        {
+          "slot_id": "PUMP-01",
+          "title": "Pump: synthetic quote rounding conformance",
+          "issue": "https://github.com/Solizardking/Crust/issues/648",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/681",
+            "https://github.com/Solizardking/Crust/pull/681#issuecomment-8086473321",
+            "https://github.com/Solizardking/Crust/issues/648#issuecomment-8084468220"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "qq378678345-ship-it",
+      "bounties": [
+        {
+          "slot_id": "RERUN-02",
+          "title": "Rerun three Crust results: post-quantum programs",
+          "issue": "https://github.com/Solizardking/Crust/issues/444",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/487",
+            "https://github.com/Solizardking/Crust/pull/487#issuecomment-8071621081",
+            "https://github.com/Solizardking/Crust/issues/444#issuecomment-8067731531"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "Radz91",
+      "bounties": [
+        {
+          "slot_id": "PL-05",
+          "title": "Percolator-Lean × Crust: PropAMM pricing arithmetic comparison",
+          "issue": "https://github.com/Solizardking/Crust/issues/471",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/495",
+            "https://github.com/Solizardking/Crust/pull/495#issuecomment-8072459987",
+            "https://github.com/Solizardking/Crust/issues/471#issuecomment-8067973784"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "Rahulboss7788",
+      "bounties": [
+        {
+          "slot_id": "BTC-REVIEW-01",
+          "title": "Bitcoin policy prototype: independent expert review",
+          "issue": "https://github.com/Solizardking/Crust/issues/372",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/383",
+            "https://github.com/Solizardking/Crust/issues/372#issuecomment-8046080356",
+            "https://github.com/Solizardking/Crust/issues/372#issuecomment-8044729941"
+          ]
+        },
+        {
+          "slot_id": "CC-03",
+          "title": "Crust-C: widen the backend differential to the full corner lattice",
+          "issue": "https://github.com/Solizardking/Crust/issues/406",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/410",
+            "https://github.com/Solizardking/Crust/issues/406#issuecomment-8048513926"
+          ]
+        },
+        {
+          "slot_id": "MB-03",
+          "title": "MagicBlock: fairness of liquidity share pricing",
+          "issue": "https://github.com/Solizardking/Crust/issues/420",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/420#issuecomment-8053878441",
+            "https://github.com/Solizardking/Crust/issues/420#issuecomment-8051696738"
+          ]
+        },
+        {
+          "slot_id": "CA-08",
+          "title": "Crust Anything: serde-rs/json automatic translation",
+          "issue": "https://github.com/Solizardking/Crust/issues/519",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/538",
+            "https://github.com/Solizardking/Crust/pull/538#issuecomment-8076167371",
+            "https://github.com/Solizardking/Crust/issues/519#issuecomment-8071798591"
+          ]
+        },
+        {
+          "slot_id": "MET-01",
+          "title": "Meteora: synthetic liquidity-position bookkeeping",
+          "issue": "https://github.com/Solizardking/Crust/issues/652",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/670",
+            "https://github.com/Solizardking/Crust/pull/670#issuecomment-8086474730",
+            "https://github.com/Solizardking/Crust/issues/652#issuecomment-8084469724"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "rjrajput-web3",
+      "bounties": [
+        {
+          "slot_id": "crust-243-1",
+          "title": "Crust + @solana/web3.js v4: 3× Linux clean-room replay",
+          "issue": "https://github.com/Solizardking/Crust/issues/243",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/243#issuecomment-8012310403"
+          ]
+        },
+        {
+          "slot_id": "crust-251-1",
+          "title": "Launchpad: multi-network pq-verifier build (devnet + edgenet genesis)",
+          "issue": "https://github.com/Solizardking/Crust/issues/251",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/256",
+            "https://github.com/Solizardking/Crust/issues/251#issuecomment-8014334938"
+          ]
+        },
+        {
+          "slot_id": "crust-296-1",
+          "title": "Check the registry model's System Program assumptions in LiteSVM",
+          "issue": "https://github.com/Solizardking/Crust/issues/296",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/pqai/pull/36",
+            "https://github.com/Solizardking/Crust/issues/296#issuecomment-8035738089",
+            "https://github.com/Solizardking/Crust/issues/296#issuecomment-8020099885"
+          ]
+        },
+        {
+          "slot_id": "crust-297-1",
+          "title": "Prove the bitSOL VM lint is exact in Lean",
+          "issue": "https://github.com/Solizardking/Crust/issues/297",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/pqai/pull/35",
+            "https://github.com/Solizardking/Crust/issues/297#issuecomment-8035737686",
+            "https://github.com/Solizardking/Crust/issues/297#issuecomment-8020100164"
+          ]
+        },
+        {
+          "slot_id": "R3-04",
+          "title": "Round 3: handler migration performance",
+          "issue": "https://github.com/Solizardking/Crust/issues/321",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/percolator-crust/pull/32",
+            "https://github.com/Solizardking/Crust/issues/321#issuecomment-8040750191",
+            "https://github.com/Solizardking/Crust/issues/321#issuecomment-8039061506"
+          ]
+        },
+        {
+          "slot_id": "PQ-01",
+          "title": "PqAI: SHRINCS signer-state model",
+          "issue": "https://github.com/Solizardking/Crust/issues/339",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/399#issuecomment-8047137056",
+            "https://github.com/Solizardking/Crust/pull/399",
+            "https://github.com/Solizardking/Crust/issues/339#issuecomment-8044628040"
+          ]
+        },
+        {
+          "slot_id": "MB-01",
+          "title": "MagicBlock: native Crust proof of the refund rules",
+          "issue": "https://github.com/Solizardking/Crust/issues/418",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/418#issuecomment-8053778173",
+            "https://github.com/Solizardking/Crust/issues/418#issuecomment-8051696329"
+          ]
+        },
+        {
+          "slot_id": "CA-03",
+          "title": "Crust Anything: rust-itertools/itertools automatic translation",
+          "issue": "https://github.com/Solizardking/Crust/issues/514",
+          "status": "conditional",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/514#issuecomment-8071797853"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "rozetkaaaa",
+      "bounties": [
+        {
+          "slot_id": "MPL-02",
+          "title": "Crust × Metaplex: Inert agent directory fixtures",
+          "issue": "https://github.com/Solizardking/Crust/issues/587",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/639",
+            "https://github.com/Solizardking/Crust/pull/639#issuecomment-8080423734",
+            "https://github.com/Solizardking/Crust/issues/587#issuecomment-8075957632"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "rumangsanya",
+      "bounties": [
+        {
+          "slot_id": "crust-295-1",
+          "title": "Review whether the registry's Lean theorems say what their names claim",
+          "issue": "https://github.com/Solizardking/Crust/issues/295",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/295#issuecomment-8018855828"
+          ]
+        },
+        {
+          "slot_id": "crust-305-1",
+          "title": "Rootbit × Crust: rootbit-abi-1 ABI 1.0 positive conformance fixture",
+          "issue": "https://github.com/Solizardking/Crust/issues/305",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/305#issuecomment-8034517376"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "s10822981-pixel",
+      "bounties": [
+        {
+          "slot_id": "R3-03",
+          "title": "Round 3: compiler artifact reproducibility",
+          "issue": "https://github.com/Solizardking/Crust/issues/321",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/percolator-crust/pull/33",
+            "https://github.com/Solizardking/percolator-crust/pull/33#issuecomment-8096485680",
+            "https://github.com/Solizardking/Crust/issues/321#issuecomment-8040750537"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "Sa7cez",
+      "bounties": [
+        {
+          "slot_id": "MB-02",
+          "title": "MagicBlock: check compiled settlements against the ledger",
+          "issue": "https://github.com/Solizardking/Crust/issues/419",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/484",
+            "https://github.com/Solizardking/Crust/pull/484#issuecomment-8071602475",
+            "https://github.com/Solizardking/Crust/issues/419#issuecomment-8051695913"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "satoshi891102",
+      "bounties": [
+        {
+          "slot_id": "CL-05",
+          "title": "Crust Client onboarding and developer experience",
+          "issue": "https://github.com/Solizardking/Crust/issues/561",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/661",
+            "https://github.com/Solizardking/Crust/pull/661#issuecomment-8096117154",
+            "https://github.com/Solizardking/Crust/issues/561#issuecomment-8074290074"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "Shbryuu",
+      "bounties": [
+        {
+          "slot_id": "BOT-03",
+          "title": "Crust Bot: MCP, bounty API and Studio read-only surface verification",
+          "issue": "https://github.com/Solizardking/Crust/issues/666",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/666#issuecomment-8099865089"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "shiki8505-web",
+      "bounties": [
+        {
+          "slot_id": "MPL-05",
+          "title": "Crust × Metaplex: Developer onboarding",
+          "issue": "https://github.com/Solizardking/Crust/issues/590",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/613",
+            "https://github.com/Solizardking/Crust/pull/613#issuecomment-8095927302",
+            "https://github.com/Solizardking/Crust/issues/590#issuecomment-8075998589"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "SimonIsAG",
+      "bounties": [
+        {
+          "slot_id": "BTC-CLARITY-R01",
+          "title": "Bitcoin policy and Clarity counter: independent reproduction",
+          "issue": "https://github.com/Solizardking/Crust/issues/348",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/348#issuecomment-8050935152"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "singohitam22",
+      "bounties": [
+        {
+          "slot_id": "R17-02",
+          "title": "Round 17: checksum and version provenance table",
+          "issue": "https://github.com/Solizardking/Crust/issues/713",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/776",
+            "https://github.com/Solizardking/Crust/pull/776#issuecomment-8099851222",
+            "https://github.com/Solizardking/Crust/issues/713#issuecomment-8097801130"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "TANGJIE-0212",
+      "bounties": [
+        {
+          "slot_id": "crust-243-2",
+          "title": "Crust + @solana/web3.js v4: native macOS arm64 replay",
+          "issue": "https://github.com/Solizardking/Crust/issues/243",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/243#issuecomment-8014174820"
+          ]
+        },
+        {
+          "slot_id": "crust-253-1",
+          "title": "Launchpad: Raydium CPMM graduation LiteSVM harness & invariant tests",
+          "issue": "https://github.com/Solizardking/Crust/issues/253",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/273",
+            "https://github.com/Solizardking/Crust/issues/253#issuecomment-8014824249",
+            "https://github.com/Solizardking/Crust/issues/253#issuecomment-8014262605"
+          ]
+        },
+        {
+          "slot_id": "crust-259-1",
+          "title": "Percolator Evidence Check: native macOS replay (for Toly, unendorsed)",
+          "issue": "https://github.com/Solizardking/Crust/issues/259",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/259#issuecomment-8013491798"
+          ]
+        },
+        {
+          "slot_id": "crust-svm-3",
+          "title": "Round 2: new real-world .crust program with proved ensures & LiteSVM replay",
+          "issue": "https://github.com/Solizardking/crust-svm/issues/5",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/crust-svm/pull/17",
+            "https://github.com/Solizardking/crust-svm/issues/5#issuecomment-8040750865",
+            "https://github.com/Solizardking/crust-svm/issues/5#issuecomment-8037015914"
+          ]
+        },
+        {
+          "slot_id": "CA-09",
+          "title": "Crust Anything: image-rs/image automatic translation",
+          "issue": "https://github.com/Solizardking/Crust/issues/520",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/593",
+            "https://github.com/Solizardking/Crust/pull/593#issuecomment-8075031564",
+            "https://github.com/Solizardking/Crust/issues/520#issuecomment-8074050034"
+          ]
+        },
+        {
+          "slot_id": "MPL-03",
+          "title": "Crust × Metaplex: Lifecycle teaching model",
+          "issue": "https://github.com/Solizardking/Crust/issues/588",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/618",
+            "https://github.com/Solizardking/Crust/pull/618#issuecomment-8095925311",
+            "https://github.com/Solizardking/Crust/issues/588#issuecomment-8075995944"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "TranDuy-eth",
+      "bounties": [
+        {
+          "slot_id": "crust-244-1",
+          "title": "Percolator-Crust proofs and ABI fixtures",
+          "issue": "https://github.com/Solizardking/Crust/issues/244",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/244#issuecomment-8012310713"
+          ]
+        },
+        {
+          "slot_id": "crust-258-1",
+          "title": "Claim verification gate for Crust bounties",
+          "issue": "https://github.com/Solizardking/Crust/issues/258",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/281",
+            "https://github.com/Solizardking/Crust/issues/258#issuecomment-8016372856",
+            "https://github.com/Solizardking/Crust/issues/258#issuecomment-8014262915"
+          ]
+        },
+        {
+          "slot_id": "crust-305-2",
+          "title": "Rootbit × Crust: ABI 1.0 rejection parity and negative controls",
+          "issue": "https://github.com/Solizardking/Crust/issues/305",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/313",
+            "https://github.com/Solizardking/Crust/issues/305#issuecomment-8037140618",
+            "https://github.com/Solizardking/Crust/issues/305#issuecomment-8034517376"
+          ]
+        },
+        {
+          "slot_id": "R3-02",
+          "title": "Round 3: withdrawal and reward accounting reference example",
+          "issue": "https://github.com/Solizardking/Crust/issues/321",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/percolator-crust/pull/31",
+            "https://github.com/Solizardking/Crust/issues/321#issuecomment-8040749810",
+            "https://github.com/Solizardking/Crust/issues/321#issuecomment-8039061506"
+          ]
+        },
+        {
+          "slot_id": "SVMN-B05",
+          "title": "SVM Notes: Bounded numerical equivalence",
+          "issue": "https://github.com/Solizardking/Crust/issues/336",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/336#issuecomment-8044235501",
+            "https://github.com/Solizardking/Crust/pull/354",
+            "https://github.com/Solizardking/Crust/issues/336#issuecomment-8042578018"
+          ]
+        },
+        {
+          "slot_id": "CUDA-04",
+          "title": "Crust-to-GPU research bridge",
+          "issue": "https://github.com/Solizardking/Crust/issues/366",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/366#issuecomment-8044756472"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "tribunshitpost",
+      "bounties": [
+        {
+          "slot_id": "BUILD-01",
+          "title": "Native Builder: Bounded inventory counter",
+          "issue": "https://github.com/Solizardking/Crust/issues/725",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/725#issuecomment-8103310868"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "truckmanacompany-stack",
+      "bounties": [
+        {
+          "slot_id": "STK-01",
+          "title": "Independent replay of the synthetic Crust stake model",
+          "issue": "https://github.com/Solizardking/Crust/issues/547",
+          "status": "conditional",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/547#issuecomment-8076024746"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "vip-ultr",
+      "bounties": [
+        {
+          "slot_id": "BUILD-05",
+          "title": "Native Builder: Fixed-point unit and percentage library",
+          "issue": "https://github.com/Solizardking/Crust/issues/729",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/729#issuecomment-8102075387"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "webski101",
+      "bounties": [
+        {
+          "slot_id": "BOT-01",
+          "title": "Crust Bot: one-shot onboarding and first verified .crust program receipt",
+          "issue": "https://github.com/Solizardking/Crust/issues/664",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/690",
+            "https://github.com/Solizardking/Crust/pull/690#issuecomment-8095000369",
+            "https://github.com/Solizardking/Crust/issues/664#issuecomment-8086462446"
+          ]
+        },
+        {
+          "slot_id": "PERPS-05",
+          "title": "Crust Perps: independent review",
+          "issue": "https://github.com/Solizardking/Crust/issues/763",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/763#issuecomment-8099851558",
+            "https://github.com/Solizardking/Crust/issues/763#issuecomment-8098918708"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "wuru960429-art",
+      "bounties": [
+        {
+          "slot_id": "CA-06",
+          "title": "Crust Anything: rust-lang/regex automatic translation",
+          "issue": "https://github.com/Solizardking/Crust/issues/517",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/595",
+            "https://github.com/Solizardking/Crust/pull/595#issuecomment-8076326524",
+            "https://github.com/Solizardking/Crust/issues/517#issuecomment-8074049834"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "xiaogui917",
+      "bounties": [
+        {
+          "slot_id": "SVMN-B04",
+          "title": "SVM Notes: Proof and fixture evidence taxonomy",
+          "issue": "https://github.com/Solizardking/Crust/issues/335",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/476",
+            "https://github.com/Solizardking/Crust/pull/476#issuecomment-8074491505",
+            "https://github.com/Solizardking/Crust/issues/335#issuecomment-8042577286"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "Yulius03",
+      "bounties": [
+        {
+          "slot_id": "PL-03",
+          "title": "Percolator-Lean × Crust: Market liveness and keeper assumptions",
+          "issue": "https://github.com/Solizardking/Crust/issues/471",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/603",
+            "https://github.com/Solizardking/Crust/pull/603#issuecomment-8076544168",
+            "https://github.com/Solizardking/Crust/issues/471#issuecomment-8067973784"
+          ]
+        },
+        {
+          "slot_id": "R17-01",
+          "title": "Round 17: documentation of assurance scope",
+          "issue": "https://github.com/Solizardking/Crust/issues/712",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/737",
+            "https://github.com/Solizardking/Crust/pull/737#issuecomment-8098230548",
+            "https://github.com/Solizardking/Crust/issues/712#issuecomment-8097514484"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "zhang228837505-dev",
+      "bounties": [
+        {
+          "slot_id": "SVMN-B01",
+          "title": "SVM Notes: Deterministic receipt provenance",
+          "issue": "https://github.com/Solizardking/Crust/issues/332",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/332#issuecomment-8043650022",
+            "https://github.com/Solizardking/Crust/issues/332#issuecomment-8042575341"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "zxc583700871",
+      "bounties": [
+        {
+          "slot_id": "crust-svm-4",
+          "title": "Round 2: adversarial fuzzing, ELF/spec mutation suite & CU/size benchmark",
+          "issue": "https://github.com/Solizardking/crust-svm/issues/6",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/crust-svm/issues/6#issuecomment-8037016231"
+          ]
+        }
+      ],
+      "community_entries": []
+    }
+  ]
+}

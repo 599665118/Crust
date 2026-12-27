@@ -37,6 +37,10 @@ class Unproved(Exception):
     """The program left the model, or a goal could not be established."""
 
 
+class Impossible(Exception):
+    """No input takes this path: one of its choices contradicts what was known before it."""
+
+
 # --- polynomials ---------------------------------------------------------
 # {sorted tuple of unknown names: coefficient}; () is the constant term.
 
@@ -78,19 +82,36 @@ def _tight(p):
 
 
 _CONSTRAINTS = {}  # Z3 terms are the same on every path, and building them dominates replay
+_NAMES = {}
+
+
+def named(kind, *definition):
+    """One name per definition, so that a fact about a derived unknown means the same on every path."""
+    return f"{kind}{_NAMES.setdefault((kind, *definition), len(_NAMES))}"
 
 
 class Path:
-    """One line of execution: the facts known on it and the choices made."""
+    """One line of execution: the facts known on it and the choices made.
 
-    def __init__(self, prefix=(), timeout_ms=20_000):
-        self.prefix, self.taken, self.todo = list(prefix), [], []
+    ``region`` says which inputs this path is about: facts that hold for them, each as the terms of a sum that is not
+    negative. When a question comes up that the region answers, that is the answer. A new question that has two possible
+    answers is followed with one, and the region with the other goes to ``todo``. So the regions always cover every input,
+    in whatever order the questions come.
+
+    A ``light`` path leaves out the slow last resorts and has a short time limit. It then follows a case that more effort
+    could have ruled out, and notes that choice in ``doubts``. With full effort those choices are checked again.
+    """
+
+    def __init__(self, region=(), doubts=(), light=False):
+        self.region, self.taken, self.todo = frozenset(region), [], []
+        self.light, self.doubts, self.gave_up = light, set(doubts), False
         self.solver = z3.SolverFor("QF_LRA")
-        self.solver.set("timeout", timeout_ms)
+        self.solver.set("timeout", 1_500 if light else 20_000)
         self.vars, self.facts, self.floors = {}, [], {}
         self.names, self.meaning = set(), {}  # meaning: how each derived unknown is computed
         self.linear, self.products, self.queries = {}, {}, 0
         self.known = set()  # facts already established, to answer a repeated question at once
+        self.curved = set()  # unknowns that depend on a product of others
 
     # unknowns are non-negative integers
     def fresh(self, name, below=W):
@@ -136,7 +157,9 @@ class Path:
         if c is not None:
             return c < 0
         self.queries += 1
-        return self.solver.check(self._holds(p)) == z3.unsat
+        answer = self.solver.check(self._holds(p))
+        self.gave_up |= answer == z3.unknown
+        return answer == z3.unsat
 
     def _relevant(self, p):
         """Linear facts connected to an unknown that occurs in a product, if ``p`` is too."""
@@ -185,10 +208,19 @@ class Path:
             self.solver.pop()
             self.vars = known
 
+    def _deep(self, p):
+        """Could a product of facts say anything about p?"""
+        return any(len(m) > 1 or any(a in self.curved for a in m) for m in p)
+
     def refuted(self, p):
         if self._refuted(p) or (self._saturate(p) and self._refuted(p)):
             return True
-        return _const(p) is None and self._refuted_with_products(p)
+        if _const(p) is not None:
+            return False
+        if self.light and not self._deep(p):
+            self.gave_up = True
+            return False
+        return self._refuted_with_products(p)
 
     def nonneg(self, p):
         """Decide p >= 0, exploring both answers when both remain possible."""
@@ -196,21 +228,30 @@ class Path:
         if c is not None:
             return c >= 0
         no = _padd({(): -1}, p, -1)  # p <= -1
-        if frozenset(_tight(p).items()) in self.known:
+        yes_key, no_key = (frozenset(_tight(q).items()) for q in (p, no))
+        if yes_key in self.known:
             return True
-        if frozenset(_tight(no).items()) in self.known:
+        if no_key in self.known:
             return False
-        k = len(self.taken)
-        if k < len(self.prefix):
-            answer = self.prefix[k]
+        self.gave_up = False
+        if yes_key in self.region or no_key in self.region:
+            answer = yes_key in self.region
+            if not self.light and (yes_key if answer else no_key) in self.doubts and self.refuted(p if answer else no):
+                raise Impossible
+        elif self._refuted(p):  # the cheap question for both answers, before the expensive one for either
+            answer = False
+        elif self._refuted(no):
+            answer = True
         elif self.refuted(p):
             answer = False
         elif self.refuted(no):
             answer = True
         else:
             answer = True
-            self.todo.append(self.taken + [False])
-        self.taken.append(answer)
+            if self.gave_up:
+                self.doubts |= {yes_key, no_key}
+            self.todo.append((self.region.union(self.taken, (no_key,)), frozenset(self.doubts)))
+        self.taken.append(yes_key if answer else no_key)
         self.assume(p if answer else no)
         return answer
 
@@ -244,9 +285,11 @@ class Path:
             if one and self.refuted(_padd(a, d, -2)):  # a < 2d
                 self.floors[key] = {(): 1}
                 return {(): 1}
-            name = f"q{len(self.floors)}"
+            name = named("q", *key)
             q = self.fresh(name, None).p
             self.meaning[name] = "floor", a, d
+            if not cd or self._deep(a):
+                self.curved.add(name)
             rest = _padd(a, _pmul(q, d), -1)
             self.assume(rest)
             self.assume(_padd(_padd(d, rest, -1), above))
@@ -255,12 +298,126 @@ class Path:
             self.floors[key] = q
         return self.floors[key]
 
+
+    def _has_bitwise(self, p, seen=None):
+        seen = set() if seen is None else seen
+        for m in p:
+            for name in m:
+                if name in seen:
+                    continue
+                seen.add(name)
+                info = self.meaning.get(name)
+                if not info:
+                    continue
+                if info[0] in ("and", "or", "xor"):
+                    return True
+                if info[0] == "floor" and (self._has_bitwise(info[1], seen) or self._has_bitwise(info[2], seen)):
+                    return True
+        return False
+
+    def _fits_u64(self, p):
+        """True if the exact integer polynomial p is proved to satisfy 0 <= p < W on this path."""
+        c = _const(p)
+        if c is not None:
+            return 0 <= c < W
+        return self.refuted(_padd({(): -1}, p, -1)) and self.refuted(_padd(p, {(): -W}))
+
+    def bitwise_equal(self, a, b):
+        """Fallback: the same values as 64-bit bit-vectors, under the facts already assumed on this path.
+
+        Only applies when at least one operand depends on bitwise operations, and both operands
+        plus every sub-expression converted to a 64-bit bit-vector are independently proved to fit
+        in [0, 2**64 - 1], preserving exact integer equality.
+        Used only when the linear check cannot decide. A failure here leaves the result unproved.
+        """
+        pa, pb = _poly(a), _poly(b)
+        if not (self._has_bitwise(pa) or self._has_bitwise(pb)):
+            return False
+        try:
+            if not (self._fits_u64(pa) and self._fits_u64(pb)):
+                return False
+            left, right = self._bv(a), self._bv(b)
+        except Unproved:
+            return False
+        if left is None or right is None:
+            return False
+        solver = z3.Solver()
+        solver.set("timeout", 5000)
+        for fact in self._bv_facts():
+            solver.add(fact)
+        solver.add(left != right)
+        return solver.check() == z3.unsat
+
+    def _bv_facts(self):
+        facts = []
+        for p in getattr(self, "facts", ()):
+            term = self._int_poly(p)
+            if term is not None:
+                facts.append(term >= 0)
+        return facts
+
+    def _bv_poly(self, p):
+        total = z3.BitVecVal(0, 64)
+        for m, c in p.items():
+            term = z3.BitVecVal(c % W, 64)
+            for name in m:
+                bv = self._bv_name(name)
+                if bv is None:
+                    return None
+                term = term * bv
+            total = total + term
+        return total
+
+    def _bv(self, x):
+        if isinstance(x, int):
+            return z3.BitVecVal(x % W, 64)
+        if isinstance(x, Sym):
+            return self._bv_poly(x.p)
+        return None
+
+    def _int_poly(self, p):
+        total = 0
+        for m, c in p.items():
+            term = c
+            for name in m:
+                bv = self._bv_name(name)
+                if bv is None:
+                    return None
+                term = term * z3.BV2Int(bv, is_signed=False)
+            total = total + term
+        return total
+
+    def _bv_name(self, name):
+        info = self.meaning.get(name)
+        if not info:
+            if not self._fits_u64({(name,): 1}):
+                return None
+            return z3.BitVec(name, 64)
+        kind = info[0]
+        if kind in ("and", "or", "xor"):
+            if not (self._fits_u64(info[1]) and self._fits_u64(info[2])):
+                return None
+            a, b = self._bv_poly(info[1]), self._bv_poly(info[2])
+            if a is None or b is None:
+                return None
+            return {"and": a & b, "or": a | b, "xor": a ^ b}[kind]
+        if kind == "floor":
+            if not (self._fits_u64(info[1]) and self._fits_u64(info[2])):
+                return None
+            a, d = self._bv_poly(info[1]), self._bv_poly(info[2])
+            if a is None or d is None:
+                return None
+            return z3.UDiv(a, d)
+        return None
+
     def equal(self, a, b):
         """Prove a == b on this path."""
         d = _padd(_poly(a), _poly(b), -1)
         g = gcd(*d.values())
         d = {m: c // g for m, c in d.items()}
-        return not d or (self.refuted(_padd(d, {(): -1})) and self.refuted(_padd(_padd({}, d, -1), {(): -1})))
+        if not d or (self.refuted(_padd(d, {(): -1})) and self.refuted(_padd(_padd({}, d, -1), {(): -1}))):
+            return True
+        return self.bitwise_equal(a, b)
 
 
 def _poly(x):
@@ -309,7 +466,7 @@ class Sym:
 
     def __and__(self, o):
         if not isinstance(o, int) or o < 0:
-            raise Unproved("only constant masks are modelled")
+            return _bitop("and", self, o)
         total, low = 0, 0
         while o >> low:  # one run of ones at a time
             if not o >> low & 1:
@@ -323,6 +480,17 @@ class Sym:
             low = high
         return total
     __rand__ = __and__
+
+    def __or__(self, o):
+        return _or(self, o)
+    __ror__ = __or__
+
+    def __xor__(self, o):
+        return _xor(self, o)
+    __rxor__ = __xor__
+
+    def __invert__(self):
+        return W - 1 - self
 
     def __ge__(self, o):
         return self.path.nonneg((self - o).p if isinstance(self - o, Sym) else _poly(self - o))
@@ -349,8 +517,8 @@ class Sym:
 # --- the machine ---------------------------------------------------------
 
 ALU = {0x0f: "add", 0x1f: "sub", 0x2f: "mul", 0x3f: "div", 0x4f: "or", 0x5f: "and",
-       0x6f: "lsh", 0x7f: "rsh", 0x9f: "mod"}
-JMP = {0x1d: "eq", 0x5d: "ne", 0x2d: "gt", 0x3d: "ge", 0xad: "lt", 0xbd: "le", 0xcd: "slt"}
+       0x6f: "lsh", 0x7f: "rsh", 0x9f: "mod", 0xaf: "xor"}
+JMP = {0x1d: "eq", 0x5d: "ne", 0x2d: "gt", 0x3d: "ge", 0xad: "lt", 0xbd: "le", 0xcd: "slt", 0x7d: "sge"}
 
 
 def _twos(p):
@@ -372,7 +540,9 @@ def _or(a, b):
     for hi, lo in ((a, b), (b, a)):  # no shared bits: or is addition
         if path.refuted(_padd(_poly(lo), {(): -(1 << _twos(_poly(hi)))})):
             return a + b
-    name = f"or{len(path.names)}"
+    name = named("or", frozenset(frozenset(_poly(x).items()) for x in (a, b)))
+    if name in path.names:
+        return Sym(path, {(name,): 1})
     o = path.fresh(name)  # max(a, b) <= a | b <= a + b
     path.meaning[name] = "or", _poly(a), _poly(b)
     for p in (_padd(o.p, _poly(a), -1), _padd(o.p, _poly(b), -1), _padd(_poly(a + b), o.p, -1)):
@@ -380,7 +550,46 @@ def _or(a, b):
     return o
 
 
+def _bitop(kind, a, b):
+    """A named unknown for a bitwise result, with 0 <= result and result bounded by the operands."""
+    if isinstance(a, int) and isinstance(b, int):
+        return {"and": a & b, "or": a | b, "xor": a ^ b}[kind]
+    path = (a if isinstance(a, Sym) else b).path
+    key = frozenset(frozenset(_poly(x).items()) for x in (a, b))
+    name = named(kind, key)
+    if name in path.names:
+        return Sym(path, {(name,): 1})
+    o = path.fresh(name)
+    path.meaning[name] = kind, _poly(a), _poly(b)
+    path.assume(o.p)  # result >= 0
+    if kind == "and":
+        for x in (a, b):
+            path.assume(_padd(_poly(x), o.p, -1))  # result <= each operand
+    elif kind == "or":
+        for x in (a, b):
+            path.assume(_padd(o.p, _poly(x), -1))
+        path.assume(_padd(_poly(a + b), o.p, -1))
+    else:
+        path.assume(_padd(_poly(a + b), o.p, -1))
+        path.assume(_padd({(): W - 1}, o.p, -1))
+    return o
+
+
+def _xor(a, b):
+    if isinstance(a, int) and isinstance(b, int):
+        return a ^ b
+    if (isinstance(b, int) and b == W - 1) or (isinstance(a, int) and a == W - 1):
+        x = a if not (isinstance(a, int) and a == W - 1) else b
+        return W - 1 - x
+    if isinstance(a, int) or isinstance(b, int):
+        c, x = (a, b) if isinstance(a, int) else (b, a)
+        if isinstance(x, Sym) and c >= 0:
+            return _or(x, c) - (x & c)
+    return _bitop("xor", a, b)
+
+
 def _flag(x):
+
     """The same number, with a case of its own for 1. Facts are refuted over the reals, where a flag could be 1.004."""
     return 1 if x == 1 else x
 
@@ -392,7 +601,8 @@ def alu(op, a, b):
     if op == "sub":
         return a - b if a >= b else a - b + W
     if op == "mul":
-        return (a * b) % W
+        r = a * b  # a case of its own if it fits, since the program may check afterwards that it did
+        return r if r < W else r % W
     if op == "div":
         return a // b
     if op == "mod":
@@ -400,17 +610,24 @@ def alu(op, a, b):
     if op == "or":
         return _or(a, b)
     if op == "and":
-        return a & b if isinstance(b, int) else b & a
+        if isinstance(a, int) and isinstance(b, int):
+            return a & b
+        if isinstance(b, int) and b >= 0:
+            return a & b
+        if isinstance(a, int) and a >= 0:
+            return b & a
+        return _bitop("and", a, b)
+    if op == "xor":
+        return _xor(a, b)
     if not isinstance(b, int):
         raise Unproved("shift by an unknown amount")
     return a // (1 << (b & 63)) if op == "rsh" else (a * (1 << (b & 63))) % W
 
 
 def compare(op, a, b):
-    if op == "slt":
-        if b != 0:
-            raise Unproved("signed comparison with a value other than zero")
-        return bool(a >= 1 << 63)
+    if op in ("slt", "sge"):  # the top bit counts as minus 2^63
+        a, b = (v - W if v >= 1 << 63 else v for v in (a, b))
+        return bool(a < b) == (op == "slt")
     return bool({"eq": lambda: a == b, "ne": lambda: a != b, "gt": lambda: a > b,
                  "ge": lambda: a >= b, "lt": lambda: a < b, "le": lambda: a <= b}[op]())
 
@@ -418,8 +635,9 @@ def compare(op, a, b):
 class Input:
     """Program input whose every 8-byte word is an arbitrary unknown."""
 
-    def __init__(self, path):
-        self.path, self.first, self.derived = path, {}, {}
+    def __init__(self, path, cases=None):
+        """``cases`` maps an offset to values worth a case of their own once someone asks for a byte there."""
+        self.path, self.first, self.derived, self.cases = path, {}, {}, dict(cases or {})
 
     def word(self, off):
         if off % 8 or not 0 <= off < 1 << 20:
@@ -432,19 +650,22 @@ class Input:
         """The address and bump derived from a list of seeds: unknown, but the same every time."""
         key = str([[sorted(_poly(w).items()) for w in part] for part in (*seed, program)])
         if key not in self.derived:
-            n = len(self.derived)
-            self.derived[key] = [self.path.fresh(f"pda{n}_{k}", 256 if k == 4 else W) for k in range(5)]
+            self.derived[key] = [self.path.fresh(f"{named('pda', key)}_{k}", 256 if k == 4 else W) for k in range(5)]
         return self.derived[key]
 
     def split(self, off, values):
-        """Case split: on some paths the word is one of ``values`` and becomes that constant."""
+        """Case split: on some paths the word is one of ``values`` and becomes that constant. Where it is not, the code that
+        compares whole words is about to give up, so the words after it need no split."""
         word = self.word(off)
         for v in values:
             if word == v:
                 self.first[off] = v
                 return
+        if values:
+            self.cases.clear()
 
     def byte(self, off):
+        self.split(off & ~7, self.cases.pop(off & ~7, ()))
         return (self.word(off & ~7) // (1 << 8 * (off & 7))) % 256
 
 
@@ -475,6 +696,10 @@ class Machine:
                 if off % 8 or off in self.stores:
                     raise Unproved("only the first half-word of an input word is modelled")
                 return self.input.byte(off) + 256 * _flag(self.input.byte(off + 1))
+            if size == 4:
+                if off % 8 > 4:
+                    raise Unproved("only four bytes inside one input word are modelled")
+                return self.final(off & ~7) // (1 << 8 * (off % 8)) % (1 << 32)
             return self.final(off)
         if size == 8 and addr in self.stack:
             return self.stack[addr]
@@ -698,8 +923,8 @@ class Machine:
                 R[d] = imm & MAX
             elif op == 0xbf:
                 R[d] = R[s]
-            elif op in (0x79, 0x71, 0x69):
-                R[d] = self._read(R[s] + off, {0x79: 8, 0x71: 1, 0x69: 2}[op])
+            elif op in (0x79, 0x71, 0x69, 0x61):
+                R[d] = self._read(R[s] + off, {0x79: 8, 0x71: 1, 0x69: 2, 0x61: 4}[op])
             elif op in (0x7b, 0x7a):
                 self._write(R[d] + off, R[s] if op == 0x7b else imm & MAX)
             elif op == 0x05:
@@ -736,12 +961,37 @@ def load(elf):
     return [struct.unpack_from("<BBhi", text, i) for i in range(0, len(text), 8)], entry, rodata
 
 
-def explore(check, limit=20_000):
-    """Run ``check(path)`` on every path. Returns statistics, or raises ``Unproved``."""
-    todo, paths, queries = [[]], 0, 0
+def compared_words(elf):
+    """{input offset: constants} for words that the code reads whole and compares at once. A hint: any answer is sound."""
+    code, found = Machine(elf, None).code, {}
+    for (op, regs, off, _), (then, against, _, value) in zip(code, code[1:]):
+        if op == 0x79 and regs >> 4 == 1 and then == 0x55 and against & 15 == regs & 15 and value & 0xff == 0xff:
+            found.setdefault(off, set()).add(value)
+    return {off: tuple(sorted(v)) for off, v in found.items()}
+
+
+def explore(check, limit=20_000, light=False):
+    """Run ``check(path)`` on every path. Returns statistics, or raises ``Unproved``.
+
+    ``light`` tries each path with little effort first, and with full effort only if that proves nothing.
+    """
+    todo, paths, queries = [((), ())], 0, 0
     while todo:
-        path = Path(todo.pop())
-        check(path)
+        region, doubts = todo.pop()
+        path = Path(region, doubts, light)
+        try:
+            check(path)
+        except Impossible:
+            pass  # but the other answers on the way there still count
+        except Unproved:
+            if not light:
+                raise
+            queries += path.queries
+            path = Path(region, doubts)
+            try:
+                check(path)
+            except Impossible:
+                pass
         todo += path.todo
         paths, queries = paths + 1, queries + path.queries
         if paths > limit:

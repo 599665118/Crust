@@ -7,6 +7,16 @@ bonding curve, a pool it graduates into, a spending limit for AI agents, and cre
 post-quantum key can protect. Prices, fees and rounding match the curve program on Solana mainnet,
 [`Ce7VhHqg…kHvxn`](https://explorer.solana.com/address/Ce7VhHqg6URfPTLqQHafQuZ2GVjE7mbys2Tq2H8kHvxn).
 
+## Three separate things
+
+Keep these three apart:
+
+- **The live site, [launch.crust.trade](https://launch.crust.trade),** lets people launch and trade test tokens. It is devnet only.
+- **The research program in this folder** has only run on EdgeNet, a test network that gets wiped. It is prepared for devnet but not deployed there ([steps](DEVNET.md)).
+- **The earlier mainnet curve** ([`Ce7VhHqg…kHvxn`](https://explorer.solana.com/address/Ce7VhHqg6URfPTLqQHafQuZ2GVjE7mbys2Tq2H8kHvxn)) is a separate program. The research program replays its prices, fees and rounding, but its accounts, graduation and fee rules differ, so existing curves and clients do not carry over.
+
+`lock_fee_wallet` stores only the SHA-256 of an ML-DSA-44 key. That commitment limits who can move the fee wallet later. It is not post-quantum-secure custody, and trades, claims and fees still rely on Ed25519.
+
 ## Results
 
 | Check | Kind | Result |
@@ -25,13 +35,16 @@ Compute units for one instruction. Buys and sells are medians over the accepted 
 | Rust with Pinocchio, idiomatic | 527 | 696 | 263 |
 | Rust with Pinocchio, hand-written division | 404 | 497 | 264 |
 | Rust without a framework, by [@0sumTX](CHALLENGE.md) | 166 | 246 | 92 |
-| **Crust, with `--optimize`** | **142** | **156** | **88** |
+| Hand-written sBPF with a proof, by [@0sumTX](CHALLENGE.md); these three instructions only | 120 | 142 | 79 |
+| **Crust, with `--optimize`** | **117** | **138** | **78** |
 
 How to read this:
 
 - The [Rust versions](rust/src/lib.rs) use the same design, accounts and checks as the Crust one, so they show what
-  the compiler adds. @0sumTX's is an entry to our [challenge](CHALLENGE.md), where it beat an earlier Crust. We wrote the other two.
+  the compiler adds. @0sumTX's two versions are entries to our [challenge](CHALLENGE.md). Each beat the Crust of its day. We wrote the other two.
 - `buy`, `sell` and `claim_fees` are [`fast`](../../docs/write-a-program.md#fast-instructions). Without `--optimize` they take 230, 317 and 129.
+- Crust's lead over the hand-written version is small. On buys of 0.001 SOL or more, the medians are 128 and 130, and a refused trade costs
+  more in Crust ([`round-3.json`](results/round-3.json)).
 - The mainnet program does more per call: it accepts three account layouts and reads its fee rate from the
   account. Part of its gap is that design, not its language.
 - This is one program in a local VM. It does not show that Crust is faster for every program.
@@ -99,6 +112,7 @@ pip install -r requirements-pq.txt z3-solver==5.5.0 solders==0.29.0
 python3 -m native.launchpad_replay                                              # against the mainnet bytes
 python3 -m native.launchpad_walk                                                # without the PQ steps
 python3 -m native.launchpad_edgenet                                             # read-only, needs a network
+python3 -m native.launchpad_edgenet --network devnet                            # the same for devnet
 ```
 
 `examples/launchpad/check.sh` also builds the verifier and both Rust programs with pinned tools, and compares their
