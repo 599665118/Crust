@@ -928,12 +928,14 @@
       "contributor": "Arch1ve",
       "issue_url": "https://github.com/Solizardking/Crust/issues/811",
       "references": [
+        "https://github.com/Solizardking/Crust/pull/817",
+        "https://github.com/Solizardking/Crust/pull/817#issuecomment-8123064884",
         "https://github.com/Solizardking/Crust/issues/811#issuecomment-8122310790"
       ],
       "reward_sol": 0.25,
       "slot_id": "DEFAI-01",
-      "stage": "activated_pr_pending",
-      "status": "active",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
       "title": "DeFAI: Native stake lifecycle interoperability"
     },
     {
@@ -2235,5 +2237,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-27T14:13:11Z"
+  "snapshot": "2026-12-27T14:51:33Z"
 }
