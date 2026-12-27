@@ -911,6 +911,66 @@
       "title": "Crust-to-GPU research bridge"
     },
     {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/811",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "DEFAI-01",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "DeFAI: Native stake lifecycle interoperability"
+    },
+    {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/812",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "DEFAI-02",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "DeFAI: Crust stake accounting and proof receipts"
+    },
+    {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/813",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "DEFAI-03",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "DeFAI: Raydium and Orca farm discovery and provenance"
+    },
+    {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/814",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "DEFAI-04",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "DeFAI: LP accounting and reward distribution"
+    },
+    {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/815",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "DEFAI-05",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "DeFAI: Human-controlled Devnet Studio workflow"
+    },
+    {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/816",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "DEFAI-06",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "DeFAI: Read-only DeFAI MCP and independent conformance"
+    },
+    {
       "contributor": "FluxSurgeDreamer",
       "issue_url": "https://github.com/Solizardking/Crust/issues/488",
       "references": [
@@ -2101,5 +2161,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-26T22:35:00Z"
+  "snapshot": "2026-12-27T01:03:00Z"
 }
