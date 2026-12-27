@@ -1,6 +1,6 @@
 {
   "schema": "crust/contributor-directory/v1",
-  "snapshot": "2026-12-27T14:13:11Z",
+  "snapshot": "2026-12-27T14:51:33Z",
   "contributors": [
     {
       "github": "0sumTX",
@@ -190,9 +190,11 @@
           "slot_id": "DEFAI-01",
           "title": "DeFAI: Native stake lifecycle interoperability",
           "issue": "https://github.com/Solizardking/Crust/issues/811",
-          "status": "active",
+          "status": "accepted",
           "reward_sol": 0.25,
           "references": [
+            "https://github.com/Solizardking/Crust/pull/817",
+            "https://github.com/Solizardking/Crust/pull/817#issuecomment-8123064884",
             "https://github.com/Solizardking/Crust/issues/811#issuecomment-8122310790"
           ]
         }
