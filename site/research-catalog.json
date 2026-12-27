@@ -383,15 +383,13 @@
       "title": "Crust Bot: counter/vault boundary refusal suite with Z3 rule proofs"
     },
     {
-      "contributor": "webski101",
+      "contributor": null,
       "issue_url": "https://github.com/Solizardking/Crust/issues/668",
-      "references": [
-        "https://github.com/Solizardking/Crust/issues/668#issuecomment-8123509258"
-      ],
+      "references": [],
       "reward_sol": 0.25,
       "slot_id": "BOT-05",
-      "stage": "activated_pr_pending",
-      "status": "active",
+      "stage": "open_for_activation",
+      "status": "open",
       "title": "Crust Bot: multilingual onboarding and parity audit"
     },
     {
@@ -929,13 +927,15 @@
       "title": "Crust-to-GPU research bridge"
     },
     {
-      "contributor": null,
+      "contributor": "webski101",
       "issue_url": "https://github.com/Solizardking/Crust/issues/859",
-      "references": [],
+      "references": [
+        "https://github.com/Solizardking/Crust/issues/859#issuecomment-8124815440"
+      ],
       "reward_sol": 0.25,
       "slot_id": "CV-01",
-      "stage": "open_for_activation",
-      "status": "open",
+      "stage": "activated_pr_pending",
+      "status": "active",
       "title": "Crust-native state and storage research"
     },
     {
@@ -2279,5 +2279,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-27T16:00:27Z"
+  "snapshot": "2026-12-27T16:18:00Z"
 }
