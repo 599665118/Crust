@@ -11,7 +11,7 @@ everything else looks.
 
 ## Control classes
 
-Cover at least the first two classes; add the others where they apply.
+Every instantiated fictional mathematical model must include at least one substantive semantic check with its class explicitly recorded; the harness rejects configurations without one. Add an expectation check where applicable. Hash or receipt integrity checks alone are insufficient. Thanks to @GalleylaCryptoCurrancy for this review recommendation.
 
 1. **Semantic mutation** — change a load-bearing constant or condition in a
    pinned source (a threshold, a bound, a comparison). The build must fail:
