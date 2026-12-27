@@ -560,13 +560,15 @@
       "title": "Native Builder: Bounded byte-record parser"
     },
     {
-      "contributor": null,
+      "contributor": "tamagoxx",
       "issue_url": "https://github.com/Solizardking/Crust/issues/732",
-      "references": [],
+      "references": [
+        "https://github.com/Solizardking/Crust/issues/732#issuecomment-8133363923"
+      ],
       "reward_sol": 0.25,
       "slot_id": "BUILD-08",
-      "stage": "open_for_activation",
-      "status": "open",
+      "stage": "activated_pr_pending",
+      "status": "active",
       "title": "Native Builder: Two-asset pool accounting teaching model"
     },
     {
@@ -1061,13 +1063,15 @@
       "title": "DeFAI: Human-controlled Devnet Studio workflow"
     },
     {
-      "contributor": null,
+      "contributor": "iamMrbeef",
       "issue_url": "https://github.com/Solizardking/Crust/issues/816",
-      "references": [],
+      "references": [
+        "https://github.com/Solizardking/Crust/issues/816#issuecomment-8133364150"
+      ],
       "reward_sol": 0.25,
       "slot_id": "DEFAI-06",
-      "stage": "open_for_activation",
-      "status": "open",
+      "stage": "activated_pr_pending",
+      "status": "active",
       "title": "DeFAI: Read-only DeFAI MCP and independent conformance"
     },
     {
@@ -2341,5 +2345,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-27T20:27:45Z"
+  "snapshot": "2026-12-27T23:38:03Z"
 }
