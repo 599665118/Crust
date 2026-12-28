@@ -2116,6 +2116,16 @@
       "title": "Raydium: synthetic liquidity share arithmetic"
     },
     {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/1054",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "RC1-DX-01",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Local Studio/MCP onboarding reliability and focused UX fix"
+    },
+    {
       "contributor": "dmulizhihui",
       "issue_url": "https://github.com/Solizardking/Crust/issues/444",
       "references": [
@@ -2690,5 +2700,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-28T22:04:26Z"
+  "snapshot": "2026-12-28T22:08:40Z"
 }
