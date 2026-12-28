@@ -315,11 +315,18 @@ def generate_python(module: A.Module, protections: dict) -> str:
         def uses_bytes(node):
             if isinstance(node, (A.ByteArray, A.ByteIndex)):
                 return True
+            if isinstance(node, A.FnDecl):
+                if node.ret_type.startswith("[u8;") or any(t.startswith("[u8;") for _, t in node.params):
+                    return True
+            if isinstance(node, A.Let) and node.type_ann and node.type_ann.startswith("[u8;"):
+                return True
             if isinstance(node, A.Node):
+                if node.typ and node.typ.startswith("[u8;"):
+                    return True
                 return any(uses_bytes(v) for v in vars(node).values())
             if isinstance(node, (list, tuple)):
                 return any(uses_bytes(v) for v in node)
-            return isinstance(node, str) and node.startswith("[u8;")
+            return False
         if any(uses_bytes(f) for f in fns):
             out.append('''
 def __crust_bytes(items, size):
