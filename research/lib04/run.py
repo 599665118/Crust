@@ -8,7 +8,8 @@ from pathlib import Path
 
 HERE = Path(__file__).parent
 FILES = ["README.md", "quote_display.py", "quote_display.crust",
-         "fixtures.json", "test_quote_display.py", "run.py"]
+         "fixtures.json", "test_quote_display.py", "run.py",
+         "verify_native.py", "crust_receipt.json"]
 
 
 def sha256(path: Path) -> str:
@@ -33,6 +34,17 @@ def main() -> int:
         },
         "sha256": {name: sha256(HERE / name) for name in FILES},
     }
+    crust_receipt = HERE / "crust_receipt.json"
+    if crust_receipt.exists():
+        native = json.loads(crust_receipt.read_text())
+        receipt["native"] = {
+            "crust_main_sha": native["crust_main_sha"],
+            "toolchain": native["toolchain"],
+            "comparisons_per_backend": native["comparisons_per_backend"],
+            "trap_checks": native["trap_checks"],
+            "result": native["result"],
+            "receipt": "crust_receipt.json (regenerate: verify_native.py)",
+        }
     (HERE / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
     sums = "".join(f"{receipt['sha256'][n]}  {n}\n" for n in FILES)
     sums += f"{sha256(HERE / 'receipt.json')}  receipt.json\n"
