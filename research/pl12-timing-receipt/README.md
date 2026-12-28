@@ -30,7 +30,7 @@ is made or claimed** anywhere in this delivery.
 | Label | Value | Provenance |
 |---|---|---|
 | Assumed rate | 0.400 s/slot | Design assumption cited in the assurance wave-2 document (PR #930) |
-| Source-reported historical sample | 0.216 s/slot | Reported in upstream [percolator-lean issue #491](https://github.com/aeyakovenko/percolator-lean/issues/491); **not** measured by this receipt and not claimed as a current rate |
+| Source-reported historical sample (Dec 26, 2026) | 0.216 s/slot | Reported Dec 26, 2026 in upstream [percolator-lean issue #491](https://github.com/aeyakovenko/percolator-lean/issues/491); **not** measured by this receipt and not claimed as a current rate |
 
 Formula: `hours = slots × assumed seconds per slot / 3600`. The elapsed
 estimate scales linearly with the assumed rate; the two labeled rates differ
@@ -53,20 +53,21 @@ refused/detected: a wrong unit label (`blocks`), a mismatched assumption
 (claiming 8.000 h for 72,000 slots under the 0.216 label), and a rounded
 decimal presented as exact (`1111.111` vs exact `10000/9`).
 
-| Slots | Hours @ assumed 0.400 s/slot (exact) | Hours @ source-reported 0.216 s/slot (exact) |
+| Slots | Hours @ assumed 0.400 s/slot (exact) | Hours @ source-reported 0.216 s/slot, Dec 26, 2026 (exact fraction; decimal rounded) |
 |---:|---:|---:|
 | 1 | 1/9000 ≈ 0.000 | 3/50000 ≈ 0.000 |
-| 150 | 1/60 ≈ 0.017 | 9/1000 = 0.009 |
-| 9,000 | 1 = 1.000 | 27/50 = 0.540 |
-| 72,000 | 8 = 8.000 | 108/25 = 4.320 |
-| 216,000 | 24 = 24.000 | 324/25 = 12.960 |
-| 1,512,000 | 168 = 168.000 | 2268/25 = 90.720 |
-| 10,000,000 | 10000/9 ≈ 1111.111 | 600 = 600.000 |
+| 150 | 1/60 ≈ 0.017 | 9/1000 ≈ 0.009 |
+| 9,000 | 1 ≈ 1.000 | 27/50 ≈ 0.540 |
+| 72,000 | 8 ≈ 8.000 | 108/25 ≈ 4.320 |
+| 216,000 | 24 ≈ 24.000 | 324/25 ≈ 12.960 |
+| 1,512,000 | 168 ≈ 168.000 | 2268/25 ≈ 90.720 |
+| 10,000,000 | 10000/9 ≈ 1111.111 | 600 ≈ 600.000 |
 
 The four wave-2 example rows (72,000 / 216,000 / 1,512,000 / 10,000,000)
 reproduce exactly; three additional rows (1 / 150 / 9,000) cover the
 small-count and one-hour boundary cases. Display decimals are rounded
-half-even to 3 dp; the fractions are authoritative.
+half-even to 3 dp and marked ≈ (approximate) wherever shown; the exact
+fractions are authoritative.
 
 ## Reproduce
 
@@ -77,7 +78,7 @@ python3 receipt.py   # writes results.json, prints PASS line
 
 Two consecutive runs are byte-identical (`logs/run1.log`, `logs/run2.log`;
 `results.json` unchanged across runs). SHA-256 at submission:
-`receipt.py 544bdca88ade8341e3bbb7e721f9f70aa8b399b217a3e637658ea8d9ff2c810e`,
+`receipt.py 9cb50a9b0ba025bf8accc809aed6e9d107d7344eefac22e27cf41bfc1ab0f9ff`,
 `results.json d055ab96290bd79429fddaa51d918ce115efa614c3e49b1b934152330c8b23e6`.
 
 ## Pins and provenance
@@ -100,7 +101,7 @@ Two consecutive runs are byte-identical (`logs/run1.log`, `logs/run2.log`;
   on the commit.
 - **Limitations:** arithmetic only. This receipt says nothing about actual
   slot duration on any network, past or present; the 0.216 s/slot figure is
-  a source-reported historical sample and the 0.400 s/slot figure is an
+  a source-reported historical sample dated Dec 26, 2026 and the 0.400 s/slot figure is an
   assumption. No live target testing, accounts, keys, transactions, signing,
   broadcasting, or deployments were involved. Independent review required
   before merge, per the slot terms.

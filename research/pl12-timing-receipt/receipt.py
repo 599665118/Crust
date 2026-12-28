@@ -14,7 +14,7 @@ import json, sys
 # Labeled assumptions (NOT measurements by this receipt):
 ASSUMPTIONS = {
     "assumed_0.400_s_per_slot": Fraction(400, 1000),   # design assumption cited in wave-2 doc
-    "source_reported_0.216_s_per_slot": Fraction(216, 1000),  # historical sample, upstream issue #491
+    "source_reported_0.216_s_per_slot": Fraction(216, 1000),  # historical sample dated Dec 26, 2026, upstream issue #491
 }
 SLOT_COUNTS = [1, 150, 9_000, 72_000, 216_000, 1_512_000, 10_000_000]
 
@@ -53,7 +53,7 @@ def main() -> int:
                          "seconds_exact": str(Fraction(slots) * sps)}
         rows.append(row)
         print(f"{slots:>10,} slots | " + " | ".join(
-            f"{n}: {row[n]['hours_exact_fraction']} h = {row[n]['hours_display_3dp']} h"
+            f"{n}: {row[n]['hours_exact_fraction']} h ≈ {row[n]['hours_display_3dp']} h (rounded display)"
             for n in ASSUMPTIONS))
 
     # Inverse check: hours -> slots must round-trip exactly under same assumption
