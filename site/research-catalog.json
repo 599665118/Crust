@@ -1380,23 +1380,27 @@
       "title": "Imperial × Crust: static paper-only evidence view"
     },
     {
-      "contributor": null,
+      "contributor": "Yulius03",
       "issue_url": "https://github.com/Solizardking/Crust/issues/1016",
-      "references": [],
+      "references": [
+        "https://github.com/Solizardking/Crust/issues/1016#issuecomment-8162380030"
+      ],
       "reward_sol": 0.25,
       "slot_id": "IMP-06",
-      "stage": "open_for_activation",
-      "status": "open",
+      "stage": "activated_pr_pending",
+      "status": "active",
       "title": "Public pairs-market metadata catalog"
     },
     {
-      "contributor": null,
+      "contributor": "Jarvis-184",
       "issue_url": "https://github.com/Solizardking/Crust/issues/1017",
-      "references": [],
+      "references": [
+        "https://github.com/Solizardking/Crust/issues/1017#issuecomment-8162380325"
+      ],
       "reward_sol": 0.25,
       "slot_id": "IMP-07",
-      "stage": "open_for_activation",
-      "status": "open",
+      "stage": "activated_pr_pending",
+      "status": "active",
       "title": "Native Crust fictional pairs-market model"
     },
     {
@@ -2652,5 +2656,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-28T19:48:08Z"
+  "snapshot": "2026-12-28T19:51:45Z"
 }

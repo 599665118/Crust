@@ -18,8 +18,8 @@ Last GitHub sync: 2026-12-26T04:45:27Z
 | Metric | Slots | Amount |
 | --- | ---: | ---: |
 | **Total pool** | 178 | **44.50 SOL** |
-| Available to earn (open, unclaimed) | 5 | 1.25 SOL |
-| Claimed / active (in progress or awaiting review) | 57 | 14.25 SOL |
+| Available to earn (open, unclaimed) | 3 | 0.75 SOL |
+| Claimed / active (in progress or awaiting review) | 59 | 14.75 SOL |
 | Accepted, awaiting payout | 116 | 29.00 SOL |
 | Paid out | 0 | 0.00 SOL |
 
@@ -202,9 +202,9 @@ Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 44.5
 | `LIB-03` | [#1006](https://github.com/Solizardking/Crust/issues/1006) | DEX and AMM metadata adapters | [@tabitha45567-lgtm](https://github.com/tabitha45567-lgtm) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activated · PR pending</sub> | — |
 | `LIB-04` | [#1007](https://github.com/Solizardking/Crust/issues/1007) | Routing and quote metadata library | [@creasylol](https://github.com/creasylol) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activated · PR pending</sub> | — |
 | `LIB-05` | [#1008](https://github.com/Solizardking/Crust/issues/1008) | Token and launchpad metadata library | [@599665118](https://github.com/599665118) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activated · PR pending</sub> | — |
+| `IMP-06` | [#1016](https://github.com/Solizardking/Crust/issues/1016) | Public pairs-market metadata catalog | [@Yulius03](https://github.com/Yulius03) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activated · PR pending</sub> | — |
+| `IMP-07` | [#1017](https://github.com/Solizardking/Crust/issues/1017) | Native Crust fictional pairs-market model | [@Jarvis-184](https://github.com/Jarvis-184) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activated · PR pending</sub> | — |
 | `LIB-06` | [#1009](https://github.com/Solizardking/Crust/issues/1009) | Independent library compatibility and provenance replay | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
-| `IMP-06` | [#1016](https://github.com/Solizardking/Crust/issues/1016) | Public pairs-market metadata catalog | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
-| `IMP-07` | [#1017](https://github.com/Solizardking/Crust/issues/1017) | Native Crust fictional pairs-market model | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
 | `IMP-08` | [#1018](https://github.com/Solizardking/Crust/issues/1018) | Crust Pairs Bot read-only prototype | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
 | `IMP-09` | [#1019](https://github.com/Solizardking/Crust/issues/1019) | Independent pairs model and bot evidence review | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
 
@@ -518,8 +518,8 @@ Linked PRs are pull requests that GitHub shows as cross-referenced from the issu
 - `LIB-04` (#1007): Owner-approved 0.25 SOL equivalent; public fork confirmed, star self-attested, sole active assignment. Wait for ledger merge before work. Original offline scope, DCO and AI disclosure; unpaid, no signing or deployment.
 - `LIB-05` (#1008): Owner-approved 0.25 SOL equivalent; public fork confirmed, star self-attested, sole active assignment. Wait for ledger merge before work. Original offline scope, DCO and AI disclosure; unpaid, no signing or deployment.
 - `LIB-06` (#1009): Owner-approved 0.25 SOL equivalent; no payment or activation. One active slot per contributor; published terms, DCO, AI disclosure, independent review; no real funds, signing or deployment. Preferred independent reviewer reserved: @TANGJIE-0212; not yet activated; wait until adapter inputs pinned. See https://github.com/Solizardking/Crust/issues/1009#issuecomment-8161508450.
-- `IMP-06` (#1016): Owner-approved 0.25 SOL equivalent, unpaid and not escrowed; one active slot per contributor, prior activation, exact source pins, DCO and AI disclosure. Offline independent research only; no market execution, signing or deployment.
-- `IMP-07` (#1017): Owner-approved 0.25 SOL equivalent, unpaid and not escrowed; one active slot per contributor, prior activation, exact source pins, DCO and AI disclosure. Offline independent research only; no market execution, signing or deployment.
+- `IMP-06` (#1016): Owner-approved 0.25 SOL equivalent, unpaid and not escrowed; one active slot per contributor, prior activation, exact source pins, DCO and AI disclosure. Offline independent research only; no market execution, signing or deployment. Owner-approved activation after zero-active eligibility check and public fork confirmation; star self-attested. Await ledger merge; existing reward/deadline unchanged.
+- `IMP-07` (#1017): Owner-approved 0.25 SOL equivalent, unpaid and not escrowed; one active slot per contributor, prior activation, exact source pins, DCO and AI disclosure. Offline independent research only; no market execution, signing or deployment. Owner-approved activation after zero-active eligibility check and public fork confirmation; star self-attested. Await ledger merge; existing reward/deadline unchanged.
 - `IMP-08` (#1018): Owner-approved 0.25 SOL equivalent, unpaid and not escrowed; one active slot per contributor, prior activation, exact source pins, DCO and AI disclosure. Offline independent research only; no market execution, signing or deployment.
 - `IMP-09` (#1019): Owner-approved 0.25 SOL equivalent, unpaid and not escrowed; one active slot per contributor, prior activation, exact source pins, DCO and AI disclosure. Offline independent research only; no market execution, signing or deployment.
 - `crust-svm-1` (crust-svm#3): Round 2 (crust-svm) slot based on crust-svm PR #2 (merged at 227bdf9); activated for 1032311094 9:57 AM ET Dec 24. PR pending. Deadline 2027-01-06.
