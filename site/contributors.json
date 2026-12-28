@@ -1,6 +1,6 @@
 {
   "schema": "crust/contributor-directory/v1",
-  "snapshot": "2026-12-28T15:27:22Z",
+  "snapshot": "2026-12-28T15:31:50Z",
   "contributors": [
     {
       "github": "0sumTX",
@@ -128,6 +128,16 @@
             "https://github.com/Solizardking/Crust/pull/532",
             "https://github.com/Solizardking/Crust/pull/532#issuecomment-8074613474",
             "https://github.com/Solizardking/Crust/issues/513#issuecomment-8071796985"
+          ]
+        },
+        {
+          "slot_id": "PL-13",
+          "title": "Percolator reproducible evidence manifest",
+          "issue": "https://github.com/Solizardking/Crust/issues/932",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/932#issuecomment-8155260585"
           ]
         }
       ],
@@ -959,6 +969,16 @@
             "https://github.com/Solizardking/Crust/pull/852#issuecomment-8123982554",
             "https://github.com/Solizardking/Crust/issues/822#issuecomment-8122311283"
           ]
+        },
+        {
+          "slot_id": "PL-12",
+          "title": "Percolator timing documentation and arithmetic receipt",
+          "issue": "https://github.com/Solizardking/Crust/issues/931",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/931#issuecomment-8155260168"
+          ]
         }
       ],
       "community_entries": []
@@ -1043,6 +1063,22 @@
           "references": [
             "https://github.com/Solizardking/Crust/pull/890",
             "https://github.com/Solizardking/Crust/issues/730#issuecomment-8122310619"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "jefrinmsa",
+      "bounties": [
+        {
+          "slot_id": "BS-01",
+          "title": "Crust × Blueshift research: Read-only epoch snapshot compatibility",
+          "issue": "https://github.com/Solizardking/Crust/issues/949",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/949#issuecomment-8155261325"
           ]
         }
       ],
@@ -1134,6 +1170,22 @@
             "https://github.com/Solizardking/Crust/pull/620",
             "https://github.com/Solizardking/Crust/pull/620#issuecomment-8078798749",
             "https://github.com/Solizardking/Crust/issues/516#issuecomment-8071798106"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "lendernode",
+      "bounties": [
+        {
+          "slot_id": "BS-02",
+          "title": "Crust × Blueshift research: Independent fictional weight-model proof evidence",
+          "issue": "https://github.com/Solizardking/Crust/issues/950",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/950#issuecomment-8155260933"
           ]
         }
       ],
@@ -1939,6 +1991,16 @@
             "https://github.com/Solizardking/Crust/pull/618#issuecomment-8095925311",
             "https://github.com/Solizardking/Crust/issues/588#issuecomment-8075995944"
           ]
+        },
+        {
+          "slot_id": "CPP-METAL-01",
+          "title": "Crust.cpp Metal: tiled shared-prefix attention experiment",
+          "issue": "https://github.com/Solizardking/Crust/issues/942",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/942#issuecomment-8155259840"
+          ]
         }
       ],
       "community_entries": []
@@ -2123,6 +2185,22 @@
           "reward_sol": 0.25,
           "references": [
             "https://github.com/Solizardking/Crust/issues/955#issuecomment-8155131176"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "wondxpt",
+      "bounties": [
+        {
+          "slot_id": "DEFAI-05",
+          "title": "DeFAI: Human-controlled Devnet Studio workflow",
+          "issue": "https://github.com/Solizardking/Crust/issues/815",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/815#issuecomment-8155261691"
           ]
         }
       ],
