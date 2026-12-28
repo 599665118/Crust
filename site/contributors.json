@@ -1,6 +1,6 @@
 {
   "schema": "crust/contributor-directory/v1",
-  "snapshot": "2026-12-27T23:44:40Z",
+  "snapshot": "2026-12-28T13:44:43Z",
   "contributors": [
     {
       "github": "0sumTX",
@@ -1340,6 +1340,22 @@
       "community_entries": []
     },
     {
+      "github": "NextBai",
+      "bounties": [
+        {
+          "slot_id": "DOCS-ZH-TW-01",
+          "title": "Traditional Chinese (Taiwan) README and getting started translation",
+          "issue": "https://github.com/Solizardking/Crust/issues/924",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/924#issuecomment-8136829154"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
       "github": "oppo2357",
       "bounties": [
         {
@@ -2184,9 +2200,11 @@
           "slot_id": "PERPS-04",
           "title": "Crust Perps: host performance",
           "issue": "https://github.com/Solizardking/Crust/issues/762",
-          "status": "active",
+          "status": "accepted",
           "reward_sol": 0.25,
           "references": [
+            "https://github.com/Solizardking/Crust/pull/927",
+            "https://github.com/Solizardking/Crust/pull/927#issuecomment-8137704744",
             "https://github.com/Solizardking/Crust/issues/762#issuecomment-8129723331"
           ]
         }
