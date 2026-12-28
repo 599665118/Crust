@@ -655,13 +655,15 @@
       "title": "Native Builder: Reusable stdlib contribution or builder template"
     },
     {
-      "contributor": null,
+      "contributor": "Jarvis-184",
       "issue_url": "https://github.com/Solizardking/Crust/issues/1037",
-      "references": [],
+      "references": [
+        "https://github.com/Solizardking/Crust/issues/1037#issuecomment-8165735990"
+      ],
       "reward_sol": 0.25,
       "slot_id": "BUILD-11",
-      "stage": "open_for_activation",
-      "status": "open",
+      "stage": "activated_pr_pending",
+      "status": "active",
       "title": "Native fictional reservation lifecycle and typed data"
     },
     {
@@ -2688,5 +2690,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-28T21:24:10Z"
+  "snapshot": "2026-12-28T22:04:26Z"
 }
