@@ -1,0 +1,25 @@
+{
+  "slot": "LIB-04",
+  "issue": "https://github.com/Solizardking/Crust/issues/1007",
+  "offline": true,
+  "network_calls": 0,
+  "python": "3.12.3",
+  "tests": {
+    "command": "python3 -m unittest test_quote_display -v",
+    "exit_code": 0,
+    "result": "pass",
+    "tail": [
+      "Ran 13 tests in 0.003s",
+      "",
+      "OK"
+    ]
+  },
+  "sha256": {
+    "README.md": "4e42eccf5a8ca0360f78e6264a9bf6c730cc62732b40ec2a9501ae3bfa427923",
+    "quote_display.py": "43486917dd2085bb348cfc9daedc5fa9ddef296faf2dc2b2c731f8ddf07e1cf1",
+    "quote_display.crust": "c0e2893b6670577ae75d3447be455bbc095f1f8987e1af78e46db27d89b70790",
+    "fixtures.json": "7b4ee37b972a9c3363ac148ba832c7ee9f745e8d16464e15043b71239583f3d4",
+    "test_quote_display.py": "f3c882f1dc0202c2b2858a22eb32989859b4eb380d94d0bcd565962e07c736e9",
+    "run.py": "12ba6ca615b7b014326aea76c9d779ba981a92fb88bc7d3dabc1106180a4489e"
+  }
+}
