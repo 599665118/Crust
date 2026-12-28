@@ -1944,6 +1944,16 @@
       "title": "Comparable local compute measurement methodology"
     },
     {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/crust-svm/issues/25",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "SVM-EVIDENCE-01",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Crust-SVM: independent receipt identity and proof evidence review"
+    },
+    {
       "contributor": "zhang228837505-dev",
       "issue_url": "https://github.com/Solizardking/Crust/issues/332",
       "references": [
@@ -2400,5 +2410,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-28T14:11:42Z"
+  "snapshot": "2026-12-28T14:46:27Z"
 }

@@ -17,13 +17,13 @@ Last GitHub sync: 2026-12-26T04:45:27Z
 
 | Metric | Slots | Amount |
 | --- | ---: | ---: |
-| **Total pool** | 160 | **40.00 SOL** |
-| Available to earn (open, unclaimed) | 8 | 2.00 SOL |
+| **Total pool** | 161 | **40.25 SOL** |
+| Available to earn (open, unclaimed) | 9 | 2.25 SOL |
 | Claimed / active (in progress or awaiting review) | 51 | 12.75 SOL |
 | Accepted, awaiting payout | 101 | 25.25 SOL |
 | Paid out | 0 | 0.00 SOL |
 
-Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 40.00 SOL is still committed and unpaid.
+Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 40.25 SOL is still committed and unpaid.
 
 ## Slots
 
@@ -181,6 +181,7 @@ Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 40.0
 | `CQ-03` | [#883](https://github.com/Solizardking/Crust/issues/883) | CQ race: kjq 0.2.0 / Kova 0.3.0 matched comparison | [@daud9](https://github.com/daud9) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activated · PR pending</sub> | — |
 | `CQ-04` | [#884](https://github.com/Solizardking/Crust/issues/884) | CQ race: native query pipeline optimization | [@deliremzi80](https://github.com/deliremzi80) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activated · PR pending</sub> | — |
 | `DOCS-ZH-TW-01` | [#924](https://github.com/Solizardking/Crust/issues/924) | Traditional Chinese (Taiwan) README and getting started translation | [@NextBai](https://github.com/NextBai) | 0.25 SOL | 🟡 Active<br><sub>activated · PR pending</sub> | — |
+| `SVM-EVIDENCE-01` | [#25](https://github.com/Solizardking/crust-svm/issues/25) | Crust-SVM: independent receipt identity and proof evidence review | — (unclaimed) | 0.25 SOL | 🟢 Open<br><sub>open for activation</sub> | — |
 | `BOT-05` | [#668](https://github.com/Solizardking/Crust/issues/668) | Crust Bot: multilingual onboarding and parity audit | — (unclaimed) | 0.25 SOL | 🟢 Open<br><sub>open for activation</sub> | — |
 | `DEFAI-04` | [#814](https://github.com/Solizardking/Crust/issues/814) | DeFAI: LP accounting and reward distribution | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
 | `DEFAI-05` | [#815](https://github.com/Solizardking/Crust/issues/815) | DeFAI: Human-controlled Devnet Studio workflow | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
@@ -314,6 +315,7 @@ Linked PRs are pull requests that GitHub shows as cross-referenced from the issu
 
 ## Slot notes
 
+- `SVM-EVIDENCE-01` (#25): Owner-approved new 0.25 SOL commitment, not escrowed or paid. Explicit activation required; star/fork both repos, one active slot, no duplicate award, DCO and AI disclosure, independent review. Official claims portal only; offline benign research, no live targets, deployment or signing.
 - `crust-108-t1` (#108): Accepted: PR #279 merged into clawd/private-perps-dark-proof-pilot (merge commit bea6307759f89814364505fdd364a5df3afe28b4). Verified locally with Lean 4.36.0 (leanchecker, leanchecker --fresh and leanchecker-paranoid passed; 18 theorems, standard axioms only), replay.py (768 matched), admission_replay.py (8,345 steps, 6/6 negative controls rejected), and a 319,600-case differential check against compiler/interp.py (100% match). Submit address at bounty.crust.trade/claim.
 - `crust-108-t3` (#108): Accepted: PR #289 merged into clawd/private-perps-dark-proof-pilot (merge commit 138635aa165c6e350269c092db3ea09df0f65067). Verified locally with Lean 4.36.0 (leanchecker passed; 5 theorems, standard axioms only), and adapter_check.py (107,520/107,520 checks passed, 4/4 negative controls rejected). Submit address at bounty.crust.trade/claim.
 - `crust-235-1` (#235): Raydium replay (PR #239); also landed PRs #246-#249. Awaiting payout address via the automated claim form at https://crust.trade/claim (no DMs).
