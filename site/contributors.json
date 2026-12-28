@@ -1,6 +1,6 @@
 {
   "schema": "crust/contributor-directory/v1",
-  "snapshot": "2026-12-28T17:28:58Z",
+  "snapshot": "2026-12-28T20:52:03Z",
   "contributors": [
     {
       "github": "0sumTX",
@@ -140,6 +140,18 @@
             "https://github.com/Solizardking/Crust/pull/960",
             "https://github.com/Solizardking/Crust/issues/932#issuecomment-8157232436",
             "https://github.com/Solizardking/Crust/issues/932#issuecomment-8155260585"
+          ]
+        },
+        {
+          "slot_id": "LIB-05",
+          "title": "Token and launchpad metadata library",
+          "issue": "https://github.com/Solizardking/Crust/issues/1008",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/1014",
+            "https://github.com/Solizardking/Crust/issues/1008#issuecomment-8162670393",
+            "https://github.com/Solizardking/Crust/issues/1008#issuecomment-8161508052"
           ]
         }
       ],
@@ -623,6 +635,18 @@
             "https://github.com/Solizardking/Crust/issues/668#issuecomment-8158407246",
             "https://github.com/Solizardking/Crust/issues/668#issuecomment-8154604510"
           ]
+        },
+        {
+          "slot_id": "LIB-04",
+          "title": "Routing and quote metadata library",
+          "issue": "https://github.com/Solizardking/Crust/issues/1007",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/1022",
+            "https://github.com/Solizardking/Crust/issues/1007#issuecomment-8163152065",
+            "https://github.com/Solizardking/Crust/issues/1007#issuecomment-8161507719"
+          ]
         }
       ],
       "community_entries": []
@@ -937,6 +961,18 @@
             "https://github.com/Solizardking/Crust/pull/796#issuecomment-8120289427",
             "https://github.com/Solizardking/Crust/issues/768#issuecomment-8099864504"
           ]
+        },
+        {
+          "slot_id": "LIB-02",
+          "title": "Solana core and SPL types library",
+          "issue": "https://github.com/Solizardking/Crust/issues/1005",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/1021",
+            "https://github.com/Solizardking/Crust/issues/1005#issuecomment-8162669876",
+            "https://github.com/Solizardking/Crust/issues/1005#issuecomment-8161507374"
+          ]
         }
       ],
       "community_entries": []
@@ -1034,9 +1070,11 @@
           "slot_id": "PERPS-02",
           "title": "Crust Perps: fictional accounting parity",
           "issue": "https://github.com/Solizardking/Crust/issues/760",
-          "status": "active",
+          "status": "accepted",
           "reward_sol": 0.25,
           "references": [
+            "https://github.com/Solizardking/Crust/pull/934",
+            "https://github.com/Solizardking/Crust/issues/760#issuecomment-8162282502",
             "https://github.com/Solizardking/Crust/issues/760#issuecomment-8103312396"
           ]
         }
@@ -1107,6 +1145,18 @@
           "references": [
             "https://github.com/Solizardking/Crust/pull/890",
             "https://github.com/Solizardking/Crust/issues/730#issuecomment-8122310619"
+          ]
+        },
+        {
+          "slot_id": "IMP-07",
+          "title": "Native Crust fictional pairs-market model",
+          "issue": "https://github.com/Solizardking/Crust/issues/1017",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/1025",
+            "https://github.com/Solizardking/Crust/issues/1017#issuecomment-8162670732",
+            "https://github.com/Solizardking/Crust/issues/1017#issuecomment-8162380325"
           ]
         }
       ],
@@ -1958,10 +2008,22 @@
           "slot_id": "BS-03",
           "title": "Crust × Blueshift research: Matched local weight-summary benchmark methodology",
           "issue": "https://github.com/Solizardking/Crust/issues/951",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/977",
+            "https://github.com/Solizardking/Crust/issues/951#issuecomment-8162282947",
+            "https://github.com/Solizardking/Crust/issues/951#issuecomment-8156052063"
+          ]
+        },
+        {
+          "slot_id": "LIB-03",
+          "title": "DEX and AMM metadata adapters",
+          "issue": "https://github.com/Solizardking/Crust/issues/1006",
           "status": "active",
           "reward_sol": 0.25,
           "references": [
-            "https://github.com/Solizardking/Crust/issues/951#issuecomment-8156052063"
+            "https://github.com/Solizardking/Crust/issues/1006#issuecomment-8162286756"
           ]
         }
       ],
@@ -2281,10 +2343,24 @@
           "slot_id": "CV-05",
           "title": "Crust client research: deterministic offline journal runner and restart receipts",
           "issue": "https://github.com/Solizardking/Crust/issues/979",
-          "status": "active",
+          "status": "accepted",
           "reward_sol": 0.25,
           "references": [
+            "https://github.com/Solizardking/Crust/pull/984",
+            "https://github.com/Solizardking/Crust/issues/979#issuecomment-8161327218",
             "https://github.com/Solizardking/Crust/issues/979#issuecomment-8157763772"
+          ]
+        },
+        {
+          "slot_id": "LIB-01",
+          "title": "Reproducible top-50 Solana usage inventory",
+          "issue": "https://github.com/Solizardking/Crust/issues/1004",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/1028",
+            "https://github.com/Solizardking/Crust/issues/1004#issuecomment-8163151723",
+            "https://github.com/Solizardking/Crust/issues/1004#issuecomment-8161329814"
           ]
         }
       ],
@@ -2297,9 +2373,11 @@
           "slot_id": "DEFAI-05",
           "title": "DeFAI: Human-controlled Devnet Studio workflow",
           "issue": "https://github.com/Solizardking/Crust/issues/815",
-          "status": "active",
+          "status": "accepted",
           "reward_sol": 0.25,
           "references": [
+            "https://github.com/Solizardking/Crust/pull/1000",
+            "https://github.com/Solizardking/Crust/issues/815#issuecomment-8160841488",
             "https://github.com/Solizardking/Crust/issues/815#issuecomment-8155261691"
           ]
         }
@@ -2383,6 +2461,16 @@
             "https://github.com/Solizardking/Crust/pull/737",
             "https://github.com/Solizardking/Crust/pull/737#issuecomment-8098230548",
             "https://github.com/Solizardking/Crust/issues/712#issuecomment-8097514484"
+          ]
+        },
+        {
+          "slot_id": "IMP-06",
+          "title": "Public pairs-market metadata catalog",
+          "issue": "https://github.com/Solizardking/Crust/issues/1016",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/1016#issuecomment-8162380030"
           ]
         }
       ],
