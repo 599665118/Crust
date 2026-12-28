@@ -7,7 +7,7 @@ Live board: **[https://bounty.crust.trade](https://bounty.crust.trade)** · Payo
 **Payout schedule**
 
 - **Original Dec 30 / Dec 31 commitments preserved:** the **23 accepted slots with a `2026-12-30` payout date (5.75 SOL equivalent)** and the **2 accepted slots with a `2026-12-31` payout date (0.50 SOL equivalent)** keep their original payout commitments and are settled on their original schedule. A slot's payout date is its `payout_due` when recorded, otherwise its deadline; each slot keeps its own deadline.
-- **Universal claim portal ([https://crust.trade/claim](https://crust.trade/claim)):** opens for all remaining accepted bounties (`2027-01-06` cohort and newer; currently 87 accepted) only when explicitly opened by the owner. Progress toward the milestone of **100 accepted slots** (currently **112 / 100**). Accepted work remains accepted until claimed. No payout addresses are collected in public GitHub comments or DMs.
+- **Universal claim portal ([https://crust.trade/claim](https://crust.trade/claim)):** opens for all remaining accepted bounties (`2027-01-06` cohort and newer; currently 88 accepted) only when explicitly opened by the owner. Progress toward the milestone of **100 accepted slots** (currently **113 / 100**). Accepted work remains accepted until claimed. No payout addresses are collected in public GitHub comments or DMs.
 
 ⭐ **Star and fork [Solizardking/Crust](https://github.com/Solizardking/Crust) to support Crust.** The [claim page](https://bounty.crust.trade/claim) enforces the original eligibility terms of each slot. New bounties must disclose any requirements before activation.
 
@@ -19,8 +19,8 @@ Last GitHub sync: 2026-12-26T04:45:27Z
 | --- | ---: | ---: |
 | **Total pool** | 168 | **42.00 SOL** |
 | Available to earn (open, unclaimed) | 0 | 0.00 SOL |
-| Claimed / active (in progress or awaiting review) | 56 | 14.00 SOL |
-| Accepted, awaiting payout | 112 | 28.00 SOL |
+| Claimed / active (in progress or awaiting review) | 55 | 13.75 SOL |
+| Accepted, awaiting payout | 113 | 28.25 SOL |
 | Paid out | 0 | 0.00 SOL |
 
 Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 42.00 SOL is still committed and unpaid.
@@ -131,6 +131,7 @@ Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 42.0
 | `IMP-05` | [#768](https://github.com/Solizardking/Crust/issues/768) | Imperial × Crust: static paper-only evidence view | [@franklin52448-max](https://github.com/franklin52448-max) | 0.25 SOL | 🔵 Accepted · payout pending<br><sub>accepted · awaiting payout address</sub> | — |
 | `DEFAI-01` | [#811](https://github.com/Solizardking/Crust/issues/811) | DeFAI: Native stake lifecycle interoperability | [@Arch1ve](https://github.com/Arch1ve) | 0.25 SOL (or USDC equivalent) | 🔵 Accepted · payout pending<br><sub>accepted · awaiting payout address</sub> | — |
 | `DEFAI-04` | [#814](https://github.com/Solizardking/Crust/issues/814) | DeFAI: LP accounting and reward distribution | [@dogsme](https://github.com/dogsme) | 0.25 SOL (or USDC equivalent) | 🔵 Accepted · payout pending<br><sub>accepted · awaiting payout address</sub> | — |
+| `DEFAI-05` | [#815](https://github.com/Solizardking/Crust/issues/815) | DeFAI: Human-controlled Devnet Studio workflow | [@wondxpt](https://github.com/wondxpt) | 0.25 SOL (or USDC equivalent) | 🔵 Accepted · payout pending<br><sub>accepted · awaiting payout address</sub> | — |
 | `GOV-01` | [#822](https://github.com/Solizardking/Crust/issues/822) | Percolator Governance: independent Lean advisory model replay | [@GalleylaCryptoCurrancy](https://github.com/GalleylaCryptoCurrancy) | 0.25 SOL (or USDC equivalent) | 🔵 Accepted · payout pending<br><sub>accepted · awaiting payout address</sub> | — |
 | `CV-01` | [#859](https://github.com/Solizardking/Crust/issues/859) | Crust-native state and storage research | [@webski101](https://github.com/webski101) | 0.25 SOL (or USDC equivalent) | 🔵 Accepted · payout pending<br><sub>accepted · awaiting payout address</sub> | — |
 | `CV-02` | [#860](https://github.com/Solizardking/Crust/issues/860) | Crust-native portable host interface and reproducibility | [@webski101](https://github.com/webski101) | 0.25 SOL (or USDC equivalent) | 🔵 Accepted · payout pending<br><sub>accepted · awaiting payout address</sub> | — |
@@ -181,7 +182,6 @@ Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 42.0
 | `SB-TRACK-C-01` | [#793](https://github.com/Solizardking/Crust/issues/793) | SolanaBench Track C: independent 48-workload replay | [@0sumTX](https://github.com/0sumTX) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activated · PR pending</sub> | — |
 | `DEFAI-02` | [#812](https://github.com/Solizardking/Crust/issues/812) | DeFAI: Crust stake accounting and proof receipts | [@saripanter1](https://github.com/saripanter1) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activated · PR pending</sub> | — |
 | `DEFAI-03` | [#813](https://github.com/Solizardking/Crust/issues/813) | DeFAI: Raydium and Orca farm discovery and provenance | [@bay37-ai](https://github.com/bay37-ai) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activated · PR pending</sub> | — |
-| `DEFAI-05` | [#815](https://github.com/Solizardking/Crust/issues/815) | DeFAI: Human-controlled Devnet Studio workflow | [@wondxpt](https://github.com/wondxpt) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activated · PR pending</sub> | — |
 | `DEFAI-06` | [#816](https://github.com/Solizardking/Crust/issues/816) | DeFAI: Read-only DeFAI MCP and independent conformance | [@iamMrbeef](https://github.com/iamMrbeef) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activated · PR pending</sub> | — |
 | `DEFAI-07` | [#820](https://github.com/Solizardking/Crust/issues/820) | DeFAI: reBase public evidence and exit assurance | [@eliviafiaa-ai](https://github.com/eliviafiaa-ai) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activated · PR pending</sub> | — |
 | `GOV-02` | [#824](https://github.com/Solizardking/Crust/issues/824) | Governance evidence and multisig documentation | [@Rahulboss7788](https://github.com/Rahulboss7788) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activated · PR pending</sub> | — |

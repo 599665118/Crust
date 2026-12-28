@@ -1175,12 +1175,14 @@
       "contributor": "wondxpt",
       "issue_url": "https://github.com/Solizardking/Crust/issues/815",
       "references": [
+        "https://github.com/Solizardking/Crust/pull/1000",
+        "https://github.com/Solizardking/Crust/issues/815#issuecomment-8160841488",
         "https://github.com/Solizardking/Crust/issues/815#issuecomment-8155261691"
       ],
       "reward_sol": 0.25,
       "slot_id": "DEFAI-05",
-      "stage": "activated_pr_pending",
-      "status": "active",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
       "title": "DeFAI: Human-controlled Devnet Studio workflow"
     },
     {
@@ -2534,5 +2536,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-28T17:28:58Z"
+  "snapshot": "2026-12-28T18:53:13Z"
 }
