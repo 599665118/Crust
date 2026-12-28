@@ -1,6 +1,6 @@
 {
   "schema": "crust/contributor-directory/v1",
-  "snapshot": "2026-12-28T20:52:03Z",
+  "snapshot": "2026-12-28T21:24:10Z",
   "contributors": [
     {
       "github": "0sumTX",
@@ -646,6 +646,16 @@
             "https://github.com/Solizardking/Crust/pull/1022",
             "https://github.com/Solizardking/Crust/issues/1007#issuecomment-8163152065",
             "https://github.com/Solizardking/Crust/issues/1007#issuecomment-8161507719"
+          ]
+        },
+        {
+          "slot_id": "BOT-06",
+          "title": "Crust Bot typed-data learning guide and offline examples",
+          "issue": "https://github.com/Solizardking/Crust/issues/1038",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/1038#issuecomment-8164752360"
           ]
         }
       ],
