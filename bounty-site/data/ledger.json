@@ -5,7 +5,7 @@
   "payout_deadline": "2026-12-30",
   "payout_channel": "https://crust.trade/claim (automated claim form; no DMs)",
   "reward_note": "Each slot pays 0.25 SOL or the USDC equivalent on Solana mainnet-beta. Payout addresses are shared privately and never posted publicly.",
-  "updated_at": "2026-12-28T16:00:16Z",
+  "updated_at": "2026-12-28T16:19:53Z",
   "synced_at": "2026-12-26T04:45:27Z",
   "issues": {
     "108": {
@@ -3350,6 +3350,20 @@
       "comments": 1,
       "updated_at": "2026-12-28T16:00:16Z",
       "last_comment": null,
+      "linked_prs": []
+    },
+    "973": {
+      "title": "[Crust.cpp bounty] CPP-METAL-03: Multi-head isolation and tail-latency repeatability (0.25 SOL)",
+      "url": "https://github.com/Solizardking/Crust/issues/973",
+      "state": "open",
+      "labels": [],
+      "comments": 1,
+      "updated_at": "2026-12-28T16:19:18Z",
+      "last_comment": {
+        "url": "https://github.com/Solizardking/Crust/issues/973#issuecomment-8156626807",
+        "created_at": "2026-12-28T16:19:18Z",
+        "author": "Solizardking"
+      },
       "linked_prs": []
     }
   },
@@ -7793,21 +7807,49 @@
       "contributor": "TANGJIE-0212",
       "contributor_id": 199713513,
       "contributor_x": null,
-      "status": "active",
-      "stage": "activated_pr_pending",
+      "status": "accepted",
+      "stage": "accepted_awaiting_address",
       "reward_sol": 0.25,
       "reward_usdc_equivalent": false,
       "reward_label": "0.25 SOL",
       "deadline": "2027-01-06",
       "activated_at": "2026-12-28T15:56:45Z",
-      "accepted_at": null,
+      "accepted_at": "2026-12-28T16:19:05Z",
       "tx_signature": null,
       "paid_at": null,
       "paid_asset": null,
       "paid_amount": null,
       "note": "Owner-approved separate 0.25 SOL commitment, not escrowed or paid; following CPP-METAL-01 acceptance. One active slot; DCO, AI disclosure and independent review. No deployment or signing.",
       "claim_require_star_and_fork": true,
-      "activation_comment_url": "https://github.com/Solizardking/Crust/issues/966#issuecomment-8155977933"
+      "activation_comment_url": "https://github.com/Solizardking/Crust/issues/966#issuecomment-8155977933",
+      "acceptance_comment_url": "https://github.com/Solizardking/Crust/issues/966#issuecomment-8156620568",
+      "pr_url": "https://github.com/Solizardking/Crust/pull/970"
+    },
+    {
+      "slot_id": "CPP-METAL-03",
+      "issue": 973,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/973",
+      "round": 25,
+      "title": "Crust.cpp Metal: multi-head isolation and tail-latency repeatability",
+      "scope": "Offline synthetic Metal all-head isolation and repeatability of the two reported timing cases, 101 interleaved samples per case; ordinary inputs, reference parity, raw receipts and limitations.",
+      "contributor": "TANGJIE-0212",
+      "contributor_id": 199713513,
+      "contributor_x": null,
+      "status": "active",
+      "stage": "activated_pr_pending",
+      "reward_sol": 0.25,
+      "reward_usdc_equivalent": false,
+      "reward_label": "0.25 SOL",
+      "deadline": "2027-01-06",
+      "activated_at": "2026-12-28T16:19:18Z",
+      "accepted_at": null,
+      "tx_signature": null,
+      "paid_at": null,
+      "paid_asset": null,
+      "paid_amount": null,
+      "note": "Owner-approved 0.25 SOL, not escrowed or paid. Sole active slot after CPP-METAL-02 acceptance. Synthetic offline research; no signing or deployment.",
+      "claim_require_star_and_fork": true,
+      "activation_comment_url": "https://github.com/Solizardking/Crust/issues/973#issuecomment-8156626807"
     }
   ],
   "sync_source": "github:Solizardking/Crust"

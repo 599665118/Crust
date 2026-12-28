@@ -925,13 +925,27 @@
       "contributor": "TANGJIE-0212",
       "issue_url": "https://github.com/Solizardking/Crust/issues/966",
       "references": [
+        "https://github.com/Solizardking/Crust/pull/970",
+        "https://github.com/Solizardking/Crust/issues/966#issuecomment-8156620568",
         "https://github.com/Solizardking/Crust/issues/966#issuecomment-8155977933"
       ],
       "reward_sol": 0.25,
       "slot_id": "CPP-METAL-02",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
+      "title": "Crust.cpp Metal: multi-head synthetic attention comparison"
+    },
+    {
+      "contributor": "TANGJIE-0212",
+      "issue_url": "https://github.com/Solizardking/Crust/issues/973",
+      "references": [
+        "https://github.com/Solizardking/Crust/issues/973#issuecomment-8156626807"
+      ],
+      "reward_sol": 0.25,
+      "slot_id": "CPP-METAL-03",
       "stage": "activated_pr_pending",
       "status": "active",
-      "title": "Crust.cpp Metal: multi-head synthetic attention comparison"
+      "title": "Crust.cpp Metal: multi-head isolation and tail-latency repeatability"
     },
     {
       "contributor": "creasylol",
@@ -2490,5 +2504,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-28T16:00:16Z"
+  "snapshot": "2026-12-28T16:19:53Z"
 }
