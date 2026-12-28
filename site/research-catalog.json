@@ -1403,6 +1403,66 @@
       "title": "Jupiter: synthetic quote precision and rounding"
     },
     {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/1004",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "LIB-01",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Reproducible top-50 Solana usage inventory"
+    },
+    {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/1005",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "LIB-02",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Solana core and SPL types library"
+    },
+    {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/1006",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "LIB-03",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "DEX and AMM metadata adapters"
+    },
+    {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/1007",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "LIB-04",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Routing and quote metadata library"
+    },
+    {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/1008",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "LIB-05",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Token and launchpad metadata library"
+    },
+    {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/1009",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "LIB-06",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Independent library compatibility and provenance replay"
+    },
+    {
       "contributor": "rjrajput-web3",
       "issue_url": "https://github.com/Solizardking/Crust/issues/418",
       "references": [
@@ -2536,5 +2596,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-28T18:53:13Z"
+  "snapshot": "2026-12-28T19:06:06Z"
 }

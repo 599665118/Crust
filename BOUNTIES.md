@@ -17,13 +17,13 @@ Last GitHub sync: 2026-12-26T04:45:27Z
 
 | Metric | Slots | Amount |
 | --- | ---: | ---: |
-| **Total pool** | 168 | **42.00 SOL** |
-| Available to earn (open, unclaimed) | 0 | 0.00 SOL |
+| **Total pool** | 174 | **43.50 SOL** |
+| Available to earn (open, unclaimed) | 6 | 1.50 SOL |
 | Claimed / active (in progress or awaiting review) | 55 | 13.75 SOL |
 | Accepted, awaiting payout | 113 | 28.25 SOL |
 | Paid out | 0 | 0.00 SOL |
 
-Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 42.00 SOL is still committed and unpaid.
+Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 43.50 SOL is still committed and unpaid.
 
 ## Slots
 
@@ -197,6 +197,12 @@ Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 42.0
 | `BS-02` | [#950](https://github.com/Solizardking/Crust/issues/950) | Crust × Blueshift research: Independent fictional weight-model proof evidence | [@lendernode](https://github.com/lendernode) | 0.25 SOL | 🟡 Active<br><sub>activated · PR pending</sub> | — |
 | `BS-03` | [#951](https://github.com/Solizardking/Crust/issues/951) | Crust × Blueshift research: Matched local weight-summary benchmark methodology | [@tabitha45567-lgtm](https://github.com/tabitha45567-lgtm) | 0.25 SOL | 🟡 Active<br><sub>activated · PR pending</sub> | — |
 | `CV-05` | [#979](https://github.com/Solizardking/Crust/issues/979) | Crust client research: deterministic offline journal runner and restart receipts | [@webski101](https://github.com/webski101) | 0.25 SOL | 🟡 Active<br><sub>activated · PR pending</sub> | — |
+| `LIB-01` | [#1004](https://github.com/Solizardking/Crust/issues/1004) | Reproducible top-50 Solana usage inventory | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
+| `LIB-02` | [#1005](https://github.com/Solizardking/Crust/issues/1005) | Solana core and SPL types library | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
+| `LIB-03` | [#1006](https://github.com/Solizardking/Crust/issues/1006) | DEX and AMM metadata adapters | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
+| `LIB-04` | [#1007](https://github.com/Solizardking/Crust/issues/1007) | Routing and quote metadata library | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
+| `LIB-05` | [#1008](https://github.com/Solizardking/Crust/issues/1008) | Token and launchpad metadata library | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
+| `LIB-06` | [#1009](https://github.com/Solizardking/Crust/issues/1009) | Independent library compatibility and provenance replay | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
 
 ## Live GitHub activity
 
@@ -319,6 +325,12 @@ Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 42.0
 | [#966 [Crust.cpp Metal bounty] CPP-METAL-02: multi-head synthetic attention comparison (0.25 SOL)](https://github.com/Solizardking/Crust/issues/966) | open | 1 | — | — |
 | [#973 [Crust.cpp bounty] CPP-METAL-03: Multi-head isolation and tail-latency repeatability (0.25 SOL)](https://github.com/Solizardking/Crust/issues/973) | open | 1 | [@Solizardking](https://github.com/Solizardking/Crust/issues/973#issuecomment-8156626807) · 2026-12-28T16:19:18Z | — |
 | [#979 [Crust client research] CV-05: Deterministic offline journal runner and restart receipts (0.25 SOL)](https://github.com/Solizardking/Crust/issues/979) | open | 1 | [@Solizardking](https://github.com/Solizardking/Crust/issues/979#issuecomment-8157763772) · 2026-12-28T17:00:22Z | — |
+| [#1004 LIB-01: Reproducible top-50 Solana usage inventory](https://github.com/Solizardking/Crust/issues/1004) | open | 1 | — | — |
+| [#1005 LIB-02: Solana core and SPL types library](https://github.com/Solizardking/Crust/issues/1005) | open | 0 | — | — |
+| [#1006 LIB-03: DEX and AMM metadata adapters](https://github.com/Solizardking/Crust/issues/1006) | open | 0 | — | — |
+| [#1007 LIB-04: Routing and quote metadata library](https://github.com/Solizardking/Crust/issues/1007) | open | 0 | — | — |
+| [#1008 LIB-05: Token and launchpad metadata library](https://github.com/Solizardking/Crust/issues/1008) | open | 0 | — | — |
+| [#1009 LIB-06: Independent library compatibility and provenance replay](https://github.com/Solizardking/Crust/issues/1009) | open | 0 | — | — |
 | [crust-svm#3 [Bounty][Round 2] Cross-platform reproduction & leanchecker audit (0.25 SOL)](https://github.com/Solizardking/crust-svm/issues/3) | open | 17 | [@BobAshfordWorks](https://github.com/Solizardking/crust-svm/issues/3#issuecomment-8074342221) · 2026-12-25T19:15:14Z | [#9](https://github.com/Solizardking/crust-svm/pull/9) (open, @kevkaseeker-source), [#11](https://github.com/Solizardking/crust-svm/pull/11) (open, @boopy253), [#15](https://github.com/Solizardking/crust-svm/pull/15) (open, @1032311094) |
 | [crust-svm#4 [Bounty][Round 2] TCB audit of CrustSVM/Core.lean & CrustSVM/Frontend/Elab.lean (0.25 SOL)](https://github.com/Solizardking/crust-svm/issues/4) | closed | 12 | [@Solizardking](https://github.com/Solizardking/crust-svm/issues/4#issuecomment-8039517311) · 2026-12-24T16:29:42Z | [#10](https://github.com/Solizardking/crust-svm/pull/10) (open, @kevkaseeker-source), [#14](https://github.com/Solizardking/crust-svm/pull/14) (closed, @devtino2605), [#16](https://github.com/Solizardking/crust-svm/pull/16) (merged, @devtino2605) |
 | [crust-svm#5 [Bounty][Round 2] New real-world .crust program with proved ensures & LiteSVM replay (0.25 SOL)](https://github.com/Solizardking/crust-svm/issues/5) | open | 14 | [@TANGJIE-0212](https://github.com/Solizardking/crust-svm/issues/5#issuecomment-8060317519) · 2026-12-25T07:56:08Z | [#12](https://github.com/Solizardking/crust-svm/pull/12) (open, @boopy253), [#17](https://github.com/Solizardking/crust-svm/pull/17) (merged, @TANGJIE-0212) |
@@ -492,6 +504,12 @@ Linked PRs are pull requests that GitHub shows as cross-referenced from the issu
 - `CPP-METAL-02` (#966): Owner-approved separate 0.25 SOL commitment, not escrowed or paid; following CPP-METAL-01 acceptance. One active slot; DCO, AI disclosure and independent review. No deployment or signing.
 - `CPP-METAL-03` (#973): Owner-approved 0.25 SOL, not escrowed or paid. Sole active slot after CPP-METAL-02 acceptance. Synthetic offline research; no signing or deployment.
 - `CV-05` (#979): Owner-approved separate 0.25 SOL, unpaid. Sole active slot after CV-04 acceptance; offline fictional research, not validator readiness. DCO and AI disclosure.
+- `LIB-01` (#1004): Owner-approved 0.25 SOL equivalent; no payment or activation. One active slot per contributor; published terms, DCO, AI disclosure, independent review; no real funds, signing or deployment. Reserved preferred next applicant @webski101 after CV-05 reconciles; not activated.
+- `LIB-02` (#1005): Owner-approved 0.25 SOL equivalent; no payment or activation. One active slot per contributor; published terms, DCO, AI disclosure, independent review; no real funds, signing or deployment.
+- `LIB-03` (#1006): Owner-approved 0.25 SOL equivalent; no payment or activation. One active slot per contributor; published terms, DCO, AI disclosure, independent review; no real funds, signing or deployment.
+- `LIB-04` (#1007): Owner-approved 0.25 SOL equivalent; no payment or activation. One active slot per contributor; published terms, DCO, AI disclosure, independent review; no real funds, signing or deployment.
+- `LIB-05` (#1008): Owner-approved 0.25 SOL equivalent; no payment or activation. One active slot per contributor; published terms, DCO, AI disclosure, independent review; no real funds, signing or deployment.
+- `LIB-06` (#1009): Owner-approved 0.25 SOL equivalent; no payment or activation. One active slot per contributor; published terms, DCO, AI disclosure, independent review; no real funds, signing or deployment.
 - `crust-svm-1` (crust-svm#3): Round 2 (crust-svm) slot based on crust-svm PR #2 (merged at 227bdf9); activated for 1032311094 9:57 AM ET Dec 24. PR pending. Deadline 2027-01-06.
 - `crust-svm-2` (crust-svm#4): Accepted: Solizardking/crust-svm PR #16 (commit e8641a3) squash-merged into main (merge commit 84ed3a740a61221d23dbaee4940d7f109395cf58). Independently verified: all 5 elaborator bugs reproduced on 227bdf9 and fixed on e8641a3, lake test 126/126, 1,700/1,700 LiteSVM replay vectors, all four example .so SHA-256 hashes match 227bdf9, CrustSVM.Audit and leanchecker clean (no new axioms, no sorry). Submit address at bounty.crust.trade/claim.
 - `crust-svm-3` (crust-svm#5): Accepted: Solizardking/crust-svm PR #17 at 86c636a. Checked on 227bdf9 and on main 84ed3a7: 14/14 obligations proved with no extra axioms, ELF hash matches, 640 replay vectors with 0 mismatches. PR not merged yet. Submit address at bounty.crust.trade/claim.
