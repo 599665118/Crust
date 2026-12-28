@@ -544,11 +544,18 @@ def generate_checked_module(module, namespace: str) -> str:
     def contains_bytes(node):
         if isinstance(node, (A.ByteArray, A.ByteIndex)):
             return True
+        if isinstance(node, A.FnDecl):
+            if node.ret_type.startswith("[u8;") or any(t.startswith("[u8;") for _, t in node.params):
+                return True
+        if isinstance(node, A.Let) and node.type_ann and node.type_ann.startswith("[u8;"):
+            return True
         if isinstance(node, A.Node):
+            if node.typ and node.typ.startswith("[u8;"):
+                return True
             return any(contains_bytes(v) for v in vars(node).values())
         if isinstance(node, (list, tuple)):
             return any(contains_bytes(v) for v in node)
-        return isinstance(node, str) and node.startswith("[u8;")
+        return False
     for fn in fns:
         if contains_bytes(fn):
             _err(fn, "checked Lean does not yet support fixed byte arrays")
