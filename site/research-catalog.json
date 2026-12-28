@@ -868,6 +868,16 @@
       "title": "Crust Client onboarding and developer experience"
     },
     {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/942",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "CPP-METAL-01",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Crust.cpp Metal: tiled shared-prefix attention experiment"
+    },
+    {
       "contributor": "creasylol",
       "issue_url": "https://github.com/Solizardking/Crust/issues/524",
       "references": [
@@ -2390,5 +2400,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-28T13:44:43Z"
+  "snapshot": "2026-12-28T14:11:42Z"
 }
