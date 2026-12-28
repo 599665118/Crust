@@ -138,9 +138,9 @@ class PayoutScheduleCohortTests(unittest.TestCase):
         led = json.loads((root / "bounties" / "ledger.json").read_text())
         accepted = [s for s in led["slots"] if s.get("status") == "accepted"]
         early = [s for s in accepted if (s.get("payout_due") or s.get("deadline")) == "2026-12-30"]
-        # The owner set both slots' payout date to their 2027-01-06 deadline on 2026-12-28.
+        # crust-svm-2 keeps the payout date stated at activation; the owner moved crust-305-2.
         due = {s["slot_id"]: s.get("payout_due") for s in accepted}
-        self.assertEqual(due["crust-svm-2"], "2027-01-06")
+        self.assertEqual(due["crust-svm-2"], "2026-12-30")
         self.assertEqual(due["crust-305-2"], "2027-01-06")
         text = "\n".join(payout_schedule_lines(led))
         n30 = len(early)
