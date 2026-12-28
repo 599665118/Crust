@@ -17,13 +17,13 @@ Last GitHub sync: 2026-12-26T04:45:27Z
 
 | Metric | Slots | Amount |
 | --- | ---: | ---: |
-| **Total pool** | 161 | **40.25 SOL** |
-| Available to earn (open, unclaimed) | 7 | 1.75 SOL |
+| **Total pool** | 164 | **41.00 SOL** |
+| Available to earn (open, unclaimed) | 10 | 2.50 SOL |
 | Claimed / active (in progress or awaiting review) | 52 | 13.00 SOL |
 | Accepted, awaiting payout | 102 | 25.50 SOL |
 | Paid out | 0 | 0.00 SOL |
 
-Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 40.25 SOL is still committed and unpaid.
+Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 41.00 SOL is still committed and unpaid.
 
 ## Slots
 
@@ -190,6 +190,9 @@ Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 40.2
 | `PL-13` | [#932](https://github.com/Solizardking/Crust/issues/932) | Percolator reproducible evidence manifest | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
 | `PL-14` | [#933](https://github.com/Solizardking/Crust/issues/933) | Percolator promise-driven Crust verification research | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
 | `CPP-METAL-01` | [#942](https://github.com/Solizardking/Crust/issues/942) | Crust.cpp Metal: tiled shared-prefix attention experiment | — (unclaimed) | 0.25 SOL | 🟢 Open<br><sub>open for activation</sub> | — |
+| `BS-01` | [#949](https://github.com/Solizardking/Crust/issues/949) | Crust × Blueshift research: Read-only epoch snapshot compatibility | — (unclaimed) | 0.25 SOL | 🟢 Open<br><sub>open for activation</sub> | — |
+| `BS-02` | [#950](https://github.com/Solizardking/Crust/issues/950) | Crust × Blueshift research: Independent fictional weight-model proof evidence | — (unclaimed) | 0.25 SOL | 🟢 Open<br><sub>open for activation</sub> | — |
+| `BS-03` | [#951](https://github.com/Solizardking/Crust/issues/951) | Crust × Blueshift research: Matched local weight-summary benchmark methodology | — (unclaimed) | 0.25 SOL | 🟢 Open<br><sub>open for activation</sub> | — |
 
 ## Live GitHub activity
 
@@ -305,6 +308,9 @@ Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 40.2
 | [#932 [Percolator-Lean × Crust bounty] PL-13: Percolator reproducible evidence manifest (0.25 SOL)](https://github.com/Solizardking/Crust/issues/932) | open | 12 | [@vervalkantahsurakartasonis-hub](https://github.com/Solizardking/Crust/issues/932#issuecomment-8147310561) · 2026-12-28T10:30:33Z | — |
 | [#933 [Percolator-Lean × Crust bounty] PL-14: Percolator promise-driven Crust verification research (0.25 SOL)](https://github.com/Solizardking/Crust/issues/933) | open | 11 | [@vervalkantahsurakartasonis-hub](https://github.com/Solizardking/Crust/issues/933#issuecomment-8147311455) · 2026-12-28T10:30:35Z | — |
 | [#942 [Crust.cpp Metal bounty] CPP-METAL-01: tiled shared-prefix attention experiment (0.25 SOL)](https://github.com/Solizardking/Crust/issues/942) | open | 0 | — | — |
+| [#949 [Crust × Blueshift research bounty] BS-01: Read-only epoch snapshot compatibility (0.25 SOL)](https://github.com/Solizardking/Crust/issues/949) | open | 0 | — | — |
+| [#950 [Crust × Blueshift research bounty] BS-02: Independent fictional weight-model proof evidence (0.25 SOL)](https://github.com/Solizardking/Crust/issues/950) | open | 0 | — | — |
+| [#951 [Crust × Blueshift research bounty] BS-03: Matched local weight-summary benchmark methodology (0.25 SOL)](https://github.com/Solizardking/Crust/issues/951) | open | 0 | — | — |
 | [crust-svm#3 [Bounty][Round 2] Cross-platform reproduction & leanchecker audit (0.25 SOL)](https://github.com/Solizardking/crust-svm/issues/3) | open | 17 | [@BobAshfordWorks](https://github.com/Solizardking/crust-svm/issues/3#issuecomment-8074342221) · 2026-12-25T19:15:14Z | [#9](https://github.com/Solizardking/crust-svm/pull/9) (open, @kevkaseeker-source), [#11](https://github.com/Solizardking/crust-svm/pull/11) (open, @boopy253), [#15](https://github.com/Solizardking/crust-svm/pull/15) (open, @1032311094) |
 | [crust-svm#4 [Bounty][Round 2] TCB audit of CrustSVM/Core.lean & CrustSVM/Frontend/Elab.lean (0.25 SOL)](https://github.com/Solizardking/crust-svm/issues/4) | closed | 12 | [@Solizardking](https://github.com/Solizardking/crust-svm/issues/4#issuecomment-8039517311) · 2026-12-24T16:29:42Z | [#10](https://github.com/Solizardking/crust-svm/pull/10) (open, @kevkaseeker-source), [#14](https://github.com/Solizardking/crust-svm/pull/14) (closed, @devtino2605), [#16](https://github.com/Solizardking/crust-svm/pull/16) (merged, @devtino2605) |
 | [crust-svm#5 [Bounty][Round 2] New real-world .crust program with proved ensures & LiteSVM replay (0.25 SOL)](https://github.com/Solizardking/crust-svm/issues/5) | open | 14 | [@TANGJIE-0212](https://github.com/Solizardking/crust-svm/issues/5#issuecomment-8060317519) · 2026-12-25T07:56:08Z | [#12](https://github.com/Solizardking/crust-svm/pull/12) (open, @boopy253), [#17](https://github.com/Solizardking/crust-svm/pull/17) (merged, @TANGJIE-0212) |
@@ -471,6 +477,9 @@ Linked PRs are pull requests that GitHub shows as cross-referenced from the issu
 - `PL-13` (#932): Owner-approved commitment, not escrowed or paid. Documentation and fictional offline research only; no live testing, deployment, signing or transactions. Star and fork before activation; one active slot per contributor. Wait for explicit maintainer activation. DCO, AI disclosure, independent review, pinned reproducible evidence. Claims only via https://crust.trade/claim when opened by owner; no DMs.
 - `PL-14` (#933): Owner-approved commitment, not escrowed or paid. Documentation and fictional offline research only; no live testing, deployment, signing or transactions. Star and fork before activation; one active slot per contributor. Wait for explicit maintainer activation. DCO, AI disclosure, independent review, pinned reproducible evidence. Claims only via https://crust.trade/claim when opened by owner; no DMs.
 - `CPP-METAL-01` (#942): Owner-approved separate 0.25 SOL commitment, unpaid and not escrowed; target within 48 hours of explicit activation. Reference independent replay #906. Local synthetic only; one active slot, star and fork before activation, DCO and AI disclosure, independent review. Claims at official portal when opened by owner, no DMs.
+- `BS-01` (#949): Owner-approved 0.25 SOL commitment, not escrowed or paid. Independent benign offline research, no affiliation. One active slot; star/fork required for new slot; DCO and AI disclosure. No deployment, signing, funds, or broadcast.
+- `BS-02` (#950): Owner-approved 0.25 SOL commitment, not escrowed or paid. Independent benign offline research, no affiliation. One active slot; star/fork required for new slot; DCO and AI disclosure. No deployment, signing, funds, or broadcast.
+- `BS-03` (#951): Owner-approved 0.25 SOL commitment, not escrowed or paid. Independent benign offline research, no affiliation. One active slot; star/fork required for new slot; DCO and AI disclosure. No deployment, signing, funds, or broadcast.
 - `crust-svm-1` (crust-svm#3): Round 2 (crust-svm) slot based on crust-svm PR #2 (merged at 227bdf9); activated for 1032311094 9:57 AM ET Dec 24. PR pending. Deadline 2027-01-06.
 - `crust-svm-2` (crust-svm#4): Accepted: Solizardking/crust-svm PR #16 (commit e8641a3) squash-merged into main (merge commit 84ed3a740a61221d23dbaee4940d7f109395cf58). Independently verified: all 5 elaborator bugs reproduced on 227bdf9 and fixed on e8641a3, lake test 126/126, 1,700/1,700 LiteSVM replay vectors, all four example .so SHA-256 hashes match 227bdf9, CrustSVM.Audit and leanchecker clean (no new axioms, no sorry). Submit address at bounty.crust.trade/claim.
 - `crust-svm-3` (crust-svm#5): Accepted: Solizardking/crust-svm PR #17 at 86c636a. Checked on 227bdf9 and on main 84ed3a7: 14/14 obligations proved with no extra axioms, ELF hash matches, 640 replay vectors with 0 mismatches. PR not merged yet. Submit address at bounty.crust.trade/claim.

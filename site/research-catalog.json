@@ -397,6 +397,36 @@
       "title": "Crust Bot: multilingual onboarding and parity audit"
     },
     {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/949",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "BS-01",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Crust × Blueshift research: Read-only epoch snapshot compatibility"
+    },
+    {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/950",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "BS-02",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Crust × Blueshift research: Independent fictional weight-model proof evidence"
+    },
+    {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/951",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "BS-03",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Crust × Blueshift research: Matched local weight-summary benchmark methodology"
+    },
+    {
       "contributor": "SimonIsAG",
       "issue_url": "https://github.com/Solizardking/Crust/issues/348",
       "references": [
@@ -2416,5 +2446,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-28T15:08:55Z"
+  "snapshot": "2026-12-28T15:13:58Z"
 }
