@@ -5,7 +5,7 @@
   "payout_deadline": "2026-12-30",
   "payout_channel": "https://crust.trade/claim (automated claim form; no DMs)",
   "reward_note": "Each slot pays 0.25 SOL or the USDC equivalent on Solana mainnet-beta. Payout addresses are shared privately and never posted publicly.",
-  "updated_at": "2026-12-28T22:04:26Z",
+  "updated_at": "2026-12-28T22:08:40Z",
   "synced_at": "2026-12-26T04:45:27Z",
   "issues": {
     "108": {
@@ -3497,6 +3497,16 @@
       "labels": [],
       "comments": 0,
       "updated_at": "2026-12-28T20:52:03Z",
+      "last_comment": null,
+      "linked_prs": []
+    },
+    "1054": {
+      "title": "Local Studio/MCP onboarding reliability and focused UX fix",
+      "url": "https://github.com/Solizardking/Crust/issues/1054",
+      "state": "open",
+      "labels": [],
+      "comments": 0,
+      "updated_at": "2026-12-28T22:08:20Z",
       "last_comment": null,
       "linked_prs": []
     }
@@ -8353,6 +8363,31 @@
       "note": "Owner-approved 0.25 SOL equivalent unpaid, not escrowed. Explicit activation after public star/fork and zero-active slot verification; DCO, AI disclosure, independent review; offline fictional scope only. No live activity, signing, deployment, funds or claim opening. Owner approved sole BOT-06 activation; canonical ledger zero active, public repository confirmed, star/fork self-attested. Await ledger merge before work. No payout.",
       "claim_require_star_and_fork": true,
       "activation_comment_url": "https://github.com/Solizardking/Crust/issues/1038#issuecomment-8164752360"
+    },
+    {
+      "slot_id": "RC1-DX-01",
+      "issue": 1054,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/1054",
+      "round": 31,
+      "title": "Local Studio/MCP onboarding reliability and focused UX fix",
+      "scope": "Offline ordinary first-program workflow, local Studio/MCP discovery and example documentation parity; narrow UX fix with regression tests.",
+      "contributor": null,
+      "contributor_id": null,
+      "contributor_x": null,
+      "status": "open",
+      "stage": "open_for_activation",
+      "reward_sol": 0.25,
+      "reward_usdc_equivalent": true,
+      "reward_label": "0.25 SOL (or USDC equivalent)",
+      "deadline": "2027-01-06",
+      "activated_at": null,
+      "accepted_at": null,
+      "tx_signature": null,
+      "paid_at": null,
+      "paid_asset": null,
+      "paid_amount": null,
+      "note": "Owner-approved 0.25 SOL equivalent unpaid, not escrowed. Suggested contributor wondxpt; await explicit consent, zero-active check and star/fork confirmation before activation. Local fictional scope only, DCO and AI disclosure. No live actions or claim opening.",
+      "claim_require_star_and_fork": true
     }
   ],
   "sync_source": "github:Solizardking/Crust"
