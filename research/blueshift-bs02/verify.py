@@ -12,6 +12,7 @@ no live accounts, and no deployment.
 
 Usage (from Crust repo root):
   PYTHONPATH="$PWD:$PWD/sdk/python" python3 research/blueshift-bs02/verify.py --check
+  PYTHONPATH="$PWD:$PWD/sdk/python" python3 research/blueshift-bs02/verify.py --verify-manifest
   PYTHONPATH="$PWD:$PWD/sdk/python" python3 research/blueshift-bs02/verify.py --write-evidence
 """
 
@@ -419,11 +420,74 @@ def run_lean_checks(lean_path: Path) -> Dict[str, Any]:
     }
 
 
+MANIFEST_FILES = [
+    "FictionalWeightModel.lean",
+    "README.md",
+    "build/fictional_weight_thresholds.idl.json",
+    "build/fictional_weight_thresholds.proof.json",
+    "build/m0_epoch_weights.proof.json",
+    "evidence.json",
+    "fictional_weight_thresholds.crust",
+    "logs/bs02-prove-norm.log",
+    "logs/lean-axioms-run1.log",
+    "logs/lean-axioms-run2.log",
+    "logs/lean-version.log",
+    "logs/m0-prove-norm.log",
+    "logs/negative-flipped-hierarchy.log",
+    "logs/negative-m0-zero-weight.log",
+    "logs/negative-strict-two-thirds.log",
+    "m0_epoch_weights.crust",
+    "verify.py",
+]
+
+
+def build_manifest() -> Dict[str, Any]:
+    files: Dict[str, str] = {}
+    for rel in MANIFEST_FILES:
+        p = HERE / rel
+        if not p.exists():
+            raise RuntimeError(f"Missing manifest file: {rel}")
+        files[rel] = sha256_file(p)
+    return {
+        "schema": "crust/bs-02-sha256-manifest/v1",
+        "scope": "passive SHA-256 digest table of listed research/blueshift-bs02/ files",
+        "files": files,
+    }
+
+
+def verify_manifest() -> int:
+    m_path = HERE / "sha256-manifest.json"
+    if not m_path.exists():
+        raise RuntimeError("sha256-manifest.json not found")
+    recorded = json.loads(m_path.read_text(encoding="utf-8"))
+    rec_files = recorded.get("files", {})
+    if sorted(rec_files.keys()) != sorted(MANIFEST_FILES):
+        raise RuntimeError("sha256-manifest.json file list differs from MANIFEST_FILES")
+    for rel, expected in rec_files.items():
+        actual = sha256_file(HERE / rel)
+        if actual != expected:
+            raise RuntimeError(f"Manifest SHA-256 mismatch for {rel}: expected {expected}, got {actual}")
+    return len(rec_files)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="BS-02 deterministic proof & receipt verifier")
-    parser.add_argument("--write-evidence", action="store_true", help="Write build/, logs/, and evidence.json")
-    parser.add_argument("--check", action="store_true", help="Verify all runs and compare against committed evidence.json")
+    parser.add_argument("--write-evidence", action="store_true", help="Write build/, logs/, evidence.json, and sha256-manifest.json")
+    parser.add_argument("--write-manifest", action="store_true", help="Write only sha256-manifest.json for the current listed files")
+    parser.add_argument("--check", action="store_true", help="Run proofs/tests, compare selected evidence.json fields, and verify sha256-manifest.json")
+    parser.add_argument("--verify-manifest", action="store_true", help="Passive check only: verify sha256-manifest.json against listed files without running solvers")
     args = parser.parse_args()
+    if args.write_manifest and not args.write_evidence and not args.check:
+        (HERE / "sha256-manifest.json").write_text(json.dumps(build_manifest(), indent=2) + "\n", encoding="utf-8")
+        print(f"WROTE sha256-manifest.json ({len(MANIFEST_FILES)} files).")
+        if args.verify_manifest:
+            n = verify_manifest()
+            print(f"PASS MANIFEST: {n}/{n} listed files matched sha256-manifest.json.")
+        return 0
+    if args.verify_manifest and not args.write_evidence and not args.check:
+        n = verify_manifest()
+        print(f"PASS MANIFEST: {n}/{n} listed files matched sha256-manifest.json.")
+        return 0
     if not args.write_evidence and not args.check:
         args.check = True
 
@@ -536,7 +600,8 @@ def main() -> int:
             (logs_dir / f"{neg_name}.log").write_text(neg_data["log"], encoding="utf-8")
 
         (HERE / "evidence.json").write_text(json.dumps(evidence, indent=2) + "\n", encoding="utf-8")
-        print("WROTE build/, logs/, and evidence.json successfully.")
+        (HERE / "sha256-manifest.json").write_text(json.dumps(build_manifest(), indent=2) + "\n", encoding="utf-8")
+        print("WROTE build/, logs/, evidence.json, and sha256-manifest.json successfully.")
 
     if args.check:
         ev_path = HERE / "evidence.json"
@@ -556,10 +621,12 @@ def main() -> int:
                 if committed[section][field] != evidence[section][field]:
                     raise RuntimeError(f"evidence.json mismatch on {section}.{field}!")
 
+        n_manifest = verify_manifest()
         print(
             f"PASS BS-02: M0 {m0_prove['rules_proved']}/{m0_prove['rules_total']} rules (ELF {m0_prove['elf_sha256'][:12]}), "
             f"BS-02 native {bs02_prove['rules_proved']}/{bs02_prove['rules_total']} rules (ELF {bs02_prove['elf_sha256'][:12]}), "
-            f"Lean 4.36.0 {lean_res['theorems_audited']} theorems (0 errors, 0 warnings, 0 sorryAx, 3/3 negative controls rejected)."
+            f"Lean 4.36.0 {lean_res['theorems_audited']} theorems (0 errors, 0 warnings, 0 sorryAx, 3/3 negative controls rejected), "
+            f"manifest {n_manifest}/{n_manifest} files verified."
         )
     return 0
 

@@ -102,14 +102,19 @@ Standalone Lean `4.36.0` (`Init` only, zero external packages), compiling with *
 From the Crust repository root (Python 3.10+ with `z3-solver==5.5.0.0`, `solders==0.29.0`, and Lean `4.36.0` on `PATH` or at `~/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean`):
 
 ```sh
-# Verify all M0, BS-02 native .crust, LocalVm, Lean 4.36.0, axiom, and SHA-256 checks
+# Passive check only (no solvers): verify every listed artifact against sha256-manifest.json
+python3 research/blueshift-bs02/verify.py --verify-manifest
+
+# Full active check: re-run M0/BS-02 Z3 proofs, LocalVm fixtures, Lean 4.36.0 + axiom audit +
+# negative controls, compare selected evidence.json fields, and verify sha256-manifest.json
 PYTHONPATH="$PWD:$PWD/sdk/python" python3 research/blueshift-bs02/verify.py --check
 
-# Regenerate build/, logs/, and evidence.json from scratch
+# Regenerate build/, logs/, evidence.json, and sha256-manifest.json from scratch
 PYTHONPATH="$PWD:$PWD/sdk/python" python3 research/blueshift-bs02/verify.py --write-evidence --check
 ```
 
-Exit code is `0` if and only if every M0 receipt check, BS-02 Z3 rule, dual-run byte-identity check, `LocalVm` positive/negative test, Lean 4.36.0 compilation, axiom audit, negative control, and `evidence.json` SHA-256 comparison passes.
+- `--verify-manifest` passively hashes all `17` listed files in `research/blueshift-bs02/` and checks exact equality against `sha256-manifest.json` (no solvers or `LocalVm` executed).
+- `--check` re-runs the M0/BS-02 Z3 proofs, `LocalVm` positive/negative suites, Lean `4.36.0` compile, `#print axioms` audit, and negative Lean controls; compares the selected fields in `evidence.json` (`source_sha256`, `elf_sha256`, `rules_proved` for M0 and BS-02, plus `source_sha256`, `theorems_audited`, `theorem_axioms` for Lean); and runs the passive `sha256-manifest.json` check. Exit code is `0` iff every check passes.
 
 ---
 
