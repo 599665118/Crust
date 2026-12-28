@@ -4,7 +4,7 @@
     "platform": "Linux-7.0.0-58-generic-x86_64-with-glibc2.39",
     "python": "3.12.3"
   },
-  "local_cu": "not-run: no ELF/SBF target in the compiler CLI at the base commit and no Solana toolchain or deployment used",
+  "local_cu": "not-run: this function-module benchmark uses Python backends only; no ELF/sBPF build, Solana toolchain, or deployment was used for it",
   "method": {
     "exact_trace_checked_before_timing": true,
     "samples": 9,
