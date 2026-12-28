@@ -397,23 +397,27 @@
       "title": "Crust Bot: multilingual onboarding and parity audit"
     },
     {
-      "contributor": null,
+      "contributor": "jefrinmsa",
       "issue_url": "https://github.com/Solizardking/Crust/issues/949",
-      "references": [],
+      "references": [
+        "https://github.com/Solizardking/Crust/issues/949#issuecomment-8155261325"
+      ],
       "reward_sol": 0.25,
       "slot_id": "BS-01",
-      "stage": "open_for_activation",
-      "status": "open",
+      "stage": "activated_pr_pending",
+      "status": "active",
       "title": "Crust × Blueshift research: Read-only epoch snapshot compatibility"
     },
     {
-      "contributor": null,
+      "contributor": "lendernode",
       "issue_url": "https://github.com/Solizardking/Crust/issues/950",
-      "references": [],
+      "references": [
+        "https://github.com/Solizardking/Crust/issues/950#issuecomment-8155260933"
+      ],
       "reward_sol": 0.25,
       "slot_id": "BS-02",
-      "stage": "open_for_activation",
-      "status": "open",
+      "stage": "activated_pr_pending",
+      "status": "active",
       "title": "Crust × Blueshift research: Independent fictional weight-model proof evidence"
     },
     {
@@ -902,13 +906,15 @@
       "title": "Crust Client onboarding and developer experience"
     },
     {
-      "contributor": null,
+      "contributor": "TANGJIE-0212",
       "issue_url": "https://github.com/Solizardking/Crust/issues/942",
-      "references": [],
+      "references": [
+        "https://github.com/Solizardking/Crust/issues/942#issuecomment-8155259840"
+      ],
       "reward_sol": 0.25,
       "slot_id": "CPP-METAL-01",
-      "stage": "open_for_activation",
-      "status": "open",
+      "stage": "activated_pr_pending",
+      "status": "active",
       "title": "Crust.cpp Metal: tiled shared-prefix attention experiment"
     },
     {
@@ -1112,13 +1118,15 @@
       "title": "DeFAI: LP accounting and reward distribution"
     },
     {
-      "contributor": null,
+      "contributor": "wondxpt",
       "issue_url": "https://github.com/Solizardking/Crust/issues/815",
-      "references": [],
+      "references": [
+        "https://github.com/Solizardking/Crust/issues/815#issuecomment-8155261691"
+      ],
       "reward_sol": 0.25,
       "slot_id": "DEFAI-05",
-      "stage": "open_for_activation",
-      "status": "open",
+      "stage": "activated_pr_pending",
+      "status": "active",
       "title": "DeFAI: Human-controlled Devnet Studio workflow"
     },
     {
@@ -1634,23 +1642,27 @@
       "title": "Percolator-Lean × Crust: PropAMM pricing arithmetic comparison"
     },
     {
-      "contributor": null,
+      "contributor": "GalleylaCryptoCurrancy",
       "issue_url": "https://github.com/Solizardking/Crust/issues/931",
-      "references": [],
+      "references": [
+        "https://github.com/Solizardking/Crust/issues/931#issuecomment-8155260168"
+      ],
       "reward_sol": 0.25,
       "slot_id": "PL-12",
-      "stage": "open_for_activation",
-      "status": "open",
+      "stage": "activated_pr_pending",
+      "status": "active",
       "title": "Percolator timing documentation and arithmetic receipt"
     },
     {
-      "contributor": null,
+      "contributor": "599665118",
       "issue_url": "https://github.com/Solizardking/Crust/issues/932",
-      "references": [],
+      "references": [
+        "https://github.com/Solizardking/Crust/issues/932#issuecomment-8155260585"
+      ],
       "reward_sol": 0.25,
       "slot_id": "PL-13",
-      "stage": "open_for_activation",
-      "status": "open",
+      "stage": "activated_pr_pending",
+      "status": "active",
       "title": "Percolator reproducible evidence manifest"
     },
     {
@@ -2460,5 +2472,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-28T15:27:22Z"
+  "snapshot": "2026-12-28T15:31:50Z"
 }
