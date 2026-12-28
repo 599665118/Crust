@@ -40,8 +40,15 @@ Pinned sources: `raydium-io/raydium-idl` at
 (`raydium_cpmm/raydium_cp_swap.json`, `raydium_clmm/raydium_clmm.json`;
 docs https://docs.raydium.io/reference/idl);
 `orca-so/whirlpools` at `044d08286c12eff1948b78f8cb692bb9e05ebdcd`,
-whose `idl/README.md` points to the SDK artifact
-`@orca-so/whirlpools-sdk@0.22.0` `dist/artifacts/whirlpool.json`
+whose `idl/README.md` points to the SDK package artifact rather than a
+file at that source commit. Exact artifact:
+https://cdn.jsdelivr.net/npm/@orca-so/whirlpools-sdk@0.22.0/dist/artifacts/whirlpool.json
+(package `@orca-so/whirlpools-sdk`, version `0.22.0`). Reproduce its
+hash independently with:
+
+    curl -sL https://cdn.jsdelivr.net/npm/@orca-so/whirlpools-sdk@0.22.0/dist/artifacts/whirlpool.json | sha256sum
+    # expect f3e95ddf321d24b71ce56f5ba842055899f32a1feee3be9f0d3ccf2bd6a55bb8
+
 (docs https://docs.orca.so/developers/resources/idl);
 `MeteoraAg/dlmm-sdk` at `c610c1ad0502caff43ddd88f63f669e7ba1fa91d`
 (`idls/dlmm.json`; docs https://docs.meteora.ag/developer-guides/dlmm).

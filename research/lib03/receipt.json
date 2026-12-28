@@ -42,7 +42,7 @@
       "venue_code": 4
     }
   ],
-  "catalog_sha256_canonical": "d78281fa39d2effb24ebd856dd0eb6fd3728ab7dba2182d2fea899582a0d43a6",
+  "catalog_sha256_canonical": "e973340c50663724e02052044a2e1060e0fe0e8535a202a6fc1bd91da62e6f42",
   "compiled_natively": "adapters.crust pack/unpack/fee/display helpers via interpreter and generated Python",
   "crust_source_bytes": 1171,
   "crust_source_sha256_lf": "4dec9732e467c816de31ff02035b03f10cf5eb2a2a3b7b4bb67a7920d4b063b3",
