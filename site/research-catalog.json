@@ -1456,12 +1456,14 @@
       "contributor": "webski101",
       "issue_url": "https://github.com/Solizardking/Crust/issues/1004",
       "references": [
+        "https://github.com/Solizardking/Crust/pull/1028",
+        "https://github.com/Solizardking/Crust/issues/1004#issuecomment-8163151723",
         "https://github.com/Solizardking/Crust/issues/1004#issuecomment-8161329814"
       ],
       "reward_sol": 0.25,
       "slot_id": "LIB-01",
-      "stage": "activated_pr_pending",
-      "status": "active",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
       "title": "Reproducible top-50 Solana usage inventory"
     },
     {
@@ -1494,12 +1496,14 @@
       "contributor": "creasylol",
       "issue_url": "https://github.com/Solizardking/Crust/issues/1007",
       "references": [
+        "https://github.com/Solizardking/Crust/pull/1022",
+        "https://github.com/Solizardking/Crust/issues/1007#issuecomment-8163152065",
         "https://github.com/Solizardking/Crust/issues/1007#issuecomment-8161507719"
       ],
       "reward_sol": 0.25,
       "slot_id": "LIB-04",
-      "stage": "activated_pr_pending",
-      "status": "active",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
       "title": "Routing and quote metadata library"
     },
     {
@@ -2662,5 +2666,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-28T20:03:20Z"
+  "snapshot": "2026-12-28T20:21:39Z"
 }
