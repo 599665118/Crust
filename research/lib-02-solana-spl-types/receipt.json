@@ -1,0 +1,11 @@
+{
+  "issue": 1005,
+  "slot": "LIB-02",
+  "tests": "Ran 8 tests OK",
+  "files": {
+    "research/lib-02-solana-spl-types/solana_spl_types.py": "3d87a277fa560ccb5ea2d78abed70320235feef0f2868f5b1895e97f3e4c3d2d",
+    "research/lib-02-solana-spl-types/test_solana_spl_types.py": "bfe0445539fbd114f6737244e0ca556d64a0b1c8d962d9815d3da23a48e4c7f9",
+    "research/lib-02-solana-spl-types/README.md": "59baa989b427694c0d6754839c105d54ddaa6761703dc26b8f6aa7dc1849c5dc",
+    "stdlib/solana_types.crust": "5f381a11669fd90ab51374e16c465c5b9470a9c66aff059484c67b322105692c"
+  }
+}
