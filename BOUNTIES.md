@@ -7,7 +7,7 @@ Live board: **[https://bounty.crust.trade](https://bounty.crust.trade)** · Payo
 **Payout schedule**
 
 - **Original Dec 30 / Dec 31 commitments preserved:** the **23 accepted slots with a `2026-12-30` payout date (5.75 SOL equivalent)** and the **2 accepted slots with a `2026-12-31` payout date (0.50 SOL equivalent)** keep their original payout commitments and are settled on their original schedule. A slot's payout date is its `payout_due` when recorded, otherwise its deadline; each slot keeps its own deadline.
-- **Universal claim portal ([https://crust.trade/claim](https://crust.trade/claim)):** opens for all remaining accepted bounties (`2027-01-06` cohort and newer; currently 88 accepted) only when explicitly opened by the owner. Progress toward the milestone of **100 accepted slots** (currently **113 / 100**). Accepted work remains accepted until claimed. No payout addresses are collected in public GitHub comments or DMs.
+- **Universal claim portal ([https://crust.trade/claim](https://crust.trade/claim)):** opens for all remaining accepted bounties (`2027-01-06` cohort and newer; currently 89 accepted) only when explicitly opened by the owner. Progress toward the milestone of **100 accepted slots** (currently **114 / 100**). Accepted work remains accepted until claimed. No payout addresses are collected in public GitHub comments or DMs.
 
 ⭐ **Star and fork [Solizardking/Crust](https://github.com/Solizardking/Crust) to support Crust.** The [claim page](https://bounty.crust.trade/claim) enforces the original eligibility terms of each slot. New bounties must disclose any requirements before activation.
 
@@ -18,9 +18,9 @@ Last GitHub sync: 2026-12-26T04:45:27Z
 | Metric | Slots | Amount |
 | --- | ---: | ---: |
 | **Total pool** | 174 | **43.50 SOL** |
-| Available to earn (open, unclaimed) | 6 | 1.50 SOL |
+| Available to earn (open, unclaimed) | 5 | 1.25 SOL |
 | Claimed / active (in progress or awaiting review) | 55 | 13.75 SOL |
-| Accepted, awaiting payout | 113 | 28.25 SOL |
+| Accepted, awaiting payout | 114 | 28.50 SOL |
 | Paid out | 0 | 0.00 SOL |
 
 Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 43.50 SOL is still committed and unpaid.
@@ -142,6 +142,7 @@ Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 43.5
 | `CV-04` | [#955](https://github.com/Solizardking/Crust/issues/955) | Crust-native state-journal integration | [@webski101](https://github.com/webski101) | 0.25 SOL | 🔵 Accepted · payout pending<br><sub>accepted · awaiting payout address</sub> | — |
 | `CPP-METAL-02` | [#966](https://github.com/Solizardking/Crust/issues/966) | Crust.cpp Metal: multi-head synthetic attention comparison | [@TANGJIE-0212](https://github.com/TANGJIE-0212) | 0.25 SOL | 🔵 Accepted · payout pending<br><sub>accepted · awaiting payout address</sub> | — |
 | `CPP-METAL-03` | [#973](https://github.com/Solizardking/Crust/issues/973) | Crust.cpp Metal: multi-head isolation and tail-latency repeatability | [@TANGJIE-0212](https://github.com/TANGJIE-0212) | 0.25 SOL | 🔵 Accepted · payout pending<br><sub>accepted · awaiting payout address</sub> | — |
+| `CV-05` | [#979](https://github.com/Solizardking/Crust/issues/979) | Crust client research: deterministic offline journal runner and restart receipts | [@webski101](https://github.com/webski101) | 0.25 SOL | 🔵 Accepted · payout pending<br><sub>accepted · awaiting payout address</sub> | — |
 | `crust-svm-1` | [crust-svm#3](https://github.com/Solizardking/crust-svm/issues/3) | Round 2: cross-platform reproduction & leanchecker audit | [@1032311094](https://github.com/1032311094) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activated · PR pending</sub> | — |
 | `crust-svm-4` | [crust-svm#6](https://github.com/Solizardking/crust-svm/issues/6) | Round 2: adversarial fuzzing, ELF/spec mutation suite & CU/size benchmark | [@zxc583700871](https://github.com/zxc583700871) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activated · PR pending</sub> | — |
 | `crust-svm-5` | [crust-svm#7](https://github.com/Solizardking/crust-svm/issues/7) | Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts) | [@armigv](https://github.com/armigv) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activated · PR pending</sub> | — |
@@ -196,8 +197,7 @@ Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 43.5
 | `PL-14` | [#933](https://github.com/Solizardking/Crust/issues/933) | Percolator promise-driven Crust verification research | [@GalleylaCryptoCurrancy](https://github.com/GalleylaCryptoCurrancy) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activated · PR pending</sub> | — |
 | `BS-02` | [#950](https://github.com/Solizardking/Crust/issues/950) | Crust × Blueshift research: Independent fictional weight-model proof evidence | [@lendernode](https://github.com/lendernode) | 0.25 SOL | 🟡 Active<br><sub>activated · PR pending</sub> | — |
 | `BS-03` | [#951](https://github.com/Solizardking/Crust/issues/951) | Crust × Blueshift research: Matched local weight-summary benchmark methodology | [@tabitha45567-lgtm](https://github.com/tabitha45567-lgtm) | 0.25 SOL | 🟡 Active<br><sub>activated · PR pending</sub> | — |
-| `CV-05` | [#979](https://github.com/Solizardking/Crust/issues/979) | Crust client research: deterministic offline journal runner and restart receipts | [@webski101](https://github.com/webski101) | 0.25 SOL | 🟡 Active<br><sub>activated · PR pending</sub> | — |
-| `LIB-01` | [#1004](https://github.com/Solizardking/Crust/issues/1004) | Reproducible top-50 Solana usage inventory | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
+| `LIB-01` | [#1004](https://github.com/Solizardking/Crust/issues/1004) | Reproducible top-50 Solana usage inventory | [@webski101](https://github.com/webski101) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activated · PR pending</sub> | — |
 | `LIB-02` | [#1005](https://github.com/Solizardking/Crust/issues/1005) | Solana core and SPL types library | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
 | `LIB-03` | [#1006](https://github.com/Solizardking/Crust/issues/1006) | DEX and AMM metadata adapters | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
 | `LIB-04` | [#1007](https://github.com/Solizardking/Crust/issues/1007) | Routing and quote metadata library | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
@@ -504,7 +504,7 @@ Linked PRs are pull requests that GitHub shows as cross-referenced from the issu
 - `CPP-METAL-02` (#966): Owner-approved separate 0.25 SOL commitment, not escrowed or paid; following CPP-METAL-01 acceptance. One active slot; DCO, AI disclosure and independent review. No deployment or signing.
 - `CPP-METAL-03` (#973): Owner-approved 0.25 SOL, not escrowed or paid. Sole active slot after CPP-METAL-02 acceptance. Synthetic offline research; no signing or deployment.
 - `CV-05` (#979): Owner-approved separate 0.25 SOL, unpaid. Sole active slot after CV-04 acceptance; offline fictional research, not validator readiness. DCO and AI disclosure.
-- `LIB-01` (#1004): Owner-approved 0.25 SOL equivalent; no payment or activation. One active slot per contributor; published terms, DCO, AI disclosure, independent review; no real funds, signing or deployment. Reserved preferred next applicant @webski101 after CV-05 reconciles; not activated.
+- `LIB-01` (#1004): Owner-approved 0.25 SOL equivalent, unpaid. Sole active slot after CV-05 acceptance; aggregate usage ranking and documentation only. New slot original terms, DCO and AI disclosure, no signing or deployment.
 - `LIB-02` (#1005): Owner-approved 0.25 SOL equivalent; no payment or activation. One active slot per contributor; published terms, DCO, AI disclosure, independent review; no real funds, signing or deployment.
 - `LIB-03` (#1006): Owner-approved 0.25 SOL equivalent; no payment or activation. One active slot per contributor; published terms, DCO, AI disclosure, independent review; no real funds, signing or deployment.
 - `LIB-04` (#1007): Owner-approved 0.25 SOL equivalent; no payment or activation. One active slot per contributor; published terms, DCO, AI disclosure, independent review; no real funds, signing or deployment.

@@ -1,6 +1,6 @@
 {
   "schema": "crust/contributor-directory/v1",
-  "snapshot": "2026-12-28T19:06:06Z",
+  "snapshot": "2026-12-28T19:11:31Z",
   "contributors": [
     {
       "github": "0sumTX",
@@ -2281,10 +2281,22 @@
           "slot_id": "CV-05",
           "title": "Crust client research: deterministic offline journal runner and restart receipts",
           "issue": "https://github.com/Solizardking/Crust/issues/979",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/984",
+            "https://github.com/Solizardking/Crust/issues/979#issuecomment-8161327218",
+            "https://github.com/Solizardking/Crust/issues/979#issuecomment-8157763772"
+          ]
+        },
+        {
+          "slot_id": "LIB-01",
+          "title": "Reproducible top-50 Solana usage inventory",
+          "issue": "https://github.com/Solizardking/Crust/issues/1004",
           "status": "active",
           "reward_sol": 0.25,
           "references": [
-            "https://github.com/Solizardking/Crust/issues/979#issuecomment-8157763772"
+            "https://github.com/Solizardking/Crust/issues/1004#issuecomment-8161329814"
           ]
         }
       ],
