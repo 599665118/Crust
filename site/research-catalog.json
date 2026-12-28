@@ -402,12 +402,14 @@
       "contributor": "creasylol",
       "issue_url": "https://github.com/Solizardking/Crust/issues/1038",
       "references": [
+        "https://github.com/Solizardking/Crust/pull/1074",
+        "https://github.com/Solizardking/Crust/issues/1038#issuecomment-8168388851",
         "https://github.com/Solizardking/Crust/issues/1038#issuecomment-8164752360"
       ],
       "reward_sol": 0.25,
       "slot_id": "BOT-06",
-      "stage": "activated_pr_pending",
-      "status": "active",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
       "title": "Crust Bot typed-data learning guide and offline examples"
     },
     {
@@ -658,12 +660,14 @@
       "contributor": "Jarvis-184",
       "issue_url": "https://github.com/Solizardking/Crust/issues/1037",
       "references": [
+        "https://github.com/Solizardking/Crust/pull/1072",
+        "https://github.com/Solizardking/Crust/issues/1037#issuecomment-8168388543",
         "https://github.com/Solizardking/Crust/issues/1037#issuecomment-8165735990"
       ],
       "reward_sol": 0.25,
       "slot_id": "BUILD-11",
-      "stage": "activated_pr_pending",
-      "status": "active",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
       "title": "Native fictional reservation lifecycle and typed data"
     },
     {
@@ -1407,12 +1411,14 @@
       "contributor": "Yulius03",
       "issue_url": "https://github.com/Solizardking/Crust/issues/1016",
       "references": [
+        "https://github.com/Solizardking/Crust/pull/1032",
+        "https://github.com/Solizardking/Crust/issues/1016#issuecomment-8167902927",
         "https://github.com/Solizardking/Crust/issues/1016#issuecomment-8162380030"
       ],
       "reward_sol": 0.25,
       "slot_id": "IMP-06",
-      "stage": "activated_pr_pending",
-      "status": "active",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
       "title": "Public pairs-market metadata catalog"
     },
     {
@@ -1508,12 +1514,14 @@
       "contributor": "tabitha45567-lgtm",
       "issue_url": "https://github.com/Solizardking/Crust/issues/1006",
       "references": [
+        "https://github.com/Solizardking/Crust/pull/1030",
+        "https://github.com/Solizardking/Crust/issues/1006#issuecomment-8167902679",
         "https://github.com/Solizardking/Crust/issues/1006#issuecomment-8162286756"
       ],
       "reward_sol": 0.25,
       "slot_id": "LIB-03",
-      "stage": "activated_pr_pending",
-      "status": "active",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
       "title": "DEX and AMM metadata adapters"
     },
     {
@@ -1545,13 +1553,15 @@
       "title": "Token and launchpad metadata library"
     },
     {
-      "contributor": null,
+      "contributor": "TANGJIE-0212",
       "issue_url": "https://github.com/Solizardking/Crust/issues/1009",
-      "references": [],
+      "references": [
+        "https://github.com/Solizardking/Crust/issues/1009#issuecomment-8167903452"
+      ],
       "reward_sol": 0.25,
       "slot_id": "LIB-06",
-      "stage": "open_for_activation",
-      "status": "open",
+      "stage": "activated_pr_pending",
+      "status": "active",
       "title": "Independent library compatibility and provenance replay"
     },
     {
@@ -2116,13 +2126,15 @@
       "title": "Raydium: synthetic liquidity share arithmetic"
     },
     {
-      "contributor": null,
+      "contributor": "wondxpt",
       "issue_url": "https://github.com/Solizardking/Crust/issues/1054",
-      "references": [],
+      "references": [
+        "https://github.com/Solizardking/Crust/issues/1054#issuecomment-8167903232"
+      ],
       "reward_sol": 0.25,
       "slot_id": "RC1-DX-01",
-      "stage": "open_for_activation",
-      "status": "open",
+      "stage": "activated_pr_pending",
+      "status": "active",
       "title": "Local Studio/MCP onboarding reliability and focused UX fix"
     },
     {
@@ -2700,5 +2712,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-28T22:08:40Z"
+  "snapshot": "2026-12-28T23:56:12Z"
 }

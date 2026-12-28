@@ -1,6 +1,6 @@
 {
   "schema": "crust/contributor-directory/v1",
-  "snapshot": "2026-12-28T22:08:40Z",
+  "snapshot": "2026-12-28T23:56:12Z",
   "contributors": [
     {
       "github": "0sumTX",
@@ -652,9 +652,11 @@
           "slot_id": "BOT-06",
           "title": "Crust Bot typed-data learning guide and offline examples",
           "issue": "https://github.com/Solizardking/Crust/issues/1038",
-          "status": "active",
+          "status": "accepted",
           "reward_sol": 0.25,
           "references": [
+            "https://github.com/Solizardking/Crust/pull/1074",
+            "https://github.com/Solizardking/Crust/issues/1038#issuecomment-8168388851",
             "https://github.com/Solizardking/Crust/issues/1038#issuecomment-8164752360"
           ]
         }
@@ -1173,9 +1175,11 @@
           "slot_id": "BUILD-11",
           "title": "Native fictional reservation lifecycle and typed data",
           "issue": "https://github.com/Solizardking/Crust/issues/1037",
-          "status": "active",
+          "status": "accepted",
           "reward_sol": 0.25,
           "references": [
+            "https://github.com/Solizardking/Crust/pull/1072",
+            "https://github.com/Solizardking/Crust/issues/1037#issuecomment-8168388543",
             "https://github.com/Solizardking/Crust/issues/1037#issuecomment-8165735990"
           ]
         }
@@ -2040,9 +2044,11 @@
           "slot_id": "LIB-03",
           "title": "DEX and AMM metadata adapters",
           "issue": "https://github.com/Solizardking/Crust/issues/1006",
-          "status": "active",
+          "status": "accepted",
           "reward_sol": 0.25,
           "references": [
+            "https://github.com/Solizardking/Crust/pull/1030",
+            "https://github.com/Solizardking/Crust/issues/1006#issuecomment-8167902679",
             "https://github.com/Solizardking/Crust/issues/1006#issuecomment-8162286756"
           ]
         }
@@ -2170,6 +2176,16 @@
             "https://github.com/Solizardking/Crust/pull/975",
             "https://github.com/Solizardking/Crust/issues/973#issuecomment-8158549971",
             "https://github.com/Solizardking/Crust/issues/973#issuecomment-8156626807"
+          ]
+        },
+        {
+          "slot_id": "LIB-06",
+          "title": "Independent library compatibility and provenance replay",
+          "issue": "https://github.com/Solizardking/Crust/issues/1009",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/1009#issuecomment-8167903452"
           ]
         }
       ],
@@ -2400,6 +2416,16 @@
             "https://github.com/Solizardking/Crust/issues/815#issuecomment-8160841488",
             "https://github.com/Solizardking/Crust/issues/815#issuecomment-8155261691"
           ]
+        },
+        {
+          "slot_id": "RC1-DX-01",
+          "title": "Local Studio/MCP onboarding reliability and focused UX fix",
+          "issue": "https://github.com/Solizardking/Crust/issues/1054",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/1054#issuecomment-8167903232"
+          ]
         }
       ],
       "community_entries": []
@@ -2487,9 +2513,11 @@
           "slot_id": "IMP-06",
           "title": "Public pairs-market metadata catalog",
           "issue": "https://github.com/Solizardking/Crust/issues/1016",
-          "status": "active",
+          "status": "accepted",
           "reward_sol": 0.25,
           "references": [
+            "https://github.com/Solizardking/Crust/pull/1032",
+            "https://github.com/Solizardking/Crust/issues/1016#issuecomment-8167902927",
             "https://github.com/Solizardking/Crust/issues/1016#issuecomment-8162380030"
           ]
         }
