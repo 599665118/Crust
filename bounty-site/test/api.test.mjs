@@ -142,9 +142,36 @@ test("frontend and static assets", async () => {
   const html = await r.text();
   assert.match(html, /Available to earn/);
   assert.match(html, /How it works/);
-  for (const p of ["/styles.css", "/app.js", "/favicon.svg", "/crust-logomark.svg", "/fonts/inter.woff2"]) {
+  for (const p of ["/terminal", "/terminal/"]) {
+    const r = await fetch(base + p, { redirect: "manual" });
+    assert.deepEqual([r.status, r.headers.get("location")], [302, "https://crust.trade/terminal"]);
+  }
+  for (const p of ["/claim.css", "/styles.css", "/app.js", "/favicon.svg", "/crust-logomark.svg", "/fonts/inter.woff2"]) {
     assert.equal((await fetch(base + p)).status, 200, p);
   }
   assert.equal((await fetch(base + "/api/nope")).status, 404);
   assert.ok([403, 404].includes((await fetch(base + "/..%2fserver.mjs")).status));
+});
+
+test("remote failure preserves the last good board and labels it cached", async () => {
+  let mode = "ok";
+  const slot = { slot_id: "fresh-1", issue: 1, status: "open", reward_sol: 0.25 };
+  const ledger = { slots: [slot], updated_at: "2026-12-25T17:50:00Z" };
+  const live = createBoard({ ledgerPath: LEDGER, remote: true, fetch: async () => {
+    if (mode === "fail") throw new Error("offline");
+    return new Response(JSON.stringify(ledger), {status: 200});
+  }});
+  await live.refresh();
+  assert.match(live.state.source, /^github:/);
+  const last = live.state.lastRemoteSync;
+  mode = "fail";
+  await live.refresh();
+  assert.match(live.state.source, /^cached:github:/);
+  assert.deepEqual(live.state.ledger, ledger);
+  assert.equal(live.state.lastRemoteSync, last);
+  assert.ok(live.state.lastError);
+  mode = "ok";
+  await live.refresh();
+  assert.match(live.state.source, /^github:/);
+  assert.equal(live.state.lastError, null);
 });
