@@ -1,6 +1,6 @@
 # LIB-02: Solana core and SPL types library
 
-Pure local, offline serializers for documented public Solana/SPL data
+Pure local, offline **Python-only serializers** (plus scoped native Crust scalar slice below) for documented public Solana/SPL data
 representations. No transaction builder, signing, broadcasting, network,
 funds, or production changes. All fixtures are synthetic.
 
@@ -13,9 +13,8 @@ funds, or production changes. All fixtures are synthetic.
   (invalid base58, wrong lengths, overflow, bad COption tag, excess
   decimal places). A 7-byte u64 field fails; it is never padded.
 - `../../stdlib/solana_types.crust` — native Crust scalar unit/length helpers
-  mirroring `stdlib/amounts.crust` style. Compiler/type-check receipt
-  is pending maintainer-requested follow-up; do not call this a full
-  native port yet.
+  mirroring `stdlib/amounts.crust` style. Compiler/type-check receipt completed (see Native receipt below);
+  this is a scoped native scalar slice, not a complete native SPL port.
 
 ## Layouts (offsets)
 Mint (82): mint_authority COption 0..36, supply u64 LE 36..44,
@@ -31,9 +30,10 @@ COption tag is u32 LE: 0=None, 1=Some; other tags are rejected.
   account address is a 32-byte value displayed base58).
 - Solana Program Library, SPL Token program documentation:
   https://spl.solana.com/token (Mint / Token Account state).
-- SPL Token source, `token/program/src/state.rs` (Mint LEN 82,
-  Account LEN 165), solana-program-library repository:
-  https://github.com/solana-labs/solana-program-library
+- SPL Token source pinned to exact revision: solana-program/token
+  commit `a33cf713bb4372a7fdfd530deb43d72db6c5b939`,
+  `interface/src/state.rs` (Mint LEN 82, Account LEN 165):
+  https://github.com/solana-program/token/blob/a33cf713bb4372a7fdfd530deb43d72db6c5b939/interface/src/state.rs
   Provenance: layouts are public documented facts; all code here is
   original, no third-party code copied. Crust licence: Apache 2.0.
 
@@ -73,8 +73,7 @@ python3 research/lib-02-solana-spl-types/verify_native.py
       is_display_decimals(19)=False, is_spl_decimals_u8_field(19)=True,
       lamports_from_sol_whole(18446744074) traps in both)
 ```
-Not run: sBPF/program build (this is a scalar fn module, not a program),
-full repo suite.
+Scope note: sBPF/program build not applicable (scalar fn module, not a program).
 
 ## Reproduce
 ```
@@ -108,7 +107,7 @@ Native-port limits: current .crust helpers are scalar u64/bool only;
 byte-array/string serializers above remain Python-only until compiler
 support/receipt for them is demonstrated. This is not a full native port.
 
-## Reference comparison vectors (Python reference; interpreter pending)
+## Reference comparison vectors (interpreter == generated backend == Python reference)
 | Input | Expected |
 |---|---|
 | sol_whole(1500000000) | 1 |
