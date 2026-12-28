@@ -827,7 +827,7 @@ class _Gen:
         return Divider(entry, start, split, normal, done, overflow, (done + 1, overflow + 1))
 
 
-def compile_program(source, network="both", optimize=False):
+def compile_program(source, network="both", optimize=False, base_dir=None):
     """Compile checked source. Returns a ``Build`` with the ELF and hints for the prover.
 
     ``network`` is the compile-time target: "both" (the default) emits a layout
@@ -836,7 +836,7 @@ def compile_program(source, network="both", optimize=False):
     ``optimize`` keeps values in registers; see ``program_opt``.
     """
     started = phase_timing.start()
-    program = parse_program(source)
+    program = parse_program(source, base_dir)
     if optimize and program.has_instruction_arrays:
         raise CompileError("optimized byte-array programs are not supported yet")
     phase_timing.stop("parse_and_typecheck", started)
