@@ -1,6 +1,6 @@
 {
   "schema": "crust/contributor-directory/v1",
-  "snapshot": "2026-12-28T16:19:53Z",
+  "snapshot": "2026-12-28T16:42:04Z",
   "contributors": [
     {
       "github": "0sumTX",
@@ -134,9 +134,11 @@
           "slot_id": "PL-13",
           "title": "Percolator reproducible evidence manifest",
           "issue": "https://github.com/Solizardking/Crust/issues/932",
-          "status": "active",
+          "status": "accepted",
           "reward_sol": 0.25,
           "references": [
+            "https://github.com/Solizardking/Crust/pull/960",
+            "https://github.com/Solizardking/Crust/issues/932#issuecomment-8157232436",
             "https://github.com/Solizardking/Crust/issues/932#issuecomment-8155260585"
           ]
         }
@@ -990,9 +992,11 @@
           "slot_id": "PL-12",
           "title": "Percolator timing documentation and arithmetic receipt",
           "issue": "https://github.com/Solizardking/Crust/issues/931",
-          "status": "active",
+          "status": "accepted",
           "reward_sol": 0.25,
           "references": [
+            "https://github.com/Solizardking/Crust/pull/961",
+            "https://github.com/Solizardking/Crust/issues/931#issuecomment-8157232785",
             "https://github.com/Solizardking/Crust/issues/931#issuecomment-8155260168"
           ]
         }
@@ -1091,9 +1095,11 @@
           "slot_id": "BS-01",
           "title": "Crust × Blueshift research: Read-only epoch snapshot compatibility",
           "issue": "https://github.com/Solizardking/Crust/issues/949",
-          "status": "active",
+          "status": "accepted",
           "reward_sol": 0.25,
           "references": [
+            "https://github.com/Solizardking/Crust/pull/968",
+            "https://github.com/Solizardking/Crust/issues/949#issuecomment-8157234779",
             "https://github.com/Solizardking/Crust/issues/949#issuecomment-8155261325"
           ]
         }

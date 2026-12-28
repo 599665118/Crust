@@ -7,7 +7,7 @@ Live board: **[https://bounty.crust.trade](https://bounty.crust.trade)** · Payo
 **Payout schedule**
 
 - **Original Dec 30 / Dec 31 commitments preserved:** the **23 accepted slots with a `2026-12-30` payout date (5.75 SOL equivalent)** and the **2 accepted slots with a `2026-12-31` payout date (0.50 SOL equivalent)** keep their original payout commitments and are settled on their original schedule. A slot's payout date is its `payout_due` when recorded, otherwise its deadline; each slot keeps its own deadline.
-- **Universal claim portal ([https://crust.trade/claim](https://crust.trade/claim)):** opens for all remaining accepted bounties (`2027-01-06` cohort and newer; currently 80 accepted) only when explicitly opened by the owner. Progress toward the milestone of **100 accepted slots** (currently **105 / 100**). Accepted work remains accepted until claimed. No payout addresses are collected in public GitHub comments or DMs.
+- **Universal claim portal ([https://crust.trade/claim](https://crust.trade/claim)):** opens for all remaining accepted bounties (`2027-01-06` cohort and newer; currently 83 accepted) only when explicitly opened by the owner. Progress toward the milestone of **100 accepted slots** (currently **108 / 100**). Accepted work remains accepted until claimed. No payout addresses are collected in public GitHub comments or DMs.
 
 ⭐ **Star and fork [Solizardking/Crust](https://github.com/Solizardking/Crust) to support Crust.** The [claim page](https://bounty.crust.trade/claim) enforces the original eligibility terms of each slot. New bounties must disclose any requirements before activation.
 
@@ -19,8 +19,8 @@ Last GitHub sync: 2026-12-26T04:45:27Z
 | --- | ---: | ---: |
 | **Total pool** | 167 | **41.75 SOL** |
 | Available to earn (open, unclaimed) | 2 | 0.50 SOL |
-| Claimed / active (in progress or awaiting review) | 60 | 15.00 SOL |
-| Accepted, awaiting payout | 105 | 26.25 SOL |
+| Claimed / active (in progress or awaiting review) | 57 | 14.25 SOL |
+| Accepted, awaiting payout | 108 | 27.00 SOL |
 | Paid out | 0 | 0.00 SOL |
 
 Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 41.75 SOL is still committed and unpaid.
@@ -132,7 +132,10 @@ Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 41.7
 | `GOV-01` | [#822](https://github.com/Solizardking/Crust/issues/822) | Percolator Governance: independent Lean advisory model replay | [@GalleylaCryptoCurrancy](https://github.com/GalleylaCryptoCurrancy) | 0.25 SOL (or USDC equivalent) | 🔵 Accepted · payout pending<br><sub>accepted · awaiting payout address</sub> | — |
 | `CV-01` | [#859](https://github.com/Solizardking/Crust/issues/859) | Crust-native state and storage research | [@webski101](https://github.com/webski101) | 0.25 SOL (or USDC equivalent) | 🔵 Accepted · payout pending<br><sub>accepted · awaiting payout address</sub> | — |
 | `CV-02` | [#860](https://github.com/Solizardking/Crust/issues/860) | Crust-native portable host interface and reproducibility | [@webski101](https://github.com/webski101) | 0.25 SOL (or USDC equivalent) | 🔵 Accepted · payout pending<br><sub>accepted · awaiting payout address</sub> | — |
+| `PL-12` | [#931](https://github.com/Solizardking/Crust/issues/931) | Percolator timing documentation and arithmetic receipt | [@GalleylaCryptoCurrancy](https://github.com/GalleylaCryptoCurrancy) | 0.25 SOL (or USDC equivalent) | 🔵 Accepted · payout pending<br><sub>accepted · awaiting payout address</sub> | — |
+| `PL-13` | [#932](https://github.com/Solizardking/Crust/issues/932) | Percolator reproducible evidence manifest | [@599665118](https://github.com/599665118) | 0.25 SOL (or USDC equivalent) | 🔵 Accepted · payout pending<br><sub>accepted · awaiting payout address</sub> | — |
 | `CPP-METAL-01` | [#942](https://github.com/Solizardking/Crust/issues/942) | Crust.cpp Metal: tiled shared-prefix attention experiment | [@TANGJIE-0212](https://github.com/TANGJIE-0212) | 0.25 SOL | 🔵 Accepted · payout pending<br><sub>accepted · awaiting payout address</sub> | — |
+| `BS-01` | [#949](https://github.com/Solizardking/Crust/issues/949) | Crust × Blueshift research: Read-only epoch snapshot compatibility | [@jefrinmsa](https://github.com/jefrinmsa) | 0.25 SOL | 🔵 Accepted · payout pending<br><sub>accepted · awaiting payout address</sub> | — |
 | `CPP-METAL-02` | [#966](https://github.com/Solizardking/Crust/issues/966) | Crust.cpp Metal: multi-head synthetic attention comparison | [@TANGJIE-0212](https://github.com/TANGJIE-0212) | 0.25 SOL | 🔵 Accepted · payout pending<br><sub>accepted · awaiting payout address</sub> | — |
 | `crust-svm-1` | [crust-svm#3](https://github.com/Solizardking/crust-svm/issues/3) | Round 2: cross-platform reproduction & leanchecker audit | [@1032311094](https://github.com/1032311094) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activated · PR pending</sub> | — |
 | `crust-svm-4` | [crust-svm#6](https://github.com/Solizardking/crust-svm/issues/6) | Round 2: adversarial fuzzing, ELF/spec mutation suite & CU/size benchmark | [@zxc583700871](https://github.com/zxc583700871) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activated · PR pending</sub> | — |
@@ -187,9 +190,6 @@ Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 41.7
 | `CQ-03` | [#883](https://github.com/Solizardking/Crust/issues/883) | CQ race: kjq 0.2.0 / Kova 0.3.0 matched comparison | [@daud9](https://github.com/daud9) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activated · PR pending</sub> | — |
 | `CQ-04` | [#884](https://github.com/Solizardking/Crust/issues/884) | CQ race: native query pipeline optimization | [@deliremzi80](https://github.com/deliremzi80) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activated · PR pending</sub> | — |
 | `DOCS-ZH-TW-01` | [#924](https://github.com/Solizardking/Crust/issues/924) | Traditional Chinese (Taiwan) README and getting started translation | [@NextBai](https://github.com/NextBai) | 0.25 SOL | 🟡 Active<br><sub>activated · PR pending</sub> | — |
-| `PL-12` | [#931](https://github.com/Solizardking/Crust/issues/931) | Percolator timing documentation and arithmetic receipt | [@GalleylaCryptoCurrancy](https://github.com/GalleylaCryptoCurrancy) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activated · PR pending</sub> | — |
-| `PL-13` | [#932](https://github.com/Solizardking/Crust/issues/932) | Percolator reproducible evidence manifest | [@599665118](https://github.com/599665118) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activated · PR pending</sub> | — |
-| `BS-01` | [#949](https://github.com/Solizardking/Crust/issues/949) | Crust × Blueshift research: Read-only epoch snapshot compatibility | [@jefrinmsa](https://github.com/jefrinmsa) | 0.25 SOL | 🟡 Active<br><sub>activated · PR pending</sub> | — |
 | `BS-02` | [#950](https://github.com/Solizardking/Crust/issues/950) | Crust × Blueshift research: Independent fictional weight-model proof evidence | [@lendernode](https://github.com/lendernode) | 0.25 SOL | 🟡 Active<br><sub>activated · PR pending</sub> | — |
 | `BS-03` | [#951](https://github.com/Solizardking/Crust/issues/951) | Crust × Blueshift research: Matched local weight-summary benchmark methodology | [@tabitha45567-lgtm](https://github.com/tabitha45567-lgtm) | 0.25 SOL | 🟡 Active<br><sub>activated · PR pending</sub> | — |
 | `CV-04` | [#955](https://github.com/Solizardking/Crust/issues/955) | Crust-native state-journal integration | [@webski101](https://github.com/webski101) | 0.25 SOL | 🟡 Active<br><sub>activated · PR pending</sub> | — |
