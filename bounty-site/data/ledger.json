@@ -5,7 +5,7 @@
   "payout_deadline": "2026-12-30",
   "payout_channel": "https://crust.trade/claim (automated claim form; no DMs)",
   "reward_note": "Each slot pays 0.25 SOL or the USDC equivalent on Solana mainnet-beta. Payout addresses are shared privately and never posted publicly.",
-  "updated_at": "2026-12-28T14:46:27Z",
+  "updated_at": "2026-12-28T14:54:11Z",
   "synced_at": "2026-12-26T04:45:27Z",
   "issues": {
     "108": {
@@ -7598,23 +7598,24 @@
       "round": 26,
       "title": "Crust-SVM: independent receipt identity and proof evidence review",
       "scope": "Local benign example; independent source/Core/ELF identity inventory and review of evidence boundaries, kernel verdict and ordinary local replay if reviewed pinned toolchain available. Not a duplicate of Round 2 #3.",
-      "contributor": null,
-      "contributor_id": null,
+      "contributor": "chenyiheng162-byte",
+      "contributor_id": 310524974,
       "contributor_x": null,
-      "status": "open",
-      "stage": "open_for_activation",
+      "status": "active",
+      "stage": "activated_pr_pending",
       "reward_sol": 0.25,
       "reward_usdc_equivalent": false,
       "reward_label": "0.25 SOL",
       "deadline": "2027-01-06",
-      "activated_at": null,
+      "activated_at": "2026-12-28T14:52:55Z",
       "accepted_at": null,
       "tx_signature": null,
       "paid_at": null,
       "paid_asset": null,
       "paid_amount": null,
-      "note": "Owner-approved new 0.25 SOL commitment, not escrowed or paid. Explicit activation required; star/fork both repos, one active slot, no duplicate award, DCO and AI disclosure, independent review. Official claims portal only; offline benign research, no live targets, deployment or signing.",
-      "claim_require_star_and_fork": true
+      "note": "Owner-approved new 0.25 SOL commitment, not escrowed or paid. Explicit activation required; star/fork both repos, one active slot, no duplicate award, DCO and AI disclosure, independent review. Official claims portal only; offline benign research, no live targets, deployment or signing. First applicant activated after owner approval; both repositories present, stars self-attested; no other active assignment.",
+      "claim_require_star_and_fork": true,
+      "activation_comment_url": "https://github.com/Solizardking/crust-svm/issues/25#issuecomment-8154176630"
     }
   ],
   "sync_source": "github:Solizardking/Crust"
