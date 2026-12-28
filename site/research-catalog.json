@@ -400,12 +400,14 @@
       "contributor": "jefrinmsa",
       "issue_url": "https://github.com/Solizardking/Crust/issues/949",
       "references": [
+        "https://github.com/Solizardking/Crust/pull/968",
+        "https://github.com/Solizardking/Crust/issues/949#issuecomment-8157234779",
         "https://github.com/Solizardking/Crust/issues/949#issuecomment-8155261325"
       ],
       "reward_sol": 0.25,
       "slot_id": "BS-01",
-      "stage": "activated_pr_pending",
-      "status": "active",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
       "title": "Crust × Blueshift research: Read-only epoch snapshot compatibility"
     },
     {
@@ -1677,24 +1679,28 @@
       "contributor": "GalleylaCryptoCurrancy",
       "issue_url": "https://github.com/Solizardking/Crust/issues/931",
       "references": [
+        "https://github.com/Solizardking/Crust/pull/961",
+        "https://github.com/Solizardking/Crust/issues/931#issuecomment-8157232785",
         "https://github.com/Solizardking/Crust/issues/931#issuecomment-8155260168"
       ],
       "reward_sol": 0.25,
       "slot_id": "PL-12",
-      "stage": "activated_pr_pending",
-      "status": "active",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
       "title": "Percolator timing documentation and arithmetic receipt"
     },
     {
       "contributor": "599665118",
       "issue_url": "https://github.com/Solizardking/Crust/issues/932",
       "references": [
+        "https://github.com/Solizardking/Crust/pull/960",
+        "https://github.com/Solizardking/Crust/issues/932#issuecomment-8157232436",
         "https://github.com/Solizardking/Crust/issues/932#issuecomment-8155260585"
       ],
       "reward_sol": 0.25,
       "slot_id": "PL-13",
-      "stage": "activated_pr_pending",
-      "status": "active",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
       "title": "Percolator reproducible evidence manifest"
     },
     {
@@ -2504,5 +2510,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-28T16:19:53Z"
+  "snapshot": "2026-12-28T16:42:04Z"
 }
