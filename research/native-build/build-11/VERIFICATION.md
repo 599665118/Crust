@@ -7,7 +7,7 @@ and fixed. It is written so a reviewer can see the work rather than take a claim
 
 | Command | Runs | Result |
 | --- | --- | --- |
-| `run_reservations.py --check` | 3 in a row before the review pass, 1 after the fixes below | `check OK: 29 cases, 10 accepted, 19 refused, model and reference agree` |
+| `run_reservations.py --check` | 3 in a row before the review pass, 1 after the fixes below, 1 after the wording fix below | `check OK: 29 cases, 22 status cases (7 accepted, 15 refused), 7 value comparisons, model and reference agree` |
 | `check_program_reservations.py --check` | 3 in a row | `check OK: good proved, two builds identical, four broken variants refused` |
 | `sweep_reservations.py --cases 2000` | 2 | `sweep OK: 2000 cases, model and reference agree, seed 20270106` |
 
@@ -65,6 +65,14 @@ carried a placeholder sha256. It was replaced with the value read from
 a pinned artifact is now stated in the pack. This is the defect class the IMP-07 and BUILD-06
 packs guarded against by generating prose from results, and it is worth writing down that the
 guard is needed.
+
+**D5 - the summary line called every case accept-or-refuse.** The maintainer's review pointed
+out that the README and PR summary described all 29 fixtures as accept/refuse cases. Only 22 of
+them return a status; the other 7 are value and overlap comparisons (`overlaps` returns a
+boolean, `held_units` returns a quantity) where accept/refuse has no meaning. Fixed in
+`run_reservations.py` (the results file now records `status_cases`, `accepted`, `refused`,
+`value_cases` and `value_functions` separately, schema bumped to v2), in `README.md`, and in the
+PR summary. The pinned results were regenerated, and both checks re-run afterwards.
 
 ## 5. Consistency audit
 

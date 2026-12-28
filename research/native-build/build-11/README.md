@@ -50,8 +50,12 @@ python3 research/native-build/build-11/check_program_reservations.py --part brok
 
 Model against the independent reference, 29 synthetic cases:
 
-- 29 cases, 10 accepted, 19 refused, every case agrees between the Crust model and the
-  reference (`results_reservations.json`).
+- 29 cases, every case agrees between the Crust model and the reference
+  (`results_reservations.json`), split by what the case returns:
+  - **22 status cases** (`request_status`, `reserve_status`, `return_status`, `held_status`):
+    **7 accepted, 15 refused**;
+  - **7 value and overlap comparisons** (`overlaps` returns a boolean, `held_units` returns a
+    quantity): no accept/refuse verdict applies, only equality against the reference.
 
 Bounded sweep, seed 20270106, 2000 generated cases leaning on the domain boundaries:
 

@@ -27,6 +27,8 @@ sys.path.insert(0, str(HERE))
 import reference_reservations as ref  # noqa: E402
 from compiler.interp import call, load_module  # noqa: E402
 
+STATUS_FNS = {"request_status", "reserve_status", "return_status", "held_status"}
+
 MODEL = HERE / "reservation_model.crust"
 FIXTURES = HERE / "fixtures_reservations.json"
 RESULTS = HERE / "results_reservations.json"
@@ -59,15 +61,20 @@ def build(module) -> dict:
         if not row["agree"]:
             problems.append(f"{case['id']}: model {model_value} != reference {ref_value}")
         rows.append(row)
-    accepted = sum(1 for r in rows if r["model"] == 0)
+    status_rows = [r for r in rows if r["fn"] in STATUS_FNS]
+    value_rows = [r for r in rows if r["fn"] not in STATUS_FNS]
+    accepted = sum(1 for r in status_rows if r["model"] == 0)
     return {
-        "schema": "native-build/build-11-results/v1",
+        "schema": "native-build/build-11-results/v2",
         "model_sha256": sha256(MODEL),
         "reference_sha256": sha256(HERE / "reference_reservations.py"),
         "fixtures_sha256": sha256(FIXTURES),
         "cases": len(rows),
+        "status_cases": len(status_rows),
         "accepted": accepted,
-        "refused": len(rows) - accepted,
+        "refused": len(status_rows) - accepted,
+        "value_cases": len(value_rows),
+        "value_functions": sorted({r["fn"] for r in value_rows}),
         "rows": rows,
         "problems": problems,
         "ok": not problems,
@@ -85,8 +92,9 @@ def main() -> int:
 
     if args.pin:
         RESULTS.write_text(text)
-        print(f"pinned {results['cases']} cases: {results['accepted']} accepted, "
-              f"{results['refused']} refused")
+        print(f"pinned {results['cases']} cases: {results['status_cases']} status cases "
+              f"({results['accepted']} accepted, {results['refused']} refused) and "
+              f"{results['value_cases']} value comparisons")
         return 0 if results["ok"] else 1
 
     if args.check:
@@ -99,8 +107,9 @@ def main() -> int:
             if RESULTS.read_text() != text:
                 print("results_reservations.json is stale or the model changed", file=sys.stderr)
             return 1
-        print(f"check OK: {results['cases']} cases, {results['accepted']} accepted, "
-              f"{results['refused']} refused, model and reference agree")
+        print(f"check OK: {results['cases']} cases, {results['status_cases']} status cases "
+              f"({results['accepted']} accepted, {results['refused']} refused), "
+              f"{results['value_cases']} value comparisons, model and reference agree")
         return 0
 
     print(text, end="")

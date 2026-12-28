@@ -1,12 +1,12 @@
 {
-  "accepted": 10,
+  "accepted": 7,
   "cases": 29,
   "fixtures_sha256": "30151a489ba626044048f16f08469851df6b4ebee495e58a6ee8950879c2f117",
   "model_sha256": "9f6074f97da39868f11b484c3c6f3fae8b5c8499b5681132fd5d02c0a7b3ebe2",
   "ok": true,
   "problems": [],
   "reference_sha256": "9d88b5f2a3c383900deca634a1b42a1df3bcc79e7333fc99be151b66e2e70f9b",
-  "refused": 19,
+  "refused": 15,
   "rows": [
     {
       "agree": true,
@@ -422,5 +422,11 @@
       "statement": "6"
     }
   ],
-  "schema": "native-build/build-11-results/v1"
+  "schema": "native-build/build-11-results/v2",
+  "status_cases": 22,
+  "value_cases": 7,
+  "value_functions": [
+    "held_units",
+    "overlaps"
+  ]
 }
