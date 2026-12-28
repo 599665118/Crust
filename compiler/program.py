@@ -203,6 +203,7 @@ class Program:
     functions: dict
     requires: list
     standalone: bool = False  # raw standalone ABI: no discriminators, one signer+writable account
+    has_instruction_arrays: bool = False  # experimental instruction-local subset
 
 
 def data_size(ins, kind, typ):
@@ -268,7 +269,7 @@ def is_program(source):
 
 
 class _Parser(Parser):
-    fixed_bytes = False  # function-module feature; sBPF lowering not implemented
+    fixed_bytes = True  # instruction-local fixed byte arrays; checked subset below
     bare_if = True
 
     def __init__(self, source):
@@ -629,7 +630,7 @@ class _Checker(_FnChecker):
                 typ = self._expr(s.expr, env, None)
                 if s.type_ann not in (None, typ):
                     self.fail(s, f"let {s.name!r} is annotated {s.type_ann} but has type {typ}")
-                if typ not in ("u64", "bool"):
+                if typ not in ("u64", "bool") and not (typ.startswith("[u8;") and isinstance(s.expr, A.ByteArray)):
                     self.fail(s, f"let {s.name!r} must hold u64 or bool, found {typ}")
                 if s.name in env or s.name in writable or any(s.name == a[0] for a in ins.accounts):
                     self.fail(s, f"the name {s.name!r} is already used")
@@ -784,9 +785,59 @@ def check_program(program):
     return program
 
 
+def _array_subset(program):
+    """Instruction-local literal arrays and scalar reads only; no ABI/fast/function arrays."""
+    found = False
+
+    def visit(node, allow=False):
+        nonlocal found
+        if isinstance(node, A.ByteArray):
+            found = True
+            if not allow:
+                raise CompileError("program byte arrays require a literal local binding", node.line, node.col)
+            for item in node.items:
+                visit(item)
+            return
+        if isinstance(node, A.ByteIndex):
+            found = True
+            if not isinstance(node.array, A.Ident):
+                raise CompileError("program byte index requires a named local array", node.line, node.col)
+            visit(node.index)
+            return
+        if isinstance(node, A.Node) and (node.typ or "").startswith("[u8;"):
+            raise CompileError("program byte arrays may only be read by index", node.line, node.col)
+        if isinstance(node, A.Let):
+            visit(node.expr, isinstance(node.expr, A.ByteArray))
+            return
+        children = vars(node).values() if isinstance(node, A.Node) else node if isinstance(node, (list, tuple)) else ()
+        for item in children:
+            visit(item)
+
+    for fn in program.functions.values():
+        if any(t.startswith("[u8;") for _, t in fn.params) or fn.ret_type.startswith("[u8;"):
+            raise CompileError("program functions cannot take or return byte arrays", fn.line, fn.col)
+        visit(fn.body)
+        if found:
+            raise CompileError("byte arrays are only supported in instruction bodies", fn.line, fn.col)
+    for decl in program.accounts.values():
+        for rule in decl.rules:
+            visit(rule)
+            if found:
+                raise CompileError("byte arrays are not supported in account rules", rule.line, rule.col)
+    for ins in program.instructions:
+        visit(ins.body)
+        # Scalar comparisons with local indexed reads are allowed in ensures.
+        visit(ins.ensures)
+    if found and (program.standalone or any(ins.fast for ins in program.instructions)):
+        raise CompileError("byte arrays are not supported in standalone or fast programs")
+    return found
+
+
 def parse_program(source):
     """Parse and check a ``program`` file."""
-    return check_program(_Parser(source).program())
+    program = check_program(_Parser(source).program())
+    program.has_instruction_arrays = _array_subset(program)
+    return program
 
 
 def idl(program):
