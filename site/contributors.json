@@ -1,6 +1,6 @@
 {
   "schema": "crust/contributor-directory/v1",
-  "snapshot": "2026-12-28T19:48:08Z",
+  "snapshot": "2026-12-28T19:51:45Z",
   "contributors": [
     {
       "github": "0sumTX",
@@ -1139,6 +1139,16 @@
           "references": [
             "https://github.com/Solizardking/Crust/pull/890",
             "https://github.com/Solizardking/Crust/issues/730#issuecomment-8122310619"
+          ]
+        },
+        {
+          "slot_id": "IMP-07",
+          "title": "Native Crust fictional pairs-market model",
+          "issue": "https://github.com/Solizardking/Crust/issues/1017",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/1017#issuecomment-8162380325"
           ]
         }
       ],
@@ -2441,6 +2451,16 @@
             "https://github.com/Solizardking/Crust/pull/737",
             "https://github.com/Solizardking/Crust/pull/737#issuecomment-8098230548",
             "https://github.com/Solizardking/Crust/issues/712#issuecomment-8097514484"
+          ]
+        },
+        {
+          "slot_id": "IMP-06",
+          "title": "Public pairs-market metadata catalog",
+          "issue": "https://github.com/Solizardking/Crust/issues/1016",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/1016#issuecomment-8162380030"
           ]
         }
       ],
