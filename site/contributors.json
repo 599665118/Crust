@@ -1,6 +1,6 @@
 {
   "schema": "crust/contributor-directory/v1",
-  "snapshot": "2026-12-28T15:13:58Z",
+  "snapshot": "2026-12-28T15:23:00Z",
   "contributors": [
     {
       "github": "0sumTX",
@@ -2107,9 +2107,11 @@
           "slot_id": "CV-02",
           "title": "Crust-native portable host interface and reproducibility",
           "issue": "https://github.com/Solizardking/Crust/issues/860",
-          "status": "active",
+          "status": "accepted",
           "reward_sol": 0.25,
           "references": [
+            "https://github.com/Solizardking/Crust/pull/874",
+            "https://github.com/Solizardking/Crust/pull/874#issuecomment-8155018913",
             "https://github.com/Solizardking/Crust/issues/860#issuecomment-8125483544"
           ]
         }
