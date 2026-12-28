@@ -12,7 +12,7 @@ sources or receipts merely to populate this directory.
 - [Z3 proof guide](../../docs/z3-proof-guide.md): supported program checks.
 - [Evidence sets](../../docs/evidence-set.md): separate model and program claims.
 - [Documentation index](../../docs/INDEX.md): all supported workflows.
-- [Program library](../../site/program-library.html): program discovery; a
+- [Proposed program library](https://github.com/Solizardking/Crust/pull/1043): program discovery; a
   catalog entry or interface-only adapter is not evidence of a full port.
 
 ## Selected proof and replay references
