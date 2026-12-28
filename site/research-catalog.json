@@ -1052,6 +1052,18 @@
       "title": "Independent Crust client assurance and Devnet readiness"
     },
     {
+      "contributor": "webski101",
+      "issue_url": "https://github.com/Solizardking/Crust/issues/955",
+      "references": [
+        "https://github.com/Solizardking/Crust/issues/955#issuecomment-8155131176"
+      ],
+      "reward_sol": 0.25,
+      "slot_id": "CV-04",
+      "stage": "activated_pr_pending",
+      "status": "active",
+      "title": "Crust-native state-journal integration"
+    },
+    {
       "contributor": "Arch1ve",
       "issue_url": "https://github.com/Solizardking/Crust/issues/811",
       "references": [
@@ -2448,5 +2460,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-28T15:23:00Z"
+  "snapshot": "2026-12-28T15:27:22Z"
 }
