@@ -1,7 +1,7 @@
 {
   "slot": "IMP-06",
-  "checks_total": 13,
-  "checks_passed": 13,
+  "checks_total": 14,
+  "checks_passed": 14,
   "fixtures_total": 5,
   "fixtures_passed": 5,
   "categories": 6,
@@ -11,6 +11,11 @@
   "checks": [
     {
       "check": "sources-have-pins-and-license-labels",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "current-docs-sources-have-content-hashes",
       "pass": true,
       "detail": ""
     },

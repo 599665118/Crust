@@ -27,6 +27,24 @@ Markdown versions exist by appending `.md` to page URLs (stated on each
 page). Short factual paraphrases are used; no documentation text is
 reproduced beyond brief terms.
 
+Content hashes (SHA-256 of the markdown version of each source above,
+captured 2026-12-28T20:49–20:52Z from current authorized public docs
+reads; hashes only, no documentation text copied; full values also in
+`catalog.json` as `content_sha256`):
+
+| Markdown source | SHA-256 |
+| --- | --- |
+| https://docs.imperial.trade/trading/markets.md | `d6c53dc2d4f8ca5c6d41b4f382323f5e436397e6d500d163be7daa3d1bad2392` |
+| https://docs.imperial.trade/trading/prices.md | `c783ae2a69f5b832b7a05f072cf5a4471605e161f3e1b54db20d8d5d4950dbd1` |
+| https://docs.imperial.trade/legal/glossary.md | `9c7a330d7a055c346f99a4129443584b75006a3c76763d14a6f6a958a4d0ca7e` |
+| https://docs.imperial.trade/developers/api.md | `d933b8ed1a43867f10f15297723f8f1b011430c1733e09090f4c569243b9ba77` |
+| https://docs.imperial.trade/llms.txt | `05cdb56e82c5f7fd9ab8ea3bc4ec641ad76c9acdf81db9dec38c7803c6e7e996` |
+
+The markets, prices and index hashes match the prior IMP-01 pins above.
+These hashes pin the documentation read; they do not verify current
+live availability or complete documentation coverage, which remain
+explicit unknowns below.
+
 ## Findings
 
 1. **Markets are perpetuals.** The markets page says Imperial lists 200+

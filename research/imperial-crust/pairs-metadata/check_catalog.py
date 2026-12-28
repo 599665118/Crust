@@ -7,6 +7,7 @@ exits non-zero on any failure. With --write-results it also rewrites
 results.json from the same computation.
 """
 import json
+import re
 import pathlib
 import sys
 
@@ -28,6 +29,10 @@ def main():
     source_ids = {s["id"] for s in catalog["sources"]}
     check("sources-have-pins-and-license-labels",
           all(s.get("version_pin") and s.get("license") for s in catalog["sources"]))
+    check("current-docs-sources-have-content-hashes",
+          all(re.fullmatch(r"[0-9a-f]{64}", s.get("content_sha256", ""))
+              and s.get("content_sha256_of") == s.get("markdown_url")
+              for s in catalog["sources"] if s["id"] != "prior-sources"))
     check("categories-reference-known-sources",
           all(c["source"] in source_ids for c in catalog["categories"]))
     check("every-category-availability-unknown-live",
