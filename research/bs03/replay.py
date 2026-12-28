@@ -117,7 +117,7 @@ def report():
         ).hexdigest(),
         "generated_python_bytes": len(GENERATED_PYTHON.encode()),
         "elf_binary_bytes": None,
-        "local_cu": "not-run: no ELF/SBF target in the compiler CLI at the base commit and no Solana toolchain or deployment used",
+        "local_cu": "not-run: this function-module benchmark uses Python backends only; no ELF/sBPF build, Solana toolchain, or deployment was used for it",
         "hand_cases": hand,
         "sizes": sizes,
         "negative_controls": _negative_controls(),

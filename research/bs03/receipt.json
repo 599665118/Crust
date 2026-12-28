@@ -106,7 +106,7 @@
     }
   },
   "issue": 951,
-  "local_cu": "not-run: no ELF/SBF target in the compiler CLI at the base commit and no Solana toolchain or deployment used",
+  "local_cu": "not-run: this function-module benchmark uses Python backends only; no ELF/sBPF build, Solana toolchain, or deployment was used for it",
   "negative_controls": {
     "double_replay_rejected": true,
     "swapped_order_rejected": true,

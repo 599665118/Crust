@@ -85,18 +85,25 @@ source is 964 bytes, SHA-256
 `aab7f1e38281edb035c771a22a2bf8e3c6f1edf56f110c7b385fcb719858d134`.
 Generated Python is 2375 bytes, SHA-256
 `9f21c6e9031190ce0c3d719be766df37c7ce0157d3eedfe35c840532c5dced49`;
-IR JSON (`--target ir-json`) is 12254 bytes. There is no ELF binary:
-the compiler CLI at the base commit offers python, ir-json,
-contract-ir, solidity, anchor, and lean targets, and no ELF/SBF
-target, so binary size beyond the generated artifacts above and local
-CU are **not-run**, not estimated. No Solana toolchain, deployment,
-signing, or broadcast was used.
+IR JSON (`--target ir-json`) is 12254 bytes. This is a function-module
+benchmark and it uses Python backends only (the repository interpreter
+and the generated-Python backend), so there is no ELF binary from this
+work: binary size beyond the generated artifacts above and local CU
+are **not-run**, not estimated. That is a statement about this
+benchmark's scope, not about what the compiler CLI can do elsewhere.
+No Solana toolchain, deployment, signing, or broadcast was used.
 
 ## Benchmark method and recorded raw results
 
 Setup is measured separately and kept out of the timed samples:
-fixture generation 2,738,412 ns, Crust module load 683,424 ns,
-generated-Python setup 1,129,492 ns in the recorded run. Each sample
+fixture generation 2,738,412 ns, Crust module load 683,424 ns, and
+execution of the already-generated Python source 1,129,492 ns in the
+recorded run (the generated source is produced at import time, so
+that figure measures executing it to build the backend, not
+generating it). Timing groups are sequential, not interleaved: for
+each size the variants are timed one after another in the order
+reference, crust-generated-python, crust-interp, so slow drift in
+machine load across a size group is not cancelled out. Each sample
 runs the whole workload enough times to cover roughly 20,000 steps
 (at least one full run), after 3 warmups, with 9 timed samples per
 variant and size. Raw sample nanoseconds for every cell are in
