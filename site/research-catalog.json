@@ -1029,12 +1029,14 @@
       "contributor": "webski101",
       "issue_url": "https://github.com/Solizardking/Crust/issues/860",
       "references": [
+        "https://github.com/Solizardking/Crust/pull/874",
+        "https://github.com/Solizardking/Crust/pull/874#issuecomment-8155018913",
         "https://github.com/Solizardking/Crust/issues/860#issuecomment-8125483544"
       ],
       "reward_sol": 0.25,
       "slot_id": "CV-02",
-      "stage": "activated_pr_pending",
-      "status": "active",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
       "title": "Crust-native portable host interface and reproducibility"
     },
     {
@@ -2446,5 +2448,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-28T15:13:58Z"
+  "snapshot": "2026-12-28T15:23:00Z"
 }
