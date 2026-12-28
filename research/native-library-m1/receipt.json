@@ -8,12 +8,14 @@
   ],
   "python_sha256": "9db8b162bdf4561018a0b47615427fe54a40c123bdda19d5ef105be666eca2e0",
   "results": {
+    "additional_ordinary_length_index_checks_per_python_backend": 65,
     "backends": [
       "interpreter",
       "generated-python",
       "generated Rust host executable"
     ],
-    "focused_tests": 3,
+    "compiler_tests": 17,
+    "focused_tests": 5,
     "ordinary_assertions_per_backend": 1024,
     "selected_regressions": 6
   },
@@ -21,8 +23,8 @@
   "schema": "native-library/m1/v1",
   "source_sha256": {
     "compiler/ast_nodes.py": "a59a2a75c247eab764f36acadfa9417d5c19fef21d3e2c9a1c2db074fa4480a0",
-    "compiler/codegen_lean.py": "c2e8e3792a5bcec1928b7e95c4ff8394d11276967af824ffd737d454bafd01b2",
-    "compiler/codegen_py.py": "67999ad7e1b998ce5748f5e7619b970f1131ae5a64d1eb34ce9273bbbdf2bec7",
+    "compiler/codegen_lean.py": "c8895f33568f25d6f5beb3d23d1a99de0d4a2bbde6429ae695eec81990d01b00",
+    "compiler/codegen_py.py": "449a0d974666e95ff1cdef8bceec1fa9ff92dcde1838500b2995d1d27b19711b",
     "compiler/codegen_rust.py": "0c34cc3ed1b12788c57b727297b00eb331fb81f70685e35f0363c313f8ca6c34",
     "compiler/interp.py": "575667053cfe508c9c4d0522071bcd4d23f3e6ee59e600a75774b9c759c68501",
     "compiler/ir.py": "1c6f9b85a7762448004fe32d7bc06329fa2f3c17001defb97dc5d478f035aecb",
@@ -32,9 +34,9 @@
     "compiler/spec.py": "456bde63904b13491b88aa8daa4430451e3a8e1896442769dab82305421c616d",
     "compiler/typecheck.py": "357e5dd98c711de03a1eb18ecf7f15cd34ca4051389a99d2f72c5e78aecea592",
     "docs/language.md": "e90495be3095751ac54687489d8b84ab9946718c00e32c6094d72ed3451f3f8f",
-    "research/native-library-m1/README.md": "2e5054d16248703f91fdbe22c595b6c3ccd570055d4e5933d1453042bd6ff8e3",
+    "research/native-library-m1/README.md": "84908a0e77cebe1061c176556929d224e54d91b2b1312f760f62999b808d72c5",
     "research/native-library-m1/host_replay.py": "a290ebb0ddb1970b9e98c305424ef559292fa23be47f6c8501f98fbc0677879c",
     "research/native-library-m1/inert_record.crust": "18e7abd49ab403a2b35df93cbd5a84da5bbcce1bae066a489db3f15b36afa496",
-    "research/native-library-m1/test_arrays.py": "86bd6115e0630b40b530ede55ca68c19ba7ca1ed73c782925c1858b8b8d562e9"
+    "research/native-library-m1/test_arrays.py": "a7dff8d1ef5b73627edb3e064245169d3e63bd08d2af5290fe162f1464d56a95"
   }
 }
