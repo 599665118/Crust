@@ -399,6 +399,16 @@
       "title": "Crust Bot: multilingual onboarding and parity audit"
     },
     {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/1038",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "BOT-06",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Crust Bot typed-data learning guide and offline examples"
+    },
+    {
       "contributor": "jefrinmsa",
       "issue_url": "https://github.com/Solizardking/Crust/issues/949",
       "references": [
@@ -641,6 +651,16 @@
       "stage": "activated_pr_pending",
       "status": "active",
       "title": "Native Builder: Reusable stdlib contribution or builder template"
+    },
+    {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/1037",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "BUILD-11",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Native fictional reservation lifecycle and typed data"
     },
     {
       "contributor": "chenyiheng162-byte",
@@ -2666,5 +2686,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-28T20:21:39Z"
+  "snapshot": "2026-12-28T20:52:03Z"
 }

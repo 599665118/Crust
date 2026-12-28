@@ -17,13 +17,13 @@ Last GitHub sync: 2026-12-26T04:45:27Z
 
 | Metric | Slots | Amount |
 | --- | ---: | ---: |
-| **Total pool** | 178 | **44.50 SOL** |
-| Available to earn (open, unclaimed) | 3 | 0.75 SOL |
+| **Total pool** | 180 | **45.00 SOL** |
+| Available to earn (open, unclaimed) | 5 | 1.25 SOL |
 | Claimed / active (in progress or awaiting review) | 54 | 13.50 SOL |
 | Accepted, awaiting payout | 121 | 30.25 SOL |
 | Paid out | 0 | 0.00 SOL |
 
-Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 44.50 SOL is still committed and unpaid.
+Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 45.00 SOL is still committed and unpaid.
 
 ## Slots
 
@@ -207,6 +207,8 @@ Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 44.5
 | `LIB-06` | [#1009](https://github.com/Solizardking/Crust/issues/1009) | Independent library compatibility and provenance replay | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
 | `IMP-08` | [#1018](https://github.com/Solizardking/Crust/issues/1018) | Crust Pairs Bot read-only prototype | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
 | `IMP-09` | [#1019](https://github.com/Solizardking/Crust/issues/1019) | Independent pairs model and bot evidence review | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
+| `BUILD-11` | [#1037](https://github.com/Solizardking/Crust/issues/1037) | Native fictional reservation lifecycle and typed data | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
+| `BOT-06` | [#1038](https://github.com/Solizardking/Crust/issues/1038) | Crust Bot typed-data learning guide and offline examples | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
 
 ## Live GitHub activity
 
@@ -339,6 +341,8 @@ Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 44.5
 | [#1017 IMP-07: Native Crust fictional pairs-market model](https://github.com/Solizardking/Crust/issues/1017) | open | 0 | — | — |
 | [#1018 IMP-08: Crust Pairs Bot read-only prototype](https://github.com/Solizardking/Crust/issues/1018) | open | 0 | — | — |
 | [#1019 IMP-09: Independent pairs model and bot evidence review](https://github.com/Solizardking/Crust/issues/1019) | open | 0 | — | — |
+| [#1037 Native fictional reservation lifecycle and typed data](https://github.com/Solizardking/Crust/issues/1037) | open | 0 | — | — |
+| [#1038 Crust Bot typed-data learning guide and offline examples](https://github.com/Solizardking/Crust/issues/1038) | open | 0 | — | — |
 | [crust-svm#3 [Bounty][Round 2] Cross-platform reproduction & leanchecker audit (0.25 SOL)](https://github.com/Solizardking/crust-svm/issues/3) | open | 17 | [@BobAshfordWorks](https://github.com/Solizardking/crust-svm/issues/3#issuecomment-8074342221) · 2026-12-25T19:15:14Z | [#9](https://github.com/Solizardking/crust-svm/pull/9) (open, @kevkaseeker-source), [#11](https://github.com/Solizardking/crust-svm/pull/11) (open, @boopy253), [#15](https://github.com/Solizardking/crust-svm/pull/15) (open, @1032311094) |
 | [crust-svm#4 [Bounty][Round 2] TCB audit of CrustSVM/Core.lean & CrustSVM/Frontend/Elab.lean (0.25 SOL)](https://github.com/Solizardking/crust-svm/issues/4) | closed | 12 | [@Solizardking](https://github.com/Solizardking/crust-svm/issues/4#issuecomment-8039517311) · 2026-12-24T16:29:42Z | [#10](https://github.com/Solizardking/crust-svm/pull/10) (open, @kevkaseeker-source), [#14](https://github.com/Solizardking/crust-svm/pull/14) (closed, @devtino2605), [#16](https://github.com/Solizardking/crust-svm/pull/16) (merged, @devtino2605) |
 | [crust-svm#5 [Bounty][Round 2] New real-world .crust program with proved ensures & LiteSVM replay (0.25 SOL)](https://github.com/Solizardking/crust-svm/issues/5) | open | 14 | [@TANGJIE-0212](https://github.com/Solizardking/crust-svm/issues/5#issuecomment-8060317519) · 2026-12-25T07:56:08Z | [#12](https://github.com/Solizardking/crust-svm/pull/12) (open, @boopy253), [#17](https://github.com/Solizardking/crust-svm/pull/17) (merged, @TANGJIE-0212) |
@@ -522,6 +526,8 @@ Linked PRs are pull requests that GitHub shows as cross-referenced from the issu
 - `IMP-07` (#1017): Owner-approved 0.25 SOL equivalent, unpaid and not escrowed; one active slot per contributor, prior activation, exact source pins, DCO and AI disclosure. Offline independent research only; no market execution, signing or deployment. Owner-approved activation after zero-active eligibility check and public fork confirmation; star self-attested. Await ledger merge; existing reward/deadline unchanged. Maintainer accepted merged scoped offline research contribution; unpaid. No claim opening or funds movement.
 - `IMP-08` (#1018): Owner-approved 0.25 SOL equivalent, unpaid and not escrowed; one active slot per contributor, prior activation, exact source pins, DCO and AI disclosure. Offline independent research only; no market execution, signing or deployment.
 - `IMP-09` (#1019): Owner-approved 0.25 SOL equivalent, unpaid and not escrowed; one active slot per contributor, prior activation, exact source pins, DCO and AI disclosure. Offline independent research only; no market execution, signing or deployment.
+- `BUILD-11` (#1037): Owner-approved 0.25 SOL equivalent unpaid, not escrowed. Explicit activation after public star/fork and zero-active slot verification; DCO, AI disclosure, independent review; offline fictional scope only. No live activity, signing, deployment, funds or claim opening.
+- `BOT-06` (#1038): Owner-approved 0.25 SOL equivalent unpaid, not escrowed. Explicit activation after public star/fork and zero-active slot verification; DCO, AI disclosure, independent review; offline fictional scope only. No live activity, signing, deployment, funds or claim opening.
 - `crust-svm-1` (crust-svm#3): Round 2 (crust-svm) slot based on crust-svm PR #2 (merged at 227bdf9); activated for 1032311094 9:57 AM ET Dec 24. PR pending. Deadline 2027-01-06.
 - `crust-svm-2` (crust-svm#4): Accepted: Solizardking/crust-svm PR #16 (commit e8641a3) squash-merged into main (merge commit 84ed3a740a61221d23dbaee4940d7f109395cf58). Independently verified: all 5 elaborator bugs reproduced on 227bdf9 and fixed on e8641a3, lake test 126/126, 1,700/1,700 LiteSVM replay vectors, all four example .so SHA-256 hashes match 227bdf9, CrustSVM.Audit and leanchecker clean (no new axioms, no sorry). Submit address at bounty.crust.trade/claim.
 - `crust-svm-3` (crust-svm#5): Accepted: Solizardking/crust-svm PR #17 at 86c636a. Checked on 227bdf9 and on main 84ed3a7: 14/14 obligations proved with no extra axioms, ELF hash matches, 640 replay vectors with 0 mismatches. PR not merged yet. Submit address at bounty.crust.trade/claim.
