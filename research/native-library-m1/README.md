@@ -10,4 +10,6 @@ From the repository root:
     python3 -B -m unittest discover -s research/native-library-m1 -v
     PYTHONPATH=. python3 -B research/native-library-m1/host_replay.py
 
-Observed 1,024 ordinary assertions each on the interpreter, generated Python, and generated Rust host executable (rustc 1.100.0); 3 targeted tests and 6 selected existing regressions passed. No sBPF executable or formal proof, no complete runtime coverage or production readiness claim. Rust replay requires an existing rustc installation.
+Observed 1,024 ordinary assertions each on the interpreter, generated Python, and generated Rust host executable (rustc 1.100.0); 5 targeted tests and all 17 compiler tests passed. No sBPF executable or formal proof, no complete runtime coverage or production readiness claim. Rust replay requires an existing rustc installation.
+
+Independent source review identified a scalar-string detection compatibility issue; it is corrected by checking typed AST fields, not string literal contents. The fixed-array IR nodes are additive experimental extensions to crust/ir/v1; downstream consumers require separate verification before stable release.
