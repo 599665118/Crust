@@ -1417,13 +1417,15 @@
       "title": "Reproducible top-50 Solana usage inventory"
     },
     {
-      "contributor": null,
+      "contributor": "franklin52448-max",
       "issue_url": "https://github.com/Solizardking/Crust/issues/1005",
-      "references": [],
+      "references": [
+        "https://github.com/Solizardking/Crust/issues/1005#issuecomment-8161507374"
+      ],
       "reward_sol": 0.25,
       "slot_id": "LIB-02",
-      "stage": "open_for_activation",
-      "status": "open",
+      "stage": "activated_pr_pending",
+      "status": "active",
       "title": "Solana core and SPL types library"
     },
     {
@@ -1437,23 +1439,27 @@
       "title": "DEX and AMM metadata adapters"
     },
     {
-      "contributor": null,
+      "contributor": "creasylol",
       "issue_url": "https://github.com/Solizardking/Crust/issues/1007",
-      "references": [],
+      "references": [
+        "https://github.com/Solizardking/Crust/issues/1007#issuecomment-8161507719"
+      ],
       "reward_sol": 0.25,
       "slot_id": "LIB-04",
-      "stage": "open_for_activation",
-      "status": "open",
+      "stage": "activated_pr_pending",
+      "status": "active",
       "title": "Routing and quote metadata library"
     },
     {
-      "contributor": null,
+      "contributor": "599665118",
       "issue_url": "https://github.com/Solizardking/Crust/issues/1008",
-      "references": [],
+      "references": [
+        "https://github.com/Solizardking/Crust/issues/1008#issuecomment-8161508052"
+      ],
       "reward_sol": 0.25,
       "slot_id": "LIB-05",
-      "stage": "open_for_activation",
-      "status": "open",
+      "stage": "activated_pr_pending",
+      "status": "active",
       "title": "Token and launchpad metadata library"
     },
     {
@@ -2600,5 +2606,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-28T19:11:31Z"
+  "snapshot": "2026-12-28T19:18:17Z"
 }
