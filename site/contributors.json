@@ -1,6 +1,6 @@
 {
   "schema": "crust/contributor-directory/v1",
-  "snapshot": "2026-12-28T16:42:04Z",
+  "snapshot": "2026-12-28T17:01:14Z",
   "contributors": [
     {
       "github": "0sumTX",
@@ -2243,10 +2243,22 @@
           "slot_id": "CV-04",
           "title": "Crust-native state-journal integration",
           "issue": "https://github.com/Solizardking/Crust/issues/955",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/963",
+            "https://github.com/Solizardking/Crust/issues/955#issuecomment-8157735058",
+            "https://github.com/Solizardking/Crust/issues/955#issuecomment-8155131176"
+          ]
+        },
+        {
+          "slot_id": "CV-05",
+          "title": "Crust client research: deterministic offline journal runner and restart receipts",
+          "issue": "https://github.com/Solizardking/Crust/issues/979",
           "status": "active",
           "reward_sol": 0.25,
           "references": [
-            "https://github.com/Solizardking/Crust/issues/955#issuecomment-8155131176"
+            "https://github.com/Solizardking/Crust/issues/979#issuecomment-8157763772"
           ]
         }
       ],

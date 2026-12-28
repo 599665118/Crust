@@ -5,7 +5,7 @@
   "payout_deadline": "2026-12-30",
   "payout_channel": "https://crust.trade/claim (automated claim form; no DMs)",
   "reward_note": "Each slot pays 0.25 SOL or the USDC equivalent on Solana mainnet-beta. Payout addresses are shared privately and never posted publicly.",
-  "updated_at": "2026-12-28T16:42:04Z",
+  "updated_at": "2026-12-28T17:01:14Z",
   "synced_at": "2026-12-26T04:45:27Z",
   "issues": {
     "108": {
@@ -3362,6 +3362,20 @@
       "last_comment": {
         "url": "https://github.com/Solizardking/Crust/issues/973#issuecomment-8156626807",
         "created_at": "2026-12-28T16:19:18Z",
+        "author": "Solizardking"
+      },
+      "linked_prs": []
+    },
+    "979": {
+      "title": "[Crust client research] CV-05: Deterministic offline journal runner and restart receipts (0.25 SOL)",
+      "url": "https://github.com/Solizardking/Crust/issues/979",
+      "state": "open",
+      "labels": [],
+      "comments": 1,
+      "updated_at": "2026-12-28T17:00:22Z",
+      "last_comment": {
+        "url": "https://github.com/Solizardking/Crust/issues/979#issuecomment-8157763772",
+        "created_at": "2026-12-28T17:00:22Z",
         "author": "Solizardking"
       },
       "linked_prs": []
@@ -7787,21 +7801,23 @@
       "contributor": "webski101",
       "contributor_id": 141886037,
       "contributor_x": null,
-      "status": "active",
-      "stage": "activated_pr_pending",
+      "status": "accepted",
+      "stage": "accepted_awaiting_address",
       "reward_sol": 0.25,
       "reward_usdc_equivalent": false,
       "reward_label": "0.25 SOL",
       "deadline": "2027-01-06",
       "activated_at": "2026-12-28T15:26:31Z",
-      "accepted_at": null,
+      "accepted_at": "2026-12-28T16:59:19Z",
       "tx_signature": null,
       "paid_at": null,
       "paid_asset": null,
       "paid_amount": null,
       "note": "Owner-approved 0.25 SOL commitment, not escrowed or paid. One active slot following CV-02 acceptance; previous work and claims separate. DCO and AI disclosure. No live deployment, signing, or funds.",
       "claim_require_star_and_fork": true,
-      "activation_comment_url": "https://github.com/Solizardking/Crust/issues/955#issuecomment-8155131176"
+      "activation_comment_url": "https://github.com/Solizardking/Crust/issues/955#issuecomment-8155131176",
+      "acceptance_comment_url": "https://github.com/Solizardking/Crust/issues/955#issuecomment-8157735058",
+      "pr_url": "https://github.com/Solizardking/Crust/pull/963"
     },
     {
       "slot_id": "CPP-METAL-02",
@@ -7856,6 +7872,32 @@
       "note": "Owner-approved 0.25 SOL, not escrowed or paid. Sole active slot after CPP-METAL-02 acceptance. Synthetic offline research; no signing or deployment.",
       "claim_require_star_and_fork": true,
       "activation_comment_url": "https://github.com/Solizardking/Crust/issues/973#issuecomment-8156626807"
+    },
+    {
+      "slot_id": "CV-05",
+      "issue": 979,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/979",
+      "round": 23,
+      "title": "Crust client research: deterministic offline journal runner and restart receipts",
+      "scope": "Standalone fictional local state-journal runner, clean restart parity against an independent reference, reproducible builds and receipts; ordinary synthetic inputs only. No network, transactions, signing or deployment.",
+      "contributor": "webski101",
+      "contributor_id": 141886037,
+      "contributor_x": null,
+      "status": "active",
+      "stage": "activated_pr_pending",
+      "reward_sol": 0.25,
+      "reward_usdc_equivalent": false,
+      "reward_label": "0.25 SOL",
+      "deadline": "2027-01-06",
+      "activated_at": "2026-12-28T17:00:22Z",
+      "accepted_at": null,
+      "tx_signature": null,
+      "paid_at": null,
+      "paid_asset": null,
+      "paid_amount": null,
+      "note": "Owner-approved separate 0.25 SOL, unpaid. Sole active slot after CV-04 acceptance; offline fictional research, not validator readiness. DCO and AI disclosure.",
+      "claim_require_star_and_fork": true,
+      "activation_comment_url": "https://github.com/Solizardking/Crust/issues/979#issuecomment-8157763772"
     }
   ],
   "sync_source": "github:Solizardking/Crust"
