@@ -1,6 +1,6 @@
 {
   "schema": "crust/contributor-directory/v1",
-  "snapshot": "2026-12-28T15:31:50Z",
+  "snapshot": "2026-12-28T16:00:16Z",
   "contributors": [
     {
       "github": "0sumTX",
@@ -744,6 +744,22 @@
             "https://github.com/Solizardking/Crust/pull/486",
             "https://github.com/Solizardking/Crust/pull/486#issuecomment-8071621825",
             "https://github.com/Solizardking/Crust/issues/444#issuecomment-8058480930"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "dogsme",
+      "bounties": [
+        {
+          "slot_id": "DEFAI-04",
+          "title": "DeFAI: LP accounting and reward distribution",
+          "issue": "https://github.com/Solizardking/Crust/issues/814",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/814#issuecomment-8156051645"
           ]
         }
       ],
@@ -1906,6 +1922,22 @@
       "community_entries": []
     },
     {
+      "github": "tabitha45567-lgtm",
+      "bounties": [
+        {
+          "slot_id": "BS-03",
+          "title": "Crust × Blueshift research: Matched local weight-summary benchmark methodology",
+          "issue": "https://github.com/Solizardking/Crust/issues/951",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/951#issuecomment-8156052063"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
       "github": "tamagoxx",
       "bounties": [
         {
@@ -1996,10 +2028,22 @@
           "slot_id": "CPP-METAL-01",
           "title": "Crust.cpp Metal: tiled shared-prefix attention experiment",
           "issue": "https://github.com/Solizardking/Crust/issues/942",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/962",
+            "https://github.com/Solizardking/Crust/pull/962#issuecomment-8155970252",
+            "https://github.com/Solizardking/Crust/issues/942#issuecomment-8155259840"
+          ]
+        },
+        {
+          "slot_id": "CPP-METAL-02",
+          "title": "Crust.cpp Metal: multi-head synthetic attention comparison",
+          "issue": "https://github.com/Solizardking/Crust/issues/966",
           "status": "active",
           "reward_sol": 0.25,
           "references": [
-            "https://github.com/Solizardking/Crust/issues/942#issuecomment-8155259840"
+            "https://github.com/Solizardking/Crust/issues/966#issuecomment-8155977933"
           ]
         }
       ],
