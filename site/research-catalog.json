@@ -1395,12 +1395,14 @@
       "contributor": "Jarvis-184",
       "issue_url": "https://github.com/Solizardking/Crust/issues/1017",
       "references": [
+        "https://github.com/Solizardking/Crust/pull/1025",
+        "https://github.com/Solizardking/Crust/issues/1017#issuecomment-8162670732",
         "https://github.com/Solizardking/Crust/issues/1017#issuecomment-8162380325"
       ],
       "reward_sol": 0.25,
       "slot_id": "IMP-07",
-      "stage": "activated_pr_pending",
-      "status": "active",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
       "title": "Native Crust fictional pairs-market model"
     },
     {
@@ -1466,12 +1468,14 @@
       "contributor": "franklin52448-max",
       "issue_url": "https://github.com/Solizardking/Crust/issues/1005",
       "references": [
+        "https://github.com/Solizardking/Crust/pull/1021",
+        "https://github.com/Solizardking/Crust/issues/1005#issuecomment-8162669876",
         "https://github.com/Solizardking/Crust/issues/1005#issuecomment-8161507374"
       ],
       "reward_sol": 0.25,
       "slot_id": "LIB-02",
-      "stage": "activated_pr_pending",
-      "status": "active",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
       "title": "Solana core and SPL types library"
     },
     {
@@ -1502,12 +1506,14 @@
       "contributor": "599665118",
       "issue_url": "https://github.com/Solizardking/Crust/issues/1008",
       "references": [
+        "https://github.com/Solizardking/Crust/pull/1014",
+        "https://github.com/Solizardking/Crust/issues/1008#issuecomment-8162670393",
         "https://github.com/Solizardking/Crust/issues/1008#issuecomment-8161508052"
       ],
       "reward_sol": 0.25,
       "slot_id": "LIB-05",
-      "stage": "activated_pr_pending",
-      "status": "active",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
       "title": "Token and launchpad metadata library"
     },
     {
@@ -2656,5 +2662,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-28T19:51:45Z"
+  "snapshot": "2026-12-28T20:03:20Z"
 }
