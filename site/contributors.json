@@ -1,6 +1,6 @@
 {
   "schema": "crust/contributor-directory/v1",
-  "snapshot": "2026-12-28T17:12:40Z",
+  "snapshot": "2026-12-28T17:28:58Z",
   "contributors": [
     {
       "github": "0sumTX",
@@ -616,9 +616,11 @@
           "slot_id": "BOT-05",
           "title": "Crust Bot: multilingual onboarding and parity audit",
           "issue": "https://github.com/Solizardking/Crust/issues/668",
-          "status": "active",
+          "status": "accepted",
           "reward_sol": 0.25,
           "references": [
+            "https://github.com/Solizardking/Crust/pull/976",
+            "https://github.com/Solizardking/Crust/issues/668#issuecomment-8158407246",
             "https://github.com/Solizardking/Crust/issues/668#issuecomment-8154604510"
           ]
         }
@@ -758,9 +760,11 @@
           "slot_id": "DEFAI-04",
           "title": "DeFAI: LP accounting and reward distribution",
           "issue": "https://github.com/Solizardking/Crust/issues/814",
-          "status": "active",
+          "status": "accepted",
           "reward_sol": 0.25,
           "references": [
+            "https://github.com/Solizardking/Crust/pull/971",
+            "https://github.com/Solizardking/Crust/issues/814#issuecomment-8158549576",
             "https://github.com/Solizardking/Crust/issues/814#issuecomment-8156051645"
           ]
         }
@@ -810,6 +814,16 @@
             "https://github.com/Solizardking/Crust/pull/789",
             "https://github.com/Solizardking/Crust/pull/789#issuecomment-8122313915",
             "https://github.com/Solizardking/Crust/issues/766#issuecomment-8099863803"
+          ]
+        },
+        {
+          "slot_id": "DEFAI-07",
+          "title": "DeFAI: reBase public evidence and exit assurance",
+          "issue": "https://github.com/Solizardking/Crust/issues/820",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/820#issuecomment-8158515282"
           ]
         }
       ],
@@ -2068,9 +2082,11 @@
           "slot_id": "CPP-METAL-03",
           "title": "Crust.cpp Metal: multi-head isolation and tail-latency repeatability",
           "issue": "https://github.com/Solizardking/Crust/issues/973",
-          "status": "active",
+          "status": "accepted",
           "reward_sol": 0.25,
           "references": [
+            "https://github.com/Solizardking/Crust/pull/975",
+            "https://github.com/Solizardking/Crust/issues/973#issuecomment-8158549971",
             "https://github.com/Solizardking/Crust/issues/973#issuecomment-8156626807"
           ]
         }
