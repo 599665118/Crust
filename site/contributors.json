@@ -1,6 +1,6 @@
 {
   "schema": "crust/contributor-directory/v1",
-  "snapshot": "2026-12-28T15:23:00Z",
+  "snapshot": "2026-12-28T15:27:22Z",
   "contributors": [
     {
       "github": "0sumTX",
@@ -2113,6 +2113,16 @@
             "https://github.com/Solizardking/Crust/pull/874",
             "https://github.com/Solizardking/Crust/pull/874#issuecomment-8155018913",
             "https://github.com/Solizardking/Crust/issues/860#issuecomment-8125483544"
+          ]
+        },
+        {
+          "slot_id": "CV-04",
+          "title": "Crust-native state-journal integration",
+          "issue": "https://github.com/Solizardking/Crust/issues/955",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/955#issuecomment-8155131176"
           ]
         }
       ],
