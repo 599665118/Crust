@@ -1,6 +1,6 @@
 {
   "schema": "crust/contributor-directory/v1",
-  "snapshot": "2026-12-28T14:46:27Z",
+  "snapshot": "2026-12-28T14:54:11Z",
   "contributors": [
     {
       "github": "0sumTX",
@@ -453,6 +453,16 @@
             "https://github.com/Solizardking/Crust/pull/660",
             "https://github.com/Solizardking/Crust/pull/660#issuecomment-8085141248",
             "https://github.com/Solizardking/Crust/issues/512#issuecomment-8073226720"
+          ]
+        },
+        {
+          "slot_id": "SVM-EVIDENCE-01",
+          "title": "Crust-SVM: independent receipt identity and proof evidence review",
+          "issue": "https://github.com/Solizardking/crust-svm/issues/25",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/crust-svm/issues/25#issuecomment-8154176630"
           ]
         }
       ],
