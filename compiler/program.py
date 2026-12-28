@@ -268,6 +268,7 @@ def is_program(source):
 
 
 class _Parser(Parser):
+    fixed_bytes = False  # function-module feature; sBPF lowering not implemented
     bare_if = True
 
     def __init__(self, source):
