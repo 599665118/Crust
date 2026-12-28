@@ -428,12 +428,14 @@
       "contributor": "tabitha45567-lgtm",
       "issue_url": "https://github.com/Solizardking/Crust/issues/951",
       "references": [
+        "https://github.com/Solizardking/Crust/pull/977",
+        "https://github.com/Solizardking/Crust/issues/951#issuecomment-8162282947",
         "https://github.com/Solizardking/Crust/issues/951#issuecomment-8156052063"
       ],
       "reward_sol": 0.25,
       "slot_id": "BS-03",
-      "stage": "activated_pr_pending",
-      "status": "active",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
       "title": "Crust × Blueshift research: Matched local weight-summary benchmark methodology"
     },
     {
@@ -1469,13 +1471,15 @@
       "title": "Solana core and SPL types library"
     },
     {
-      "contributor": null,
+      "contributor": "tabitha45567-lgtm",
       "issue_url": "https://github.com/Solizardking/Crust/issues/1006",
-      "references": [],
+      "references": [
+        "https://github.com/Solizardking/Crust/issues/1006#issuecomment-8162286756"
+      ],
       "reward_sol": 0.25,
       "slot_id": "LIB-03",
-      "stage": "open_for_activation",
-      "status": "open",
+      "stage": "activated_pr_pending",
+      "status": "active",
       "title": "DEX and AMM metadata adapters"
     },
     {
@@ -1692,12 +1696,14 @@
       "contributor": "gkoike-mainu",
       "issue_url": "https://github.com/Solizardking/Crust/issues/760",
       "references": [
+        "https://github.com/Solizardking/Crust/pull/934",
+        "https://github.com/Solizardking/Crust/issues/760#issuecomment-8162282502",
         "https://github.com/Solizardking/Crust/issues/760#issuecomment-8103312396"
       ],
       "reward_sol": 0.25,
       "slot_id": "PERPS-02",
-      "stage": "activated_pr_pending",
-      "status": "active",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
       "title": "Crust Perps: fictional accounting parity"
     },
     {
@@ -2646,5 +2652,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-28T19:31:15Z"
+  "snapshot": "2026-12-28T19:48:08Z"
 }

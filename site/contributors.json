@@ -1,6 +1,6 @@
 {
   "schema": "crust/contributor-directory/v1",
-  "snapshot": "2026-12-28T19:31:15Z",
+  "snapshot": "2026-12-28T19:48:08Z",
   "contributors": [
     {
       "github": "0sumTX",
@@ -1064,9 +1064,11 @@
           "slot_id": "PERPS-02",
           "title": "Crust Perps: fictional accounting parity",
           "issue": "https://github.com/Solizardking/Crust/issues/760",
-          "status": "active",
+          "status": "accepted",
           "reward_sol": 0.25,
           "references": [
+            "https://github.com/Solizardking/Crust/pull/934",
+            "https://github.com/Solizardking/Crust/issues/760#issuecomment-8162282502",
             "https://github.com/Solizardking/Crust/issues/760#issuecomment-8103312396"
           ]
         }
@@ -1988,10 +1990,22 @@
           "slot_id": "BS-03",
           "title": "Crust × Blueshift research: Matched local weight-summary benchmark methodology",
           "issue": "https://github.com/Solizardking/Crust/issues/951",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/977",
+            "https://github.com/Solizardking/Crust/issues/951#issuecomment-8162282947",
+            "https://github.com/Solizardking/Crust/issues/951#issuecomment-8156052063"
+          ]
+        },
+        {
+          "slot_id": "LIB-03",
+          "title": "DEX and AMM metadata adapters",
+          "issue": "https://github.com/Solizardking/Crust/issues/1006",
           "status": "active",
           "reward_sol": 0.25,
           "references": [
-            "https://github.com/Solizardking/Crust/issues/951#issuecomment-8156052063"
+            "https://github.com/Solizardking/Crust/issues/1006#issuecomment-8162286756"
           ]
         }
       ],
