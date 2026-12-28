@@ -22,6 +22,7 @@ Agents onboarding to this preview should fetch [CRUST.md](../CRUST.md)
 - [Your first checked program, in five minutes](FIVE-MINUTES.md): compile it, prove its rules, break one and keep the receipt.
 - [SDK](../sdk/README.md): Python and TypeScript, with examples for payments, token accounting and agent policy.
 - [Evidence catalog](../evidence/catalog/README.md): every recorded result, who checked it, and how to add one.
+- [Solana proof directory](../proofs/solana/README.md): navigate scoped model, bytecode and runtime evidence without duplicating the catalog.
 - [Evidence sets](evidence-set.md): a draft format that keeps a model proof and a program proof in one file, and apart.
 - [Crust proofs with Z3](z3-proof-guide.md): plain-English explanation, proof status, and offline replay without Lean.
 - [Release checklist](../RELEASE-CHECKLIST.md): what must pass before v0.1, and how it is published.
