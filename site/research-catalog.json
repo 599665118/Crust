@@ -1093,13 +1093,27 @@
       "contributor": "webski101",
       "issue_url": "https://github.com/Solizardking/Crust/issues/955",
       "references": [
+        "https://github.com/Solizardking/Crust/pull/963",
+        "https://github.com/Solizardking/Crust/issues/955#issuecomment-8157735058",
         "https://github.com/Solizardking/Crust/issues/955#issuecomment-8155131176"
       ],
       "reward_sol": 0.25,
       "slot_id": "CV-04",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
+      "title": "Crust-native state-journal integration"
+    },
+    {
+      "contributor": "webski101",
+      "issue_url": "https://github.com/Solizardking/Crust/issues/979",
+      "references": [
+        "https://github.com/Solizardking/Crust/issues/979#issuecomment-8157763772"
+      ],
+      "reward_sol": 0.25,
+      "slot_id": "CV-05",
       "stage": "activated_pr_pending",
       "status": "active",
-      "title": "Crust-native state-journal integration"
+      "title": "Crust client research: deterministic offline journal runner and restart receipts"
     },
     {
       "contributor": "Arch1ve",
@@ -2510,5 +2524,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-28T16:42:04Z"
+  "snapshot": "2026-12-28T17:01:14Z"
 }
