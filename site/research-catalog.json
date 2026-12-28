@@ -402,12 +402,14 @@
       "contributor": "creasylol",
       "issue_url": "https://github.com/Solizardking/Crust/issues/1038",
       "references": [
+        "https://github.com/Solizardking/Crust/pull/1074",
+        "https://github.com/Solizardking/Crust/issues/1038#issuecomment-8168388851",
         "https://github.com/Solizardking/Crust/issues/1038#issuecomment-8164752360"
       ],
       "reward_sol": 0.25,
       "slot_id": "BOT-06",
-      "stage": "activated_pr_pending",
-      "status": "active",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
       "title": "Crust Bot typed-data learning guide and offline examples"
     },
     {
@@ -658,12 +660,14 @@
       "contributor": "Jarvis-184",
       "issue_url": "https://github.com/Solizardking/Crust/issues/1037",
       "references": [
+        "https://github.com/Solizardking/Crust/pull/1072",
+        "https://github.com/Solizardking/Crust/issues/1037#issuecomment-8168388543",
         "https://github.com/Solizardking/Crust/issues/1037#issuecomment-8165735990"
       ],
       "reward_sol": 0.25,
       "slot_id": "BUILD-11",
-      "stage": "activated_pr_pending",
-      "status": "active",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
       "title": "Native fictional reservation lifecycle and typed data"
     },
     {
@@ -2708,5 +2712,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-28T23:34:23Z"
+  "snapshot": "2026-12-28T23:56:12Z"
 }
