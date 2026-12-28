@@ -21,6 +21,24 @@ class Arrays(unittest.TestCase):
                 self.assertEqual(interp.call(m, fn, *args), expect)
                 self.assertEqual(env[fn](*args), expect)
 
+    def test_scalar_string_does_not_enable_array_helpers(self):
+        m = interp.load_module('fn s() -> str { "[u8;literal]" }')
+        out = generate_python(m, {})
+        self.assertNotIn('def __crust_bytes(', out)
+        env = {}; exec(out, env)
+        self.assertEqual(env['s'](), '[u8;literal]')
+
+    def test_ordinary_full_lengths(self):
+        for n in (1, 64):
+            source = f'fn read(a: [u8; {n}], i: u64) -> u64 {{ a[i] }} fn same(a: [u8;{n}], b: [u8;{n}]) -> bool {{ a == b }}'
+            m = interp.load_module(source); env = {}; exec(generate_python(m, {}), env)
+            a = tuple(range(n)); b = tuple([255] * n)
+            for i in range(n):
+                self.assertEqual(interp.call(m, 'read', a, i), i)
+                self.assertEqual(env['read'](a, i), i)
+            self.assertFalse(interp.call(m, 'same', a, b))
+            self.assertFalse(env['same'](a,b))
+
     def test_typed_ir(self):
         m = parse_source(SOURCE)
         ir = lower_module(m, check_module(m))
