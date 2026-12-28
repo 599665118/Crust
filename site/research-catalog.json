@@ -421,13 +421,15 @@
       "title": "Crust × Blueshift research: Independent fictional weight-model proof evidence"
     },
     {
-      "contributor": null,
+      "contributor": "tabitha45567-lgtm",
       "issue_url": "https://github.com/Solizardking/Crust/issues/951",
-      "references": [],
+      "references": [
+        "https://github.com/Solizardking/Crust/issues/951#issuecomment-8156052063"
+      ],
       "reward_sol": 0.25,
       "slot_id": "BS-03",
-      "stage": "open_for_activation",
-      "status": "open",
+      "stage": "activated_pr_pending",
+      "status": "active",
       "title": "Crust × Blueshift research: Matched local weight-summary benchmark methodology"
     },
     {
@@ -909,13 +911,27 @@
       "contributor": "TANGJIE-0212",
       "issue_url": "https://github.com/Solizardking/Crust/issues/942",
       "references": [
+        "https://github.com/Solizardking/Crust/pull/962",
+        "https://github.com/Solizardking/Crust/pull/962#issuecomment-8155970252",
         "https://github.com/Solizardking/Crust/issues/942#issuecomment-8155259840"
       ],
       "reward_sol": 0.25,
       "slot_id": "CPP-METAL-01",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
+      "title": "Crust.cpp Metal: tiled shared-prefix attention experiment"
+    },
+    {
+      "contributor": "TANGJIE-0212",
+      "issue_url": "https://github.com/Solizardking/Crust/issues/966",
+      "references": [
+        "https://github.com/Solizardking/Crust/issues/966#issuecomment-8155977933"
+      ],
+      "reward_sol": 0.25,
+      "slot_id": "CPP-METAL-02",
       "stage": "activated_pr_pending",
       "status": "active",
-      "title": "Crust.cpp Metal: tiled shared-prefix attention experiment"
+      "title": "Crust.cpp Metal: multi-head synthetic attention comparison"
     },
     {
       "contributor": "creasylol",
@@ -1108,13 +1124,15 @@
       "title": "DeFAI: Raydium and Orca farm discovery and provenance"
     },
     {
-      "contributor": null,
+      "contributor": "dogsme",
       "issue_url": "https://github.com/Solizardking/Crust/issues/814",
-      "references": [],
+      "references": [
+        "https://github.com/Solizardking/Crust/issues/814#issuecomment-8156051645"
+      ],
       "reward_sol": 0.25,
       "slot_id": "DEFAI-04",
-      "stage": "open_for_activation",
-      "status": "open",
+      "stage": "activated_pr_pending",
+      "status": "active",
       "title": "DeFAI: LP accounting and reward distribution"
     },
     {
@@ -2472,5 +2490,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-28T15:31:50Z"
+  "snapshot": "2026-12-28T16:00:16Z"
 }
