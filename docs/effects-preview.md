@@ -14,7 +14,8 @@ propagates effects through the call graph until a fixed point. An empty
 only reports. It is conservative about branches, even unreachable ones.
 
 This is a working static analysis preview, not a complete language-level effect
-system. It does not analyze policy, contract, or program source forms, FFI,
+system. It explicitly refuses fixed-byte arrays until their effects are modeled.
+It does not analyze policy, contract, or program source forms, FFI,
 allocation, borrowing, network or storage capabilities, or prove termination
 or memory safety. Empty effects mean only that the listed syntactic effects
 were not found. No runtime or proof receipt semantics are changed.

@@ -23,6 +23,10 @@ def summarize(source):
     calls = {name: set() for name in functions}
 
     def walk(node, name):
+        if isinstance(node, (A.ByteArray, A.ByteIndex)) or (
+            isinstance(node, A.Node) and (node.typ or "").startswith("[u8;")
+        ):
+            raise CompileError("effects preview does not support fixed byte arrays", node.line, node.col)
         if isinstance(node, A.BinOp) and node.op in {"+", "-", "*", "/", "%"}:
             direct[name].add("checked-arithmetic")
         if isinstance(node, A.Call):
@@ -44,6 +48,8 @@ def summarize(source):
                 walk(value, name)
 
     for name, fn in functions.items():
+        if any(t.startswith("[u8;") for _, t in fn.params) or fn.ret_type.startswith("[u8;"):
+            raise CompileError("effects preview does not support fixed byte arrays", fn.line, fn.col)
         walk(fn.body, name)
     # Mark every function whose call graph reaches itself, including mutual recursion.
     for name in functions:

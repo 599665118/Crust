@@ -30,6 +30,14 @@ class EffectsPreview(unittest.TestCase):
         with self.assertRaises(CompileError):
             summarize("fn a(x: bool) -> u64 { x }")
 
+    def test_array_outside_scalar_scope(self):
+        for source in ("fn first(a: [u8;2], i: u64) -> u64 { a[i] }",
+                       "fn make(x: u64) -> [u8;1] { [x] }",
+                       "fn first(x: u64) -> u64 { let a: [u8;1] = [x]; a[0] }"):
+            with self.subTest(source=source):
+                with self.assertRaisesRegex(CompileError, "does not support fixed byte arrays"):
+                    summarize(source)
+
     def test_budget(self):
         with TemporaryDirectory() as temp:
             p = Path(temp) / "test.crust"
