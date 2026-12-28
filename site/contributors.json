@@ -1,6 +1,6 @@
 {
   "schema": "crust/contributor-directory/v1",
-  "snapshot": "2026-12-28T17:01:14Z",
+  "snapshot": "2026-12-28T17:12:40Z",
   "contributors": [
     {
       "github": "0sumTX",
@@ -998,6 +998,16 @@
             "https://github.com/Solizardking/Crust/pull/961",
             "https://github.com/Solizardking/Crust/issues/931#issuecomment-8157232785",
             "https://github.com/Solizardking/Crust/issues/931#issuecomment-8155260168"
+          ]
+        },
+        {
+          "slot_id": "PL-14",
+          "title": "Percolator promise-driven Crust verification research",
+          "issue": "https://github.com/Solizardking/Crust/issues/933",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/933#issuecomment-8158075598"
           ]
         }
       ],
