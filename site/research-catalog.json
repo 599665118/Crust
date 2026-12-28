@@ -1718,13 +1718,15 @@
       "title": "Percolator reproducible evidence manifest"
     },
     {
-      "contributor": null,
+      "contributor": "GalleylaCryptoCurrancy",
       "issue_url": "https://github.com/Solizardking/Crust/issues/933",
-      "references": [],
+      "references": [
+        "https://github.com/Solizardking/Crust/issues/933#issuecomment-8158075598"
+      ],
       "reward_sol": 0.25,
       "slot_id": "PL-14",
-      "stage": "open_for_activation",
-      "status": "open",
+      "stage": "activated_pr_pending",
+      "status": "active",
       "title": "Percolator promise-driven Crust verification research"
     },
     {
@@ -2524,5 +2526,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-28T17:01:14Z"
+  "snapshot": "2026-12-28T17:12:40Z"
 }
