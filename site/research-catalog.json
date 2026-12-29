@@ -1152,6 +1152,16 @@
       "title": "Crust client research: deterministic offline journal runner and restart receipts"
     },
     {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/1108",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "CV-EVID-01",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Independent validator qualification evidence review"
+    },
+    {
       "contributor": "Arch1ve",
       "issue_url": "https://github.com/Solizardking/Crust/issues/811",
       "references": [
@@ -1264,6 +1274,16 @@
       "stage": "activated_pr_pending",
       "status": "active",
       "title": "Indonesian README and getting started translation"
+    },
+    {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/992",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "DOCS-ID-02",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Indonesian FIRST-PROGRAM translation"
     },
     {
       "contributor": "EL2244",
@@ -1906,6 +1926,16 @@
       "stage": "activated_pr_pending",
       "status": "active",
       "title": "Percolator promise-driven Crust verification research"
+    },
+    {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/1107",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "PO-CONF-01",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Percolator × Crust fictional observation conformance"
     },
     {
       "contributor": "rjrajput-web3",
@@ -2716,5 +2746,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-29T00:28:33Z"
+  "snapshot": "2026-12-29T13:48:18Z"
 }
