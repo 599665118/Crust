@@ -14,7 +14,7 @@ header img{display:block;height:22px;width:119px}
 .pill{display:inline-flex;align-items:center;gap:8px;margin:0;padding:5px 12px;border:1px solid var(--line-strong);border-radius:999px;background:#000;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
 .pill i{width:7px;height:7px;border-radius:50%;background:var(--bad)}
 .pill[data-state=following] i{background:var(--ok);animation:pulse 2s ease-in-out infinite}
-.pill[data-state=behind] i{background:var(--warn)}
+.pill[data-state=behind] i,.pill[data-state=waiting] i{background:var(--warn)}
 @keyframes pulse{50%{opacity:.35}}
 @media (prefers-reduced-motion:reduce){.pill i{animation:none!important}}
 h1{margin:18px 0 12px;font-size:clamp(36px,5.6vw,64px);line-height:1.04;letter-spacing:-.04em}

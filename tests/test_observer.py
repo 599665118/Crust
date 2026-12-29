@@ -222,6 +222,39 @@ class ObserverTest(unittest.TestCase):
         self.assertEqual((observer.status["slot"], observer.status["gaps"]), (7000, 1))
         self.assertLess(len(observer.ledger.hashes), 5)
 
+    def test_a_block_that_does_not_fit_is_never_skipped(self):
+        blocks = chain(7000)
+        good, blocks[1003] = blocks[1003], blocks[1003] | {"previousBlockhash": str(block_hash(1))}
+        rpc = Fake(blocks, tip=1001)
+        observer = self.observer(rpc)
+        self.follow(observer)
+        for tip in (1005, 7000):
+            rpc.tip = tip
+            for _ in range(2):              # the second time after a restart
+                with self.assertRaises(o.Broken):
+                    self.follow(observer)
+                self.assertEqual((observer.ledger.last[0], observer.ledger.last[3]), (1002, 1))
+                observer.ledger.close()
+                observer = self.observer(rpc)
+        blocks[1003] = good
+        rpc.tip = 1005
+        self.follow(observer)
+        self.assertEqual(observer.ledger.last[0], 1005)
+        rpc.tip = 7000                      # an ordinary lag may be skipped again
+        self.follow(observer)
+        self.assertEqual((observer.status["slot"], observer.status["gaps"]), (7000, 1))
+
+    def test_malformed_blocks_are_not_stored(self):
+        blocks = chain(3)
+        for n, change in enumerate(({"blockhash": "0OIl"}, {"blockhash": "abc"}, {"blockhash": None}, {"blockHeight": "500"}, {"blockHeight": None})):
+            with self.subTest(change):
+                ledger = self.ledger(f"bad {n}")
+                with self.assertRaises((ValueError, TypeError)):
+                    ledger.add(1000, blocks[1000] | change)
+                self.assertEqual((self.rows(ledger), ledger.last), ([], None))
+                ledger.add(1000, blocks[1000])
+                self.assertEqual(self.ledger(f"bad {n}").last, ledger.last)
+
     def test_only_devnet_or_a_local_chain(self):
         with self.assertRaisesRegex(o.Refused, "mainnet"):
             o.Observer(Fake(chain(3), genesis=o.MAINNET), self.folder / "m")
@@ -299,6 +332,14 @@ class ObserverTest(unittest.TestCase):
         self.assertEqual((status["slot"], status["healthy"]), (1004, True))
         self.assertIn("does not vote", get("/")[1])
         self.assertIn('data-state="following"', get("/")[1])
+        observer.stored_at -= o.QUIET + 1
+        status = json.loads(get("/status.json")[1])
+        self.assertTrue(status["healthy"] and status["seconds_since_block"] > o.QUIET)
+        self.assertIn('data-state="waiting"', get("/")[1])
+        observer.stored_at -= o.STALE
+        self.assertEqual(get("/health"), (503, "stale"))
+        self.assertIn('data-state="not following"', get("/")[1])
+        observer.stored_at += o.QUIET + 1 + o.STALE
         observer.status = observer.status | {"slots_behind": o.NEAR + 1}
         self.assertIn('data-state="behind"', get("/")[1])
         for path, (source, _) in o.ASSETS.items():

@@ -37,6 +37,7 @@ KEEP = 500_000          # block rows kept, about 33 hours at devnet's current sp
 BEHIND = 5_000          # further behind than this, about 20 minutes, it continues at the tip and counts a gap
 PUBLIC = "https://api.devnet.solana.com"
 RATE = 4                # most getBlock requests per second. A refusal lowers the rate for a while
+QUIET = 15              # seconds without a new block before the page says that it waits
 STALE = 120             # seconds without a new block before the status is unhealthy
 NEAR = 150              # more slots behind than this, and the page says so
 SITE = Path(__file__).resolve().parents[2] / "site"
@@ -195,6 +196,7 @@ class Ledger:
             CREATE INDEX IF NOT EXISTS signature_slots ON signatures (slot);
             CREATE TABLE IF NOT EXISTS totals (name TEXT PRIMARY KEY, value INTEGER NOT NULL);
             CREATE TABLE IF NOT EXISTS problems (slot INTEGER NOT NULL, what TEXT NOT NULL);
+            CREATE TABLE IF NOT EXISTS unresolved (slot INTEGER PRIMARY KEY);
         """)
         self.db.execute("INSERT OR IGNORE INTO meta VALUES (1, ?, ?)", (genesis, int(time.time())))
         stored, self.since = self.db.execute("SELECT genesis, since FROM meta").fetchone()
@@ -210,18 +212,28 @@ class Ledger:
     def close(self):
         self.db.close()
 
+    def unresolved(self):
+        """Whether the next block was refused because it did not fit. Kept until a block fits."""
+        return self.db.execute("SELECT 1 FROM unresolved").fetchone() is not None
+
+    def _broken(self, slot, why):
+        self.db.execute("INSERT OR IGNORE INTO unresolved VALUES (?)", (slot,))
+        return Broken(f"block {slot} {why}")
+
     def add(self, slot, block, new_segment=False):
         height, parent = block["blockHeight"], block["parentSlot"]
+        blockhash = unbase58(block["blockhash"])        # checked before anything is stored
+        if type(height) is not int or type(parent) is not int:
+            raise ValueError(f"block {slot} has a malformed height or parent")
         segment = self.last[3] if self.last else 1
         if self.last and new_segment:
             segment += 1
-            self.hashes.clear()
         elif self.last and (parent, block["previousBlockhash"], height) != (self.last[0], self.last[2], self.last[1] + 1):
-            raise Broken(f"block {slot} does not follow block {self.last[0]}")
+            raise self._broken(slot, f"does not follow block {self.last[0]}")
         if not parent < slot:
-            raise Broken(f"block {slot} has parent {parent}")
+            raise self._broken(slot, f"has parent {parent}")
         # Known hashes reach back 150 blocks only after that many blocks in a row.
-        recent = set(self.hashes) if len(self.hashes) == MAX_AGE + 1 else None
+        recent = set(self.hashes) if len(self.hashes) == MAX_AGE + 1 and not new_segment else None
         seen, first, problems = check(block, recent, self.known)
         seen["blocks"] += 1
         content = hashlib.sha256(b"".join(hashlib.sha256(row["transaction"][0].encode()).digest() for row in block["transactions"])).hexdigest()
@@ -237,13 +249,16 @@ class Ledger:
             if old:
                 self.db.execute("DELETE FROM signatures WHERE slot <= ?", old)
             self.db.execute("DELETE FROM blocks WHERE slot <= (SELECT slot FROM blocks ORDER BY slot DESC LIMIT 1 OFFSET ?)", (KEEP,))
+            self.db.execute("DELETE FROM unresolved")
             self.db.execute("COMMIT")
         except BaseException:
             if self.db.in_transaction:
                 self.db.execute("ROLLBACK")
             raise
         self.last = (slot, height, block["blockhash"], segment, block["blockTime"])
-        self.hashes.append(unbase58(block["blockhash"]))
+        if new_segment:
+            self.hashes.clear()
+        self.hashes.append(blockhash)
         self.known = (self.known - gone) | set(first)
         for p in problems:
             log.warning("block %d: %s", slot, p)
@@ -273,7 +288,8 @@ class Observer:
         """Fetch and store the next blocks. Returns how many."""
         last = self.ledger.last
         self.tip = self.rpc("getSlot", {"commitment": "finalized"})
-        jump = last is None or self.tip - last[0] > BEHIND
+        # Only a lag may be skipped, never a block that did not fit.
+        jump = last is None or (self.tip - last[0] > BEHIND and not self.ledger.unresolved())
         start = self.tip - 1 if jump else last[0] + 1
         if start > self.tip:
             return 0
@@ -313,12 +329,13 @@ class Observer:
                 "scope": "Read-only observer. Not a validator: it does not vote, and it trusts one RPC server."}
 
     def health(self):
-        return {"healthy": time.time() - self.stored_at < STALE, **self.status}
+        since = time.time() - self.stored_at
+        return {"healthy": since < STALE, "seconds_since_block": round(since) if self.stored_at else None, **self.status}
 
 
 def page(status):
     totals, behind = status["totals"], status["slots_behind"]
-    state = "not following" if not status["healthy"] else "behind" if behind is None or behind > NEAR else "following"
+    state = "not following" if not status["healthy"] else "waiting" if status["seconds_since_block"] > QUIET else "behind" if behind is None or behind > NEAR else "following"
 
     def cards(*items):
         return "<dl>" + "".join(
@@ -335,7 +352,7 @@ def page(status):
 <main><div class="top"><p class="pill" data-state="{state}"><i aria-hidden="true"></i>{state}</p>
 <h1>Watching <span>{html.escape(status['cluster'])}</span></h1>
 <p class="lede">Reads Solana blocks and checks what their own data allows. It holds no key, sends nothing and does not vote.</p></div>
-<section><h2>Where it is</h2>{cards(("Slot", status["slot"], 0), ("Block height", status["height"], 0), ("Slots behind", behind, 0), ("Gaps", status["gaps"], 0), ("Problems", status["problems"], 1))}
+<section><h2>Where it is</h2>{cards(("Slot", status["slot"], 0), ("Block height", status["height"], 0), ("Slots behind", behind, 0), ("Seconds since a block", status["seconds_since_block"], 0), ("Gaps", status["gaps"], 0), ("Problems", status["problems"], 1))}
 <p class="hash">Last block {html.escape(status["blockhash"] or "-")}</p>{error}{"<ul class=fine>" + bad + "</ul>" if bad else ""}</section>
 <section><h2>Checked so far</h2>{cards(("Blocks linked", count("blocks", 0), 0), ("Transactions", count("transactions", 0), 0), ("Signatures valid", count("signatures_valid", 0), 0), ("Signatures invalid", count("signatures_invalid", 0), 1), ("Blockhash recent", count("blockhash_recent", 0), 0), ("Blockhash not checked", count("blockhash_not_checked", 0), 0), ("Lamports add up", count("balances_add_up", 0), 0))}
 <p class="fine scope">{html.escape(status["scope"])} Not checked: {html.escape(", ".join(status["not_checked"]))}.</p>

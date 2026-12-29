@@ -3,6 +3,7 @@
 It follows finalized Solana devnet blocks, checks what a block's own data allows, and keeps a record that survives a crash. A small web page shows how it is doing.
 
 **It is not a validator.** It holds no key, signs and sends nothing, and does not vote. It trusts one RPC server for which blocks are final and what each transaction did. The status of a Crust validator stays NO-GO.
+“Health reports freshness of the last stored block, not independent verification of the chain. A verified-observation error is reported separately. The observer trusts RPC finality and does not execute transactions or participate in consensus.”
 
 ## Run it
 
@@ -14,7 +15,7 @@ python3 -m pip install --require-hashes -r research/observer/requirements.lock
 python3 -m research.observer.observer --data ~/crust-observer
 ```
 
-Then open <http://127.0.0.1:8080/>. `/status.json` has the same data, and `/health` answers 503 when no block was stored for two minutes. Start it with the same folder to continue where it stopped.
+Then open <http://127.0.0.1:8080/>. `/status.json` has the same data, and `/health` answers 503 when no block was stored for two minutes. The page says "waiting" after 15 seconds; the other numbers are then from the last block. Start it with the same folder to continue where it stopped.
 
 Or in a container, with the record in a volume:
 
@@ -45,7 +46,7 @@ To follow every block, put the address of your own devnet RPC endpoint in `OBSER
 | No repeats | The first signature was not in the last 300 blocks |
 | Lamports | Balances before and after differ by exactly the fee |
 
-The first 151 blocks after a start or a gap are too few to judge a blockhash, so those are counted as not checked. A block that does not fit is never stored: the observer asks again and reports that it is not healthy. A failed transaction check is recorded as a problem, and the block is kept.
+The first 151 blocks after a start or a gap are too few to judge a blockhash, so those are counted as not checked. A block that does not fit is never stored or skipped, also after a restart: the observer asks again and reports that it is not healthy. If the server never gives a block that fits, start again with a new folder. A failed transaction check is recorded as a problem, and the block is kept.
 
 ## What it does not check
 
