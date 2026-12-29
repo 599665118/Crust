@@ -5,7 +5,7 @@
   "payout_deadline": "2026-12-30",
   "payout_channel": "https://crust.trade/claim (automated claim form; no DMs)",
   "reward_note": "Each slot pays 0.25 SOL or the USDC equivalent on Solana mainnet-beta. Payout addresses are shared privately and never posted publicly.",
-  "updated_at": "2026-12-29T00:06:30Z",
+  "updated_at": "2026-12-29T00:28:33Z",
   "synced_at": "2026-12-26T04:45:27Z",
   "issues": {
     "108": {
@@ -8195,21 +8195,23 @@
       "contributor": "TANGJIE-0212",
       "contributor_id": 199713513,
       "contributor_x": null,
-      "status": "active",
-      "stage": "activated_pr_pending",
+      "status": "accepted",
+      "stage": "accepted_awaiting_address",
       "reward_sol": 0.25,
       "reward_usdc_equivalent": true,
       "reward_label": "0.25 SOL (or USDC equivalent)",
       "deadline": "2027-01-06",
       "activated_at": "2026-12-28T23:34:23Z",
-      "accepted_at": null,
+      "accepted_at": "2026-12-29T00:28:33Z",
       "tx_signature": null,
       "paid_at": null,
       "paid_asset": null,
       "paid_amount": null,
-      "note": "Owner-approved 0.25 SOL equivalent; no payment or activation. One active slot per contributor; published terms, DCO, AI disclosure, independent review; no real funds, signing or deployment. Preferred independent reviewer reserved: @TANGJIE-0212; not yet activated; wait until adapter inputs pinned. See https://github.com/Solizardking/Crust/issues/1009#issuecomment-8161508450. Owner-approved sole activation after explicit consent, zero-active ledger check and public fork confirmation; star self-attested. Wait for ledger merge before work. Original reward and deadline unchanged; no payout. Review snapshot d68a9372b06a9067839ea989e3cd70a25b4f983f, inputs #1028, #1021, #1030, #1022 and #1014.",
+      "note": "Owner-approved 0.25 SOL equivalent; no payment or activation. One active slot per contributor; published terms, DCO, AI disclosure, independent review; no real funds, signing or deployment. Preferred independent reviewer reserved: @TANGJIE-0212; not yet activated; wait until adapter inputs pinned. See https://github.com/Solizardking/Crust/issues/1009#issuecomment-8161508450. Owner-approved sole activation after explicit consent, zero-active ledger check and public fork confirmation; star self-attested. Wait for ledger merge before work. Original reward and deadline unchanged; no payout. Review snapshot d68a9372b06a9067839ea989e3cd70a25b4f983f, inputs #1028, #1021, #1030, #1022 and #1014. Maintainer accepted merged scoped offline evidence review; unpaid. Original commitment and dates unchanged; no claim opening or funds movement.",
       "claim_require_star_and_fork": true,
-      "activation_comment_url": "https://github.com/Solizardking/Crust/issues/1009#issuecomment-8167903452"
+      "activation_comment_url": "https://github.com/Solizardking/Crust/issues/1009#issuecomment-8167903452",
+      "pr_url": "https://github.com/Solizardking/Crust/pull/1081",
+      "acceptance_comment_url": "https://github.com/Solizardking/Crust/issues/1009#issuecomment-8169156968"
     },
     {
       "slot_id": "IMP-06",
