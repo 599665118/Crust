@@ -1,6 +1,6 @@
 {
   "schema": "crust/contributor-directory/v1",
-  "snapshot": "2026-12-28T23:56:12Z",
+  "snapshot": "2026-12-29T00:28:33Z",
   "contributors": [
     {
       "github": "0sumTX",
@@ -2051,6 +2051,16 @@
             "https://github.com/Solizardking/Crust/issues/1006#issuecomment-8167902679",
             "https://github.com/Solizardking/Crust/issues/1006#issuecomment-8162286756"
           ]
+        },
+        {
+          "slot_id": "IMP-08",
+          "title": "Crust Pairs Bot read-only prototype",
+          "issue": "https://github.com/Solizardking/Crust/issues/1018",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/1018#issuecomment-8168648942"
+          ]
         }
       ],
       "community_entries": []
@@ -2182,9 +2192,11 @@
           "slot_id": "LIB-06",
           "title": "Independent library compatibility and provenance replay",
           "issue": "https://github.com/Solizardking/Crust/issues/1009",
-          "status": "active",
+          "status": "accepted",
           "reward_sol": 0.25,
           "references": [
+            "https://github.com/Solizardking/Crust/pull/1081",
+            "https://github.com/Solizardking/Crust/issues/1009#issuecomment-8169156968",
             "https://github.com/Solizardking/Crust/issues/1009#issuecomment-8167903452"
           ]
         }

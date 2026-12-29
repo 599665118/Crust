@@ -1436,13 +1436,15 @@
       "title": "Native Crust fictional pairs-market model"
     },
     {
-      "contributor": null,
+      "contributor": "tabitha45567-lgtm",
       "issue_url": "https://github.com/Solizardking/Crust/issues/1018",
-      "references": [],
+      "references": [
+        "https://github.com/Solizardking/Crust/issues/1018#issuecomment-8168648942"
+      ],
       "reward_sol": 0.25,
       "slot_id": "IMP-08",
-      "stage": "open_for_activation",
-      "status": "open",
+      "stage": "activated_pr_pending",
+      "status": "active",
       "title": "Crust Pairs Bot read-only prototype"
     },
     {
@@ -1556,12 +1558,14 @@
       "contributor": "TANGJIE-0212",
       "issue_url": "https://github.com/Solizardking/Crust/issues/1009",
       "references": [
+        "https://github.com/Solizardking/Crust/pull/1081",
+        "https://github.com/Solizardking/Crust/issues/1009#issuecomment-8169156968",
         "https://github.com/Solizardking/Crust/issues/1009#issuecomment-8167903452"
       ],
       "reward_sol": 0.25,
       "slot_id": "LIB-06",
-      "stage": "activated_pr_pending",
-      "status": "active",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
       "title": "Independent library compatibility and provenance replay"
     },
     {
@@ -2712,5 +2716,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-28T23:56:12Z"
+  "snapshot": "2026-12-29T00:28:33Z"
 }
