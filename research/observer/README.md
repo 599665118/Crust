@@ -3,6 +3,7 @@
 It follows finalized Solana devnet blocks, checks what a block's own data allows, and keeps a record that survives a crash. A small web page shows how it is doing.
 
 **It is not a validator.** It holds no key, signs and sends nothing, and does not vote. It trusts one RPC server for which blocks are final and what each transaction did. The status of a Crust validator stays NO-GO.
+“Health reports freshness of the last stored block, not independent verification of the chain. A verified-observation error is reported separately. The observer trusts RPC finality and does not execute transactions or participate in consensus.”
 
 ## Run it
 
