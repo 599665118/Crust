@@ -60,6 +60,7 @@ Agents onboarding to this preview should fetch [CRUST.md](../CRUST.md)
 | [i18n/README.de.md](i18n/README.de.md) | German translation of the README |
 | [i18n/README.ja.md](i18n/README.ja.md) | Japanese translation of the README, with the [quickstart](i18n/GETTING_STARTED.ja.md) and [five-minute guide](i18n/FIVE-MINUTES.ja.md) |
 | [../research/lab/README.md](../research/lab/README.md) | Research Lab: `crust lab` replays every Lean proof and compares reports; how to record an independent reproduction |
+| [../research/observer/README.md](../research/observer/README.md) | Read-only Solana devnet observer: what it checks, what it does not, and how to run it. Not a validator |
 | [../research/crust-perps/README.md](../research/crust-perps/README.md) | Offline fictional Crust Perps accounting, shared fixed-point ABI, replay, local bench, and funded PERPS-01..05 tracks |
 | [language.md](language.md) | Crust grammar, checked `u64` arithmetic, IR/Python backends, and the 14 native sBPF v3 targets |
 | [write-a-program.md](write-a-program.md) | `crust program`: write your own Solana program and prove its rules. No Lean needed |
