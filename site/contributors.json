@@ -1,6 +1,6 @@
 {
   "schema": "crust/contributor-directory/v1",
-  "snapshot": "2026-12-29T13:48:18Z",
+  "snapshot": "2026-12-29T14:18:38Z",
   "contributors": [
     {
       "github": "0sumTX",
@@ -152,6 +152,16 @@
             "https://github.com/Solizardking/Crust/pull/1014",
             "https://github.com/Solizardking/Crust/issues/1008#issuecomment-8162670393",
             "https://github.com/Solizardking/Crust/issues/1008#issuecomment-8161508052"
+          ]
+        },
+        {
+          "slot_id": "PO-CONF-01",
+          "title": "Percolator × Crust fictional observation conformance",
+          "issue": "https://github.com/Solizardking/Crust/issues/1107",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/1107#issuecomment-8188334911"
           ]
         }
       ],
