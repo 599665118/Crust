@@ -1,6 +1,6 @@
 {
   "schema": "crust/contributor-directory/v1",
-  "snapshot": "2026-12-28T23:56:12Z",
+  "snapshot": "2026-12-29T00:06:30Z",
   "contributors": [
     {
       "github": "0sumTX",
@@ -2050,6 +2050,16 @@
             "https://github.com/Solizardking/Crust/pull/1030",
             "https://github.com/Solizardking/Crust/issues/1006#issuecomment-8167902679",
             "https://github.com/Solizardking/Crust/issues/1006#issuecomment-8162286756"
+          ]
+        },
+        {
+          "slot_id": "IMP-08",
+          "title": "Crust Pairs Bot read-only prototype",
+          "issue": "https://github.com/Solizardking/Crust/issues/1018",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/1018#issuecomment-8168648942"
           ]
         }
       ],
