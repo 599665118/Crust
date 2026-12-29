@@ -18,8 +18,8 @@ Last GitHub sync: 2026-12-26T04:45:27Z
 | Metric | Slots | Amount |
 | --- | ---: | ---: |
 | **Total pool** | 184 | **46.00 SOL** |
-| Available to earn (open, unclaimed) | 4 | 1.00 SOL |
-| Claimed / active (in progress or awaiting review) | 54 | 13.50 SOL |
+| Available to earn (open, unclaimed) | 3 | 0.75 SOL |
+| Claimed / active (in progress or awaiting review) | 55 | 13.75 SOL |
 | Accepted, awaiting payout | 126 | 31.50 SOL |
 | Paid out | 0 | 0.00 SOL |
 
@@ -209,9 +209,9 @@ Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 46.0
 | `BS-02` | [#950](https://github.com/Solizardking/Crust/issues/950) | Crust × Blueshift research: Independent fictional weight-model proof evidence | [@lendernode](https://github.com/lendernode) | 0.25 SOL | 🟡 Active<br><sub>activated · PR pending</sub> | — |
 | `IMP-08` | [#1018](https://github.com/Solizardking/Crust/issues/1018) | Crust Pairs Bot read-only prototype | [@tabitha45567-lgtm](https://github.com/tabitha45567-lgtm) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activated · PR pending</sub> | — |
 | `RC1-DX-01` | [#1054](https://github.com/Solizardking/Crust/issues/1054) | Local Studio/MCP onboarding reliability and focused UX fix | [@wondxpt](https://github.com/wondxpt) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activated · PR pending</sub> | — |
+| `PO-CONF-01` | [#1107](https://github.com/Solizardking/Crust/issues/1107) | Percolator × Crust fictional observation conformance | [@599665118](https://github.com/599665118) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activated · PR pending</sub> | — |
 | `DOCS-ID-02` | [#992](https://github.com/Solizardking/Crust/issues/992) | Indonesian FIRST-PROGRAM translation | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
 | `IMP-09` | [#1019](https://github.com/Solizardking/Crust/issues/1019) | Independent pairs model and bot evidence review | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
-| `PO-CONF-01` | [#1107](https://github.com/Solizardking/Crust/issues/1107) | Percolator × Crust fictional observation conformance | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
 | `CV-EVID-01` | [#1108](https://github.com/Solizardking/Crust/issues/1108) | Independent validator qualification evidence review | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
 
 ## Live GitHub activity
@@ -538,7 +538,7 @@ Linked PRs are pull requests that GitHub shows as cross-referenced from the issu
 - `BUILD-11` (#1037): Owner-approved 0.25 SOL equivalent unpaid, not escrowed. Explicit activation after public star/fork and zero-active slot verification; DCO, AI disclosure, independent review; offline fictional scope only. No live activity, signing, deployment, funds or claim opening. Owner approved sole BUILD-11 activation; canonical ledger zero active, public repository confirmed, star/fork self-attested. Await ledger merge before work. No payout. Maintainer accepted merged scoped offline contribution; unpaid. Original commitment unchanged; no claim opening or funds movement.
 - `BOT-06` (#1038): Owner-approved 0.25 SOL equivalent unpaid, not escrowed. Explicit activation after public star/fork and zero-active slot verification; DCO, AI disclosure, independent review; offline fictional scope only. No live activity, signing, deployment, funds or claim opening. Owner approved sole BOT-06 activation; canonical ledger zero active, public repository confirmed, star/fork self-attested. Await ledger merge before work. No payout. Maintainer accepted merged scoped offline contribution; unpaid. Original commitment unchanged; no claim opening or funds movement.
 - `RC1-DX-01` (#1054): Owner-approved 0.25 SOL equivalent unpaid, not escrowed. Suggested contributor wondxpt; await explicit consent, zero-active check and star/fork confirmation before activation. Local fictional scope only, DCO and AI disclosure. No live actions or claim opening. Owner-approved sole activation after explicit consent, zero-active ledger check and public fork confirmation; star self-attested. Wait for ledger merge before work. Original reward and deadline unchanged; no payout.
-- `PO-CONF-01` (#1107): Owner-approved 0.25 SOL equivalent, unpaid and not escrowed; one active slot per contributor, prior activation, exact source pins, DCO and AI disclosure. Offline only; no live execution, signing, deployment or funds. No assignment yet; preserve independence from implementation.
+- `PO-CONF-01` (#1107): Owner-approved 0.25 SOL equivalent, unpaid and not escrowed; one active slot per contributor, prior activation, exact source pins, DCO and AI disclosure. Offline only; no live execution, signing, deployment or funds. No assignment yet; preserve independence from implementation. Owner-directed activation; zero active slots verified, public fork confirmed, star self-attested. Wait for ledger merge before work; no payout.
 - `CV-EVID-01` (#1108): Owner-approved 0.25 SOL equivalent, unpaid and not escrowed; one active slot per contributor, prior activation, exact source pins, DCO and AI disclosure. Offline only; no live execution, signing, deployment or funds. Conditional next-track candidate @wondxpt after RC1-DX-01 formally closes; no activation.
 - `crust-svm-1` (crust-svm#3): Round 2 (crust-svm) slot based on crust-svm PR #2 (merged at 227bdf9); activated for 1032311094 9:57 AM ET Dec 24. PR pending. Deadline 2027-01-06.
 - `crust-svm-2` (crust-svm#4): Accepted: Solizardking/crust-svm PR #16 (commit e8641a3) squash-merged into main (merge commit 84ed3a740a61221d23dbaee4940d7f109395cf58). Independently verified: all 5 elaborator bugs reproduced on 227bdf9 and fixed on e8641a3, lake test 126/126, 1,700/1,700 LiteSVM replay vectors, all four example .so SHA-256 hashes match 227bdf9, CrustSVM.Audit and leanchecker clean (no new axioms, no sorry). Submit address at bounty.crust.trade/claim.

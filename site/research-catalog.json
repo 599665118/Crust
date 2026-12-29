@@ -1928,13 +1928,15 @@
       "title": "Percolator promise-driven Crust verification research"
     },
     {
-      "contributor": null,
+      "contributor": "599665118",
       "issue_url": "https://github.com/Solizardking/Crust/issues/1107",
-      "references": [],
+      "references": [
+        "https://github.com/Solizardking/Crust/issues/1107#issuecomment-8188334911"
+      ],
       "reward_sol": 0.25,
       "slot_id": "PO-CONF-01",
-      "stage": "open_for_activation",
-      "status": "open",
+      "stage": "activated_pr_pending",
+      "status": "active",
       "title": "Percolator × Crust fictional observation conformance"
     },
     {
@@ -2746,5 +2748,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-29T13:48:18Z"
+  "snapshot": "2026-12-29T14:18:38Z"
 }
